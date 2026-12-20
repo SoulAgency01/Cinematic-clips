@@ -4,15 +4,16 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "durationSec": 46.0,
+  "durationSec": 43.8,
   "bgmTrack": "assets/bgm/vault_tension.wav",
   "bgmVolumeDb": -11,
   "topMicroBadge": "VAULT 45 // SECOND 46",
   "bgmMuteWindows": [
-    { "startSec": 34.0, "endSec": 36.2 }
+    { "startSec": 34.0, "endSec": 36.2 },
+    { "startSec": 42.3, "endSec": 43.8 }
   ],
   "endCard": {
-    "startSec": 45.15,
+    "startSec": 42.4,
     "title": "VAULT 45",
     "subtitle": "SEASON 1 CONTINUES",
     "accent": "crimson"
@@ -223,8 +224,8 @@
       ],
       "sfxTriggers": [
         { "file": "assets/sfx/fluorescent_die.wav", "atSec": 0.6, "volume": 0.85 },
-        { "file": "assets/sfx/horror_riser.wav", "atSec": 3.5, "volume": 0.82 },
-        { "file": "assets/sfx/radio_static.wav", "atSec": 2.2, "volume": 0.65 },
+        { "file": "assets/sfx/horror_riser.wav", "atSec": 3.5, "volume": 0.42 },
+        { "file": "assets/sfx/radio_static.wav", "atSec": 2.2, "volume": 0.45 },
         { "file": "assets/sfx/impact.wav", "atSec": 8.48, "volume": 0.90 }
       ],
       "dialogue": [
@@ -240,7 +241,7 @@
     {
       "id": "ep03_s05_clone_breach",
       "startSec": 35.0,
-      "endSec": 46.0,
+      "endSec": 43.8,
       "renderMode": "3d_stage",
       "vaultMode": true,
       "atmosphere": "time_stop",
@@ -258,7 +259,7 @@
           "doorOpen": 0.88
         },
         {
-          "atSec": 5.0,
+          "atSec": 4.2,
           "preset": "wide_vault_dutch",
           "dolly": true,
           "kaelGesture": "raise_weapon",
@@ -268,8 +269,8 @@
         }
       ],
       "sfxTriggers": [
-        { "file": "assets/sfx/blast_door_hiss.wav", "atSec": 0.0, "volume": 0.92 },
-        { "file": "assets/sfx/impact.wav", "atSec": 10.12, "volume": 0.95 }
+        { "file": "assets/sfx/blast_door_hiss.wav", "atSec": 0.0, "volume": 0.55 },
+        { "file": "assets/sfx/impact.wav", "atSec": 7.40, "volume": 0.95 }
       ],
       "dialogue": [
         {

@@ -558,7 +558,19 @@ async def build_episode_audio(ep_dir: Path) -> None:
         delay_ms = max(0, int(round(start_sec * 1000)))
         m_args += ["-i", str(sfx_path)]
         lbl = f"[sfx{idx}]"
-        m_filters.append(f"[{idx}:a]aresample={SR},aformat=channel_layouts=stereo,volume={vol:.3f},adelay={delay_ms}|{delay_ms}{lbl}")
+        sfx_name = sfx_path.name.lower()
+        extra_fx = ""
+        eff_vol = vol
+        if sfx_name == "horror_riser.wav":
+            # Stage 2.5 hotfix: -12 dB attenuation + clean fade-out so dialogue stays crystal clear
+            eff_vol = vol * (10 ** (-12.0 / 20.0))
+            extra_fx = ",afade=t=out:st=1.9:d=0.7"
+        elif sfx_name in ("radio_static.wav", "blast_door_hiss.wav"):
+            # Stage 2.5 hotfix: gentle -8 dB below speech
+            eff_vol = vol * (10 ** (-8.0 / 20.0))
+            if sfx_name == "blast_door_hiss.wav":
+                extra_fx = ",afade=t=out:st=1.1:d=1.0"
+        m_filters.append(f"[{idx}:a]aresample={SR},aformat=channel_layouts=stereo{extra_fx},volume={eff_vol:.4f},adelay={delay_ms}|{delay_ms}{lbl}")
         m_labels.append(lbl)
         idx += 1
 

@@ -262,7 +262,7 @@
         }
       ],
       "sfxTriggers": [
-        { "file": "assets/sfx/horror_riser.wav", "atSec": 2.4, "volume": 0.78 },
+        { "file": "assets/sfx/horror_riser.wav", "atSec": 2.4, "volume": 0.42 },
         { "file": "assets/sfx/door_knock_heavy.wav", "atSec": 12.75, "volume": 0.92 },
         { "file": "assets/sfx/vault_beep.wav", "atSec": 13.74, "volume": 0.85 }
       ],

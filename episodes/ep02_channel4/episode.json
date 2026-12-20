@@ -169,8 +169,9 @@
         {
           "id": "ep02_l04",
           "characterId": "kael",
-          "text": "Four tactical silhouettes... aimed straight at the lock.",
-          "startOffsetSec": 0.25
+          "text": "Four... tactical silhouettes... aimed straight at the lock.",
+          "startOffsetSec": 0.42,
+          "emphasis": "intense"
         },
         {
           "id": "ep02_l05",
@@ -260,8 +261,8 @@
         }
       ],
       "sfxTriggers": [
-        { "file": "assets/sfx/radio_static.wav", "atSec": 0.05, "volume": 0.85 },
-        { "file": "assets/sfx/horror_riser.wav", "atSec": 6.4, "volume": 0.72 },
+        { "file": "assets/sfx/radio_static.wav", "atSec": 0.05, "volume": 0.50 },
+        { "file": "assets/sfx/horror_riser.wav", "atSec": 6.4, "volume": 0.40 },
         { "file": "assets/sfx/vault_beep.wav", "atSec": 10.85, "volume": 0.88 }
       ],
       "dialogue": [
