@@ -76,7 +76,7 @@ def main() -> None:
         "Content-Type": "application/json",
     }
 
-    steps = min(8, 6)  # locked to 6, strictly capped at max 8
+    steps = 4
 
     for idx, scene in enumerate(episode.get("scenes", [])):
         scene_id = scene["id"]
@@ -87,21 +87,14 @@ def main() -> None:
         full_prompt = f"{style_prefix}, {scene['visualPrompt']}, {negative_prompt}"
         payload = {
             "prompt": full_prompt,
-            "num_steps": steps,
-            "seed": 1001 + idx * 37,
+            "steps": steps,
         }
 
         print(f"[IMG] Generating {scene_id} via flux-1-schnell (steps={steps})...")
         resp = requests.post(endpoint, headers=headers, json=payload, timeout=90)
 
-        # Defensive handling: if sending seed returns HTTP 400, retry once without seed
-        if resp.status_code == 400:
-            print(f"[NOTICE] HTTP 400 with seed for {scene_id}; retrying without seed...")
-            payload.pop("seed", None)
-            resp = requests.post(endpoint, headers=headers, json=payload, timeout=90)
-
         if resp.status_code != 200:
-            print(f"[ERROR] Cloudflare API returned HTTP {resp.status_code} for {scene_id}")
+            print(f"[ERROR] Cloudflare API returned HTTP {resp.status_code} for {scene_id}: {resp.text}")
             sys.exit(1)
 
         data = resp.json()
