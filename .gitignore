@@ -1,0 +1,59 @@
+# --- Environment & Secrets (NEVER COMMIT) ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*secret*
+*token*
+*.p12
+*.pfx
+credentials*.json
+
+# --- Python ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# --- Node / Remotion / Temp ---
+node_modules/
+.remotion/
+remotion-tmp/
+tmp/
+temp_upstream/
+.npm/
+npm-debug.log*
+
+# --- Renders & Media Artifacts ---
+out/
+renders/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+
+# Allow tiny tracked test/procedural SFX under assets/sfx/ (<500KB)
+!assets/sfx/*.wav
+
+# --- Generated episode runtime artifacts (regenerated in CI/local) ---
+episodes/*/audio/
+episodes/*/voice_colab/
+episodes/*/voice_colab.zip
+public/episodes/*/audio/
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/settings.json

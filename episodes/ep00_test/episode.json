@@ -1,0 +1,100 @@
+{
+  "id": "ep00_test",
+  "title": "Stage 1 Smoke Test — Dark Cultivation 2.5D Engine",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgmVolumeDb": -18,
+  "characters": [
+    {
+      "id": "protagonist",
+      "name": "Protagonist",
+      "role": "Rising Cultivator (Smoke Test)",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "ffmpegProfile": "protagonist",
+      "edgeRate": "+4%",
+      "edgePitch": "-2Hz"
+    },
+    {
+      "id": "ancient_elder",
+      "name": "Ancient Elder",
+      "role": "Tribulation Overseer (Smoke Test)",
+      "edgeVoice": "en-US-ChristopherNeural",
+      "ffmpegProfile": "ancient_god",
+      "edgeRate": "-8%",
+      "edgePitch": "-6Hz"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "startSec": 0,
+      "endSec": 5,
+      "imageFile": "visuals/scene_01.jpg",
+      "visualPrompt": "young male cultivator standing beneath cracked obsidian storm clouds, golden tribulation lightning condensing overhead into a glowing Nascent Soul core aura, dramatic low-angle dark manhwa shot",
+      "cameraMotion": "ken_burns_in",
+      "atmosphere": "tribulation_gold",
+      "hudBanner": {
+        "label": "REALM BREAKTHROUGH",
+        "title": "NASCENT SOUL",
+        "subtitle": "Golden Core Shattered — Authority Awakened",
+        "accent": "gold",
+        "delaySec": 0.18
+      },
+      "sfxTriggers": [
+        {
+          "file": "assets/sfx/whoosh.wav",
+          "atSec": 0.05,
+          "volume": 0.55
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "line_01",
+          "characterId": "protagonist",
+          "text": "The [gold]tribulation[/gold] kneels when my [cyan]Nascent Soul[/cyan] ignites.",
+          "startOffsetSec": 0.25,
+          "emphasis": "intense"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "startSec": 5,
+      "endSec": 10,
+      "imageFile": "visuals/scene_02.jpg",
+      "visualPrompt": "colossal ancient elder silhouette suspended in shattered frozen rain, glowing cyan eye flares piercing dark indigo mist, time-stopped shockwave fractures rippling through obsidian sky",
+      "cameraMotion": "impact_shake",
+      "hitStopFrameOffset": 14,
+      "atmosphere": "time_stop",
+      "hudBanner": {
+        "label": "DAO AUTHORITY CLAIMED",
+        "title": "TIME STOP",
+        "subtitle": "Heavenly Stasis Field — Domain Locked",
+        "accent": "cyan",
+        "delaySec": 0.12
+      },
+      "sfxTriggers": [
+        {
+          "file": "assets/sfx/click.wav",
+          "atSec": 0.42,
+          "volume": 0.65
+        },
+        {
+          "file": "assets/sfx/impact.wav",
+          "atSec": 0.46,
+          "volume": 0.85
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "line_02",
+          "characterId": "ancient_elder",
+          "text": "In my [cyan]Dao[/cyan] domain, even [gold]heaven's lightning[/gold] halts.",
+          "startOffsetSec": 0.3,
+          "emphasis": "intense"
+        }
+      ]
+    }
+  ]
+}

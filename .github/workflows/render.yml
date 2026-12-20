@@ -1,0 +1,130 @@
+name: Render Dark Cultivation Episode (Cloud MP4)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_dir:
+        description: "Episode directory relative to repo root"
+        required: true
+        default: "episodes/ep00_test"
+        type: string
+      composition_id:
+        description: "Remotion composition ID"
+        required: true
+        default: "EpisodeComposition"
+        type: string
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install lightweight Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Ensure procedural SFX and placeholder visuals exist
+        env:
+          EP_DIR: ${{ inputs.episode_dir }}
+        run: |
+          python assets/sfx/generate_sfx.py
+          if [ ! -d "$EP_DIR/visuals" ] || [ -z "$(ls -A "$EP_DIR/visuals" 2>/dev/null)" ]; then
+            echo "No visuals found in $EP_DIR/visuals — generating procedural dark-manhwa plates..."
+            python scripts/make_placeholder_art.py "$EP_DIR"
+          else
+            EP_ID=$(python -c "import json,sys; print(json.load(open('$EP_DIR/episode.json'))['id'])")
+            mkdir -p "public/episodes/$EP_ID/visuals"
+            cp -f "$EP_DIR/visuals/"* "public/episodes/$EP_ID/visuals/"
+          fi
+
+      - name: Generate audio & word-level timestamps
+        env:
+          EP_DIR: ${{ inputs.episode_dir }}
+        run: python scripts/gen_audio.py "$EP_DIR"
+
+      - name: Generate QA safe-area contact sheet
+        env:
+          EP_DIR: ${{ inputs.episode_dir }}
+        run: python scripts/qa_contact_sheet.py "$EP_DIR"
+
+      - name: Render 1080x1920 30fps H.264 MP4
+        env:
+          EP_DIR: ${{ inputs.episode_dir }}
+          COMP_ID: ${{ inputs.composition_id }}
+        run: |
+          mkdir -p out remotion-tmp
+          EP_ID=$(python -c "import json, os; print(json.load(open(os.environ['EP_DIR'] + '/episode.json'))['id'])")
+          python - <<'PY'
+          import json, os
+          ep_dir = os.environ["EP_DIR"]
+          ep = json.load(open(f"{ep_dir}/episode.json"))
+          manifest = json.load(open(f"{ep_dir}/audio/manifest.json"))
+          props = {
+              "episode": ep,
+              "audioManifest": manifest,
+              "publicDir": f"episodes/{ep['id']}",
+              "showSafeArea": False,
+              "muteAudio": False,
+          }
+          with open("remotion-tmp/render_props.json", "w") as f:
+              json.dump(props, f)
+          PY
+          npx remotion render src/index.ts "$COMP_ID" "out/${EP_ID}.mp4" \
+            --codec=h264 \
+            --crf=17 \
+            --concurrency=2 \
+            --props=remotion-tmp/render_props.json \
+            --overwrite
+
+      - name: Verify rendered MP4 with ffprobe
+        env:
+          EP_DIR: ${{ inputs.episode_dir }}
+        run: |
+          EP_ID=$(python -c "import json, os; print(json.load(open(os.environ['EP_DIR'] + '/episode.json'))['id'])")
+          OUT_MP4="out/${EP_ID}.mp4"
+          test -s "$OUT_MP4"
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels:format=duration -of json "$OUT_MP4" | tee remotion-tmp/ffprobe_report.json
+          python - <<'PY'
+          import json
+          data = json.load(open("remotion-tmp/ffprobe_report.json"))
+          v = [s for s in data["streams"] if s["codec_type"] == "video"][0]
+          a = [s for s in data["streams"] if s["codec_type"] == "audio"]
+          dur = float(data["format"]["duration"])
+          assert v["width"] == 1080 and v["height"] == 1920, f"Unexpected resolution: {v}"
+          assert v["r_frame_rate"] in ("30/1", "30"), f"Unexpected fps: {v}"
+          assert len(a) >= 1, "Missing audio stream!"
+          assert dur > 0, "Duration must be > 0!"
+          print(f"FFPROBE PASS: 1080x1920 {v['r_frame_rate']}fps, audio={a[0]['codec_name']}, duration={dur:.2f}s")
+          PY
+
+      - name: Upload rendered MP4 & QA contact sheet artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-render-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            ${{ inputs.episode_dir }}/qa_contact_sheet.png
+          retention-days: 7

@@ -1,0 +1,18 @@
+{
+  "stylePrefix": "dark Korean manhwa digital painting, Solo Leveling inspired cinematic lighting, stark obsidian shadows, sharp ink linework, dramatic rim light in antique gold and tribulation cyan, hyper-detailed cultivation fantasy atmosphere, vertical 9:16 composition",
+  "negativePrompt": "no text, no captions, no speech bubbles, no watermark, no signature, no UI overlay, no logos, no blurry faces, no cartoon 3D Roblox aesthetic, vertical 9:16 composition",
+  "characters": {
+    "protagonist": {
+      "name": "Protagonist",
+      "visualDna": "young male cultivator with sharp cold eyes, dark wind-swept hair, obsidian robe with subtle antique gold trim, faint cyan qi aura drifting from palms",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "ffmpegProfile": "protagonist"
+    },
+    "ancient_elder": {
+      "name": "Ancient Elder",
+      "visualDna": "towering ancient immortal silhouette half-veiled in storm mist, glowing pale cyan eyes, tattered slate-gold ceremonial cloak, floating celestial runes in background",
+      "edgeVoice": "en-US-ChristopherNeural",
+      "ffmpegProfile": "ancient_god"
+    }
+  }
+}
