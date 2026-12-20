@@ -10,8 +10,9 @@ import {ThreeCanvas} from '@remotion/three';
 import {useGLTF} from '@react-three/drei';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {Action3D, HudAccent} from '../types/episode';
+import {Action3D, HudAccent, TimeWindow, VaultCameraBeat} from '../types/episode';
 import {THEME, getAccentColor} from '../theme';
+import {VaultRoom3DContent} from './VaultRoom3D';
 
 interface Scene3DProps {
   modelGlb?: string;
@@ -22,6 +23,13 @@ interface Scene3DProps {
   sceneAccent?: HudAccent;
   durationInFrames: number;
   hitStopFrameOffset?: number;
+  /** Stage 2 noir-thriller Vault 45 mode */
+  vaultMode?: boolean;
+  sceneStartSec?: number;
+  cameraBeats?: VaultCameraBeat[];
+  fluorescentFlickers?: TimeWindow[];
+  clockGlitchAtFrame?: number;
+  clockMode?: 'countdown_45' | 'glitch_to_46';
   children?: React.ReactNode;
 }
 
@@ -575,10 +583,17 @@ export const Scene3D: React.FC<Scene3DProps> = ({
   sceneAccent = 'cyan',
   durationInFrames,
   hitStopFrameOffset,
+  vaultMode = false,
+  sceneStartSec = 0,
+  cameraBeats,
+  fluorescentFlickers,
+  clockGlitchAtFrame,
+  clockMode = 'countdown_45',
   children,
 }) => {
   const rawFrame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
+  const absFrame = Math.round(sceneStartSec * fps) + rawFrame;
 
   const hasHitStop = typeof hitStopFrameOffset === 'number' && hitStopFrameOffset >= 0;
   const hitStart = hasHitStop ? hitStopFrameOffset : -100;
@@ -675,49 +690,66 @@ export const Scene3D: React.FC<Scene3DProps> = ({
         }}
         camera={{fov: 45, near: 0.1, far: 60, position: [0, 2.15, 6.9]}}
       >
-        <ambientLight intensity={0.75} color="#B5C9F2" />
-        <hemisphereLight args={['#94B6FF', '#1C1630', 0.95]} />
-        <directionalLight
-          position={[4.5, 8.5, 6.0]}
-          intensity={2.1}
-          color="#FFF4DE"
-          castShadow
-        />
-        <pointLight position={[-4.2, 3.4, 3.2]} intensity={20} distance={20} color={accentHex} />
-        <pointLight
-          position={[4.0, 2.8, -3.5]}
-          intensity={18}
-          distance={20}
-          color={showRivalRig ? THEME.colors.crimson : THEME.colors.gold}
-        />
-
-        <CameraRig
-          action={action3d}
-          orbit={cameraOrbit3d}
-          timeSec={timeSec}
-          durationSec={durationSec}
-          hitShake={hitShake}
-        />
-
-        <ObsidianArena
-          accentHex={accentHex}
-          timeSec={timeSec}
-          showShockRing={action3d === 'punch_strike'}
-        />
-
-        {modelGlb ? (
-          <GlbErrorBoundary fallback={builtInActors}>
-            <Suspense fallback={builtInActors}>
-              <ExternalGlbActor
-                src={modelGlb}
-                animationName={animationName}
-                timeSec={timeSec}
-                position={[0, 0, 0]}
-              />
-            </Suspense>
-          </GlbErrorBoundary>
+        {vaultMode ? (
+          <VaultRoom3DContent
+            absFrame={absFrame}
+            fps={fps}
+            sceneStartSec={sceneStartSec}
+            sceneDurationSec={durationSec}
+            cameraBeats={cameraBeats}
+            fluorescentFlickers={fluorescentFlickers}
+            clockGlitchAtFrame={clockGlitchAtFrame}
+            clockMode={clockMode}
+            sceneAccent={sceneAccent}
+            shakeAmp={hitShake}
+          />
         ) : (
-          builtInActors
+          <>
+            <ambientLight intensity={0.75} color="#B5C9F2" />
+            <hemisphereLight args={['#94B6FF', '#1C1630', 0.95]} />
+            <directionalLight
+              position={[4.5, 8.5, 6.0]}
+              intensity={2.1}
+              color="#FFF4DE"
+              castShadow
+            />
+            <pointLight position={[-4.2, 3.4, 3.2]} intensity={20} distance={20} color={accentHex} />
+            <pointLight
+              position={[4.0, 2.8, -3.5]}
+              intensity={18}
+              distance={20}
+              color={showRivalRig ? THEME.colors.crimson : THEME.colors.gold}
+            />
+
+            <CameraRig
+              action={action3d}
+              orbit={cameraOrbit3d}
+              timeSec={timeSec}
+              durationSec={durationSec}
+              hitShake={hitShake}
+            />
+
+            <ObsidianArena
+              accentHex={accentHex}
+              timeSec={timeSec}
+              showShockRing={action3d === 'punch_strike'}
+            />
+
+            {modelGlb ? (
+              <GlbErrorBoundary fallback={builtInActors}>
+                <Suspense fallback={builtInActors}>
+                  <ExternalGlbActor
+                    src={modelGlb}
+                    animationName={animationName}
+                    timeSec={timeSec}
+                    position={[0, 0, 0]}
+                  />
+                </Suspense>
+              </GlbErrorBoundary>
+            ) : (
+              builtInActors
+            )}
+          </>
         )}
       </ThreeCanvas>
 

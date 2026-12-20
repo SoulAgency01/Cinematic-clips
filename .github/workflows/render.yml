@@ -6,7 +6,7 @@ on:
       episode_dir:
         description: "Episode directory relative to repo root"
         required: true
-        default: "episodes/ep00_v2"
+        default: "episodes/ep01_loop14"
         type: string
       composition_id:
         description: "Remotion composition ID"
@@ -54,13 +54,8 @@ jobs:
           EP_DIR: ${{ inputs.episode_dir }}
         run: |
           python assets/sfx/generate_sfx.py
-          if [ ! -f "assets/bgm/cinematic_pulse.wav" ]; then
-            echo "Generating procedural BGM assets/bgm/cinematic_pulse.wav..."
-            python scripts/generate_bgm.py
-          else
-            mkdir -p public/assets/bgm
-            cp -f assets/bgm/cinematic_pulse.wav public/assets/bgm/cinematic_pulse.wav
-          fi
+          python scripts/generate_sfx.py
+          python scripts/generate_bgm.py
           NEEDS_PLATES=$(python - <<'PY'
           import json, os
           ep = json.load(open(os.environ["EP_DIR"] + "/episode.json"))

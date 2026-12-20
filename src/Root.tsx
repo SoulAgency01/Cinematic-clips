@@ -1,21 +1,22 @@
 import React from 'react';
 import {Composition, staticFile} from 'remotion';
 import {EpisodeComposition, EpisodeCompositionProps} from './EpisodeComposition';
-import ep00EpisodeJson from '../episodes/ep00_test/episode.json';
+import ep01EpisodeJson from '../episodes/ep01_loop14/episode.json';
 import {EpisodeAudioManifest, EpisodeData} from './types/episode';
 
-const defaultEpisode = ep00EpisodeJson as EpisodeData;
+const defaultEpisode = ep01EpisodeJson as EpisodeData;
 
-const computeDurationFrames = (episode: EpisodeData): number => {
-  const maxEnd = episode.scenes.reduce((acc, s) => Math.max(acc, s.endSec), 10);
-  return Math.max(30, Math.round(maxEnd * episode.fps));
+export const computeDurationFrames = (episode: EpisodeData): number => {
+  const maxSceneEnd = episode.scenes.reduce((acc, s) => Math.max(acc, s.endSec), 0);
+  const totalSec = episode.durationSec ?? (maxSceneEnd > 0 ? maxSceneEnd : 45);
+  return Math.max(30, Math.round(totalSec * episode.fps));
 };
 
 export const RemotionRoot: React.FC = () => {
   const defaultProps: EpisodeCompositionProps = {
     episode: defaultEpisode,
     publicDir: `episodes/${defaultEpisode.id}`,
-    showSafeArea: false,
+    showSafeArea: false, // Clean production output by default (no red debug overlays!)
     muteAudio: false,
   };
 
@@ -35,7 +36,7 @@ export const RemotionRoot: React.FC = () => {
           const pubDir = typedProps.publicDir ?? `episodes/${ep.id}`;
           let audioManifest = typedProps.audioManifest;
 
-          // Attempt to load generated audio/manifest.json from public/ if not supplied via inputProps
+          // Load generated audio/manifest.json dynamically from public/ if not provided in inputProps
           if (!audioManifest) {
             try {
               const res = await fetch(staticFile(`${pubDir}/audio/manifest.json`));
@@ -53,10 +54,11 @@ export const RemotionRoot: React.FC = () => {
             width: ep.width,
             height: ep.height,
             props: {
-              ...props,
+              ...typedProps,
               episode: ep,
               publicDir: pubDir,
               audioManifest,
+              showSafeArea: typedProps.showSafeArea ?? false,
             },
           };
         }}

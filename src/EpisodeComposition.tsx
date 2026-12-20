@@ -9,6 +9,7 @@ import {AtmosphereOverlay} from './components/AtmosphereOverlay';
 import {KineticCaptions} from './components/KineticCaptions';
 import {AudioMixer} from './components/AudioMixer';
 import {SafeAreaGuide} from './components/SafeAreaGuide';
+import {VaultEndCardOverlay, VaultHudOverlay} from './components/VaultHudOverlay';
 import {THEME} from './theme';
 
 export type EpisodeCompositionProps = {
@@ -61,6 +62,7 @@ export const EpisodeComposition: React.FC<EpisodeCompositionProps> = ({
         const sceneDurationSec = scene.endSec - scene.startSec;
 
         const mode = scene.renderMode ?? 'parallax_image';
+        const microBadge = scene.topMicroBadge ?? episode.topMicroBadge;
 
         const overlays = (
           <>
@@ -72,6 +74,13 @@ export const EpisodeComposition: React.FC<EpisodeCompositionProps> = ({
               <RpgHudBanner
                 banner={scene.hudBanner}
                 sceneDurationFrames={durationFrames}
+              />
+            )}
+            {(microBadge || scene.callout) && (
+              <VaultHudOverlay
+                topMicroBadge={microBadge}
+                callout={scene.callout}
+                sceneDurationSec={sceneDurationSec}
               />
             )}
             <KineticCaptions
@@ -96,6 +105,12 @@ export const EpisodeComposition: React.FC<EpisodeCompositionProps> = ({
               sceneAccent={scene.sceneAccent}
               durationInFrames={durationFrames}
               hitStopFrameOffset={scene.hitStopFrameOffset}
+              vaultMode={scene.vaultMode}
+              sceneStartSec={scene.startSec}
+              cameraBeats={scene.cameraBeats}
+              fluorescentFlickers={scene.fluorescentFlickers}
+              clockGlitchAtFrame={scene.clockGlitchAtFrame}
+              clockMode={scene.clockMode}
             >
               {overlays}
             </Scene3D>
@@ -138,6 +153,8 @@ export const EpisodeComposition: React.FC<EpisodeCompositionProps> = ({
           </Sequence>
         );
       })}
+
+      {episode.endCard && <VaultEndCardOverlay endCard={episode.endCard} />}
 
       {!muteAudio && (
         <AudioMixer

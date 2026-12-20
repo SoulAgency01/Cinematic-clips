@@ -1,0 +1,286 @@
+{
+  "id": "ep01_loop14",
+  "title": "VAULT 45 | EP. 1: LOOP #14",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 45.0,
+  "bgmTrack": "assets/bgm/vault_tension.wav",
+  "bgmVolumeDb": -11,
+  "topMicroBadge": "VAULT 45 // LOOP #14",
+  "bgmMuteWindows": [
+    { "startSec": 31.2, "endSec": 32.4 },
+    { "startSec": 43.3, "endSec": 44.65 }
+  ],
+  "characters": [
+    {
+      "id": "kael",
+      "name": "Det. Kael",
+      "role": "Lead Detective",
+      "voiceProfile": "kael",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "edgeRate": "+8%",
+      "edgePitch": "-1Hz"
+    },
+    {
+      "id": "prisoner",
+      "name": "Prisoner",
+      "role": "Unknown Subject",
+      "voiceProfile": "prisoner",
+      "edgeVoice": "en-US-ChristopherNeural",
+      "edgeRate": "+6%",
+      "edgePitch": "-2Hz"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep01_s01_hook",
+      "startSec": 0,
+      "endSec": 4.5,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "normal",
+      "clockMode": "countdown_45",
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "close_face_prisoner",
+          "dolly": true,
+          "kaelGesture": "reach_holster",
+          "prisonerGesture": "lean_forward_calm"
+        },
+        {
+          "atSec": 2.4,
+          "preset": "over_shoulder_kael",
+          "dolly": true,
+          "kaelGesture": "reach_holster",
+          "prisonerGesture": "seated_idle"
+        }
+      ],
+      "sfxTriggers": [
+        { "file": "assets/sfx/vault_beep.wav", "atSec": 0.0, "volume": 0.72 }
+      ],
+      "dialogue": [
+        {
+          "id": "ep01_l01",
+          "characterId": "prisoner",
+          "text": "Still reaching for your [crimson]gun[/crimson], Detective? You've done that [gold]thirteen times[/gold].",
+          "startOffsetSec": 0.25,
+          "emphasis": "intense"
+        }
+      ]
+    },
+    {
+      "id": "ep01_s02_disorientation",
+      "startSec": 4.5,
+      "endSec": 10.5,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "normal",
+      "clockMode": "countdown_45",
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "close_face_kael",
+          "dolly": true,
+          "kaelGesture": "reach_holster",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 3.0,
+          "preset": "wide_vault_dutch",
+          "dolly": true,
+          "kaelGesture": "reach_holster",
+          "prisonerGesture": "lean_forward_calm"
+        }
+      ],
+      "sfxTriggers": [],
+      "dialogue": [
+        {
+          "id": "ep01_l02",
+          "characterId": "kael",
+          "text": "What did you pump into this vault? Why is my hand already on my [cyan]holster[/cyan]?",
+          "startOffsetSec": 0.25
+        }
+      ]
+    },
+    {
+      "id": "ep01_s03_proof",
+      "startSec": 10.5,
+      "endSec": 20.5,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "time_stop",
+      "clockMode": "countdown_45",
+      "fluorescentFlickers": [
+        { "startSec": 14.3, "endSec": 15.1 }
+      ],
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "close_face_prisoner",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "lean_forward_calm"
+        },
+        {
+          "atSec": 3.6,
+          "preset": "wide_vault_dutch",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 6.4,
+          "preset": "over_shoulder_prisoner",
+          "dolly": true,
+          "kaelGesture": "check_wrist_shock",
+          "prisonerGesture": "lean_forward_calm"
+        }
+      ],
+      "sfxTriggers": [
+        { "file": "assets/sfx/fluorescent_die.wav", "atSec": 3.7, "volume": 0.85 }
+      ],
+      "dialogue": [
+        {
+          "id": "ep01_l03",
+          "characterId": "prisoner",
+          "text": "Watch the ceiling light. Three... two... [crimson]one[/crimson].",
+          "startOffsetSec": 0.25
+        },
+        {
+          "id": "ep01_l04",
+          "characterId": "prisoner",
+          "text": "Now look at your [gold]wrist[/gold] before you lose your mind again.",
+          "startOffsetSec": 5.4
+        }
+      ]
+    },
+    {
+      "id": "ep01_s04_wrist_reveal",
+      "startSec": 20.5,
+      "endSec": 31.0,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "normal",
+      "clockMode": "countdown_45",
+      "callout": {
+        "type": "wrist_tally",
+        "title": "FORENSIC CLUE // WATCH GLASS",
+        "body": "13 fresh tally scratches etched inside the crystal.",
+        "accent": "gold",
+        "startSec": 0.35,
+        "endSec": 5.6
+      },
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "wrist_tally_closeup",
+          "dolly": true,
+          "kaelGesture": "check_wrist_shock",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 3.8,
+          "preset": "close_face_kael",
+          "dolly": true,
+          "kaelGesture": "check_wrist_shock",
+          "prisonerGesture": "lean_forward_calm"
+        },
+        {
+          "atSec": 7.0,
+          "preset": "clock_closeup",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "lean_forward_calm"
+        }
+      ],
+      "sfxTriggers": [
+        { "file": "assets/sfx/heartbeat_dread.wav", "atSec": 0.15, "volume": 0.82 }
+      ],
+      "dialogue": [
+        {
+          "id": "ep01_l05",
+          "characterId": "kael",
+          "text": "Thirteen fresh tally marks... scratched into the [cyan]inside[/cyan] of my watch glass.",
+          "startOffsetSec": 0.2
+        },
+        {
+          "id": "ep01_l06",
+          "characterId": "prisoner",
+          "text": "You carved them yourself, Kael. Every [gold]forty-five seconds[/gold], this room resets and wipes your memory.",
+          "startOffsetSec": 4.95
+        }
+      ]
+    },
+    {
+      "id": "ep01_s05_cliffhanger",
+      "startSec": 31.0,
+      "endSec": 45.0,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "blood_qi",
+      "clockMode": "countdown_45",
+      "hitStopFrameOffset": 384,
+      "callout": {
+        "type": "table_note",
+        "title": "HANDWRITTEN NOTE // DET. KAEL",
+        "body": "HE ISN'T THE PRISONER. DO NOT OPEN THE DOOR.",
+        "accent": "crimson",
+        "startSec": 4.9,
+        "endSec": 12.2
+      },
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "under_table_reveal",
+          "dolly": true,
+          "kaelGesture": "duck_under_table",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 4.2,
+          "preset": "close_face_kael",
+          "dolly": true,
+          "kaelGesture": "duck_under_table",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 8.0,
+          "preset": "wide_vault_dutch",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "lean_forward_calm"
+        },
+        {
+          "atSec": 11.4,
+          "preset": "blast_door_thermal",
+          "dolly": false,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "seated_idle",
+          "redStrobe": true
+        }
+      ],
+      "sfxTriggers": [
+        { "file": "assets/sfx/horror_riser.wav", "atSec": 2.4, "volume": 0.78 },
+        { "file": "assets/sfx/door_knock_heavy.wav", "atSec": 12.75, "volume": 0.92 },
+        { "file": "assets/sfx/vault_beep.wav", "atSec": 13.74, "volume": 0.85 }
+      ],
+      "dialogue": [
+        {
+          "id": "ep01_l07",
+          "characterId": "kael",
+          "text": "Fresh ink on my thumb. A note taped under the table—in [crimson]my own handwriting[/crimson].",
+          "startOffsetSec": 0.3
+        },
+        {
+          "id": "ep01_l08",
+          "characterId": "kael",
+          "text": "He isn't the prisoner. Whatever knocks at [gold]zero[/gold]... [crimson]DO NOT OPEN THE DOOR[/crimson].",
+          "startOffsetSec": 6.0,
+          "emphasis": "intense"
+        }
+      ]
+    }
+  ]
+}

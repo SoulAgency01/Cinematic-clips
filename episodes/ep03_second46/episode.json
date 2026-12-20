@@ -1,0 +1,285 @@
+{
+  "id": "ep03_second46",
+  "title": "VAULT 45 | EP. 3: SECOND 46",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 46.0,
+  "bgmTrack": "assets/bgm/vault_tension.wav",
+  "bgmVolumeDb": -11,
+  "topMicroBadge": "VAULT 45 // SECOND 46",
+  "bgmMuteWindows": [
+    { "startSec": 34.0, "endSec": 36.2 }
+  ],
+  "endCard": {
+    "startSec": 45.15,
+    "title": "VAULT 45",
+    "subtitle": "SEASON 1 CONTINUES",
+    "accent": "crimson"
+  },
+  "characters": [
+    {
+      "id": "kael",
+      "name": "Det. Kael",
+      "role": "Lead Detective",
+      "voiceProfile": "kael",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "edgeRate": "+8%",
+      "edgePitch": "-1Hz"
+    },
+    {
+      "id": "prisoner",
+      "name": "Prisoner",
+      "role": "Neural Program Architect",
+      "voiceProfile": "prisoner",
+      "edgeVoice": "en-US-ChristopherNeural",
+      "edgeRate": "+7%",
+      "edgePitch": "-2Hz"
+    },
+    {
+      "id": "kael_radio",
+      "name": "CH-04 // BREACH LEAD",
+      "role": "External Voice",
+      "voiceProfile": "kael_radio",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "edgeRate": "+8%",
+      "edgePitch": "+0Hz"
+    },
+    {
+      "id": "kael_clone_live",
+      "name": "DET. KAEL (?)",
+      "role": "Synthetic Double",
+      "voiceProfile": "kael_clone_live",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "edgeRate": "+5%",
+      "edgePitch": "+0Hz"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep03_s01_hook",
+      "startSec": 0,
+      "endSec": 4.8,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "normal",
+      "clockMode": "glitch_to_46",
+      "clockGlitchAtFrame": 1020,
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "close_face_kael",
+          "dolly": true,
+          "kaelGesture": "touch_earpiece_dread",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 2.4,
+          "preset": "clock_closeup",
+          "dolly": true,
+          "kaelGesture": "touch_earpiece_dread",
+          "prisonerGesture": "seated_idle"
+        }
+      ],
+      "sfxTriggers": [
+        { "file": "assets/sfx/vault_beep.wav", "atSec": 0.0, "volume": 0.72 }
+      ],
+      "dialogue": [
+        {
+          "id": "ep03_l01",
+          "characterId": "kael",
+          "text": "Something wearing [crimson]my voice[/crimson] is outside—and I have forty-five seconds to outsmart [gold]myself[/gold].",
+          "startOffsetSec": 0.2,
+          "emphasis": "intense"
+        }
+      ]
+    },
+    {
+      "id": "ep03_s02_dark_reveal",
+      "startSec": 4.8,
+      "endSec": 15.0,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "normal",
+      "clockMode": "glitch_to_46",
+      "clockGlitchAtFrame": 1020,
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "close_face_prisoner",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "lean_forward_calm"
+        },
+        {
+          "atSec": 5.4,
+          "preset": "wide_vault_dutch",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "lean_forward_calm"
+        }
+      ],
+      "sfxTriggers": [],
+      "dialogue": [
+        {
+          "id": "ep03_l02",
+          "characterId": "prisoner",
+          "text": "I built the [cyan]neural-clone[/cyan] program. They caged me because I refused to activate your [crimson]replacement[/crimson].",
+          "startOffsetSec": 0.2
+        },
+        {
+          "id": "ep03_l03",
+          "characterId": "kael",
+          "text": "A synthetic copy... with my badge and every [gold]memory[/gold] I own?",
+          "startOffsetSec": 6.4
+        }
+      ]
+    },
+    {
+      "id": "ep03_s03_plan",
+      "startSec": 15.0,
+      "endSec": 25.5,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "normal",
+      "clockMode": "glitch_to_46",
+      "clockGlitchAtFrame": 1020,
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "over_shoulder_kael",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "lean_forward_calm"
+        },
+        {
+          "atSec": 3.5,
+          "preset": "over_shoulder_prisoner",
+          "dolly": true,
+          "kaelGesture": "slam_table",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 7.0,
+          "preset": "over_shoulder_kael",
+          "dolly": true,
+          "kaelGesture": "raise_weapon",
+          "prisonerGesture": "seated_idle"
+        }
+      ],
+      "sfxTriggers": [],
+      "dialogue": [
+        {
+          "id": "ep03_l04",
+          "characterId": "prisoner",
+          "text": "He knows every move you'll make—unless you do the one thing you'd [crimson]never[/crimson] do.",
+          "startOffsetSec": 0.25
+        },
+        {
+          "id": "ep03_l05",
+          "characterId": "kael",
+          "text": "Kill the breaker at four seconds. Swap [cyan]coats[/cyan]. And hand you my gun.",
+          "startOffsetSec": 5.5
+        }
+      ]
+    },
+    {
+      "id": "ep03_s04_override",
+      "startSec": 25.5,
+      "endSec": 35.0,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "blood_qi",
+      "clockMode": "glitch_to_46",
+      "clockGlitchAtFrame": 1020,
+      "fluorescentFlickers": [
+        { "startSec": 26.2, "endSec": 28.4 }
+      ],
+      "callout": {
+        "type": "clock_override",
+        "title": "TEMPORAL LOCK BROKEN",
+        "body": "LOOP OVERRIDDEN // SECOND 46",
+        "accent": "cyan",
+        "startSec": 8.4,
+        "endSec": 9.5
+      },
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "wide_vault_dutch",
+          "dolly": true,
+          "kaelGesture": "dark_coat_swap",
+          "prisonerGesture": "lean_forward_calm",
+          "redStrobe": true
+        },
+        {
+          "atSec": 4.5,
+          "preset": "clock_closeup",
+          "dolly": true,
+          "kaelGesture": "raise_weapon",
+          "prisonerGesture": "seated_idle",
+          "redStrobe": true
+        }
+      ],
+      "sfxTriggers": [
+        { "file": "assets/sfx/fluorescent_die.wav", "atSec": 0.6, "volume": 0.85 },
+        { "file": "assets/sfx/horror_riser.wav", "atSec": 3.5, "volume": 0.82 },
+        { "file": "assets/sfx/radio_static.wav", "atSec": 2.2, "volume": 0.65 },
+        { "file": "assets/sfx/impact.wav", "atSec": 8.48, "volume": 0.90 }
+      ],
+      "dialogue": [
+        {
+          "id": "ep03_l06",
+          "characterId": "kael_radio",
+          "text": "Breaching in three... two... [crimson]one[/crimson].",
+          "startOffsetSec": 2.6,
+          "emphasis": "intense"
+        }
+      ]
+    },
+    {
+      "id": "ep03_s05_clone_breach",
+      "startSec": 35.0,
+      "endSec": 46.0,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "time_stop",
+      "clockMode": "glitch_to_46",
+      "clockGlitchAtFrame": 1020,
+      "hitStopFrameOffset": 2,
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "door_breach_smoke",
+          "dolly": true,
+          "kaelGesture": "raise_weapon",
+          "prisonerGesture": "seated_idle",
+          "showClone": true,
+          "doorOpen": 0.88
+        },
+        {
+          "atSec": 5.0,
+          "preset": "wide_vault_dutch",
+          "dolly": true,
+          "kaelGesture": "raise_weapon",
+          "prisonerGesture": "seated_idle",
+          "showClone": true,
+          "doorOpen": 0.95
+        }
+      ],
+      "sfxTriggers": [
+        { "file": "assets/sfx/blast_door_hiss.wav", "atSec": 0.0, "volume": 0.92 },
+        { "file": "assets/sfx/impact.wav", "atSec": 10.12, "volume": 0.95 }
+      ],
+      "dialogue": [
+        {
+          "id": "ep03_l07",
+          "characterId": "kael_clone_live",
+          "text": "Clever trick with the coat, Kael. When they walk down that hall... [gold]which one of us[/gold] do you think they'll [crimson]believe[/crimson]?",
+          "startOffsetSec": 1.3,
+          "emphasis": "intense"
+        }
+      ]
+    }
+  ]
+}

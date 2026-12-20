@@ -16,14 +16,14 @@ interface KineticCaptionsProps {
 
 interface StyledToken {
   text: string;
-  colorTag: 'gold' | 'cyan' | 'normal';
+  colorTag: 'gold' | 'cyan' | 'crimson' | 'normal';
 }
 
 const FILLER_WORDS = new Set([
   'a', 'an', 'the', 'my', 'your', 'our', 'his', 'her', 'its', 'in', 'on', 'at', 'to', 'of', 'for', 'by', 'is', 'are', 'be',
 ]);
 
-const sanitizeTag = (word: string, tag: 'gold' | 'cyan' | 'normal'): 'gold' | 'cyan' | 'normal' => {
+const sanitizeTag = (word: string, tag: 'gold' | 'cyan' | 'crimson' | 'normal'): 'gold' | 'cyan' | 'crimson' | 'normal' => {
   if (tag === 'normal') return 'normal';
   const cleaned = word.toLowerCase().replace(/[^a-z0-9]/g, '');
   if (FILLER_WORDS.has(cleaned)) return 'normal';
@@ -32,11 +32,11 @@ const sanitizeTag = (word: string, tag: 'gold' | 'cyan' | 'normal'): 'gold' | 'c
 
 const parseTaggedTokens = (raw: string): StyledToken[] => {
   const tokens: StyledToken[] = [];
-  const pattern = /\[(gold|cyan)\](.*?)\[\/\1\]/gi;
+  const pattern = /\[(gold|cyan|crimson)\](.*?)\[\/\1\]/gi;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
-  const pushPlain = (segment: string, tag: 'gold' | 'cyan' | 'normal') => {
+  const pushPlain = (segment: string, tag: 'gold' | 'cyan' | 'crimson' | 'normal') => {
     segment
       .split(/\s+/)
       .map((w) => w.trim())
@@ -48,7 +48,8 @@ const parseTaggedTokens = (raw: string): StyledToken[] => {
     if (match.index > lastIndex) {
       pushPlain(raw.slice(lastIndex, match.index), 'normal');
     }
-    const tag = match[1].toLowerCase() === 'cyan' ? 'cyan' : 'gold';
+    const rawTag = match[1].toLowerCase();
+    const tag = rawTag === 'cyan' ? 'cyan' : rawTag === 'crimson' ? 'crimson' : 'gold';
     pushPlain(match[2], tag);
     lastIndex = pattern.lastIndex;
   }
@@ -263,7 +264,9 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
                 ? THEME.colors.goldBright
                 : w.colorTag === 'cyan'
                   ? THEME.colors.cyan
-                  : THEME.colors.boneWhite;
+                  : w.colorTag === 'crimson'
+                    ? THEME.colors.crimson
+                    : THEME.colors.boneWhite;
 
             const wordStartFrame = Math.max(
               0,
@@ -295,9 +298,11 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
                     ? `0 6px 20px rgba(0,0,0,0.96), 0 0 18px ${
                         w.colorTag === 'cyan'
                           ? THEME.colors.cyanDim
-                          : w.colorTag === 'gold'
-                            ? THEME.colors.goldDim
-                            : 'rgba(255,255,255,0.28)'
+                          : w.colorTag === 'crimson'
+                            ? THEME.colors.crimsonDim
+                            : w.colorTag === 'gold'
+                              ? THEME.colors.goldDim
+                              : 'rgba(255,255,255,0.28)'
                       }`
                     : '0 5px 14px rgba(0,0,0,0.95)',
                   transform: `scale(${(wordScale * (0.94 + wordEnter * 0.06)).toFixed(3)})`,

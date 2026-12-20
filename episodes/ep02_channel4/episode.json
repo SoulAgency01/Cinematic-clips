@@ -1,0 +1,285 @@
+{
+  "id": "ep02_channel4",
+  "title": "VAULT 45 | EP. 2: THE VOICE OUTSIDE",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 45.0,
+  "bgmTrack": "assets/bgm/vault_tension.wav",
+  "bgmVolumeDb": -11,
+  "topMicroBadge": "VAULT 45 // LOOP #15",
+  "bgmMuteWindows": [
+    { "startSec": 35.8, "endSec": 37.0 },
+    { "startSec": 40.8, "endSec": 41.8 }
+  ],
+  "characters": [
+    {
+      "id": "kael",
+      "name": "Det. Kael",
+      "role": "Lead Detective",
+      "voiceProfile": "kael",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "edgeRate": "+13%",
+      "edgePitch": "-1Hz"
+    },
+    {
+      "id": "prisoner",
+      "name": "Prisoner",
+      "role": "Unknown Subject",
+      "voiceProfile": "prisoner",
+      "edgeVoice": "en-US-ChristopherNeural",
+      "edgeRate": "+12%",
+      "edgePitch": "-2Hz"
+    },
+    {
+      "id": "kael_radio",
+      "name": "CH-04 // UNKNOWN",
+      "role": "Earpiece Transmission",
+      "voiceProfile": "kael_radio",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "edgeRate": "+13%",
+      "edgePitch": "+0Hz"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ep02_s01_hook",
+      "startSec": 0,
+      "endSec": 4.8,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "normal",
+      "clockMode": "countdown_45",
+      "hitStopFrameOffset": 8,
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "over_shoulder_kael",
+          "dolly": true,
+          "kaelGesture": "slam_table",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 2.4,
+          "preset": "close_face_prisoner",
+          "dolly": true,
+          "kaelGesture": "slam_table",
+          "prisonerGesture": "lean_forward_calm"
+        }
+      ],
+      "sfxTriggers": [
+        { "file": "assets/sfx/vault_beep.wav", "atSec": 0.0, "volume": 0.72 },
+        { "file": "assets/sfx/table_slam.wav", "atSec": 0.25, "volume": 0.90 }
+      ],
+      "dialogue": [
+        {
+          "id": "ep02_l01",
+          "characterId": "prisoner",
+          "text": "Whoa. You didn't reach for the gun. [cyan]Loop fifteen[/cyan] just broke the pattern.",
+          "startOffsetSec": 0.2
+        }
+      ]
+    },
+    {
+      "id": "ep02_s02_interrogation",
+      "startSec": 4.8,
+      "endSec": 13.5,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "normal",
+      "clockMode": "countdown_45",
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "close_face_kael",
+          "dolly": true,
+          "kaelGesture": "slam_table",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 4.2,
+          "preset": "close_face_prisoner",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "lean_forward_calm"
+        }
+      ],
+      "sfxTriggers": [],
+      "dialogue": [
+        {
+          "id": "ep02_l02",
+          "characterId": "kael",
+          "text": "My own note says you're [gold]not the prisoner[/gold]. Talk. Thirty-five seconds before reset.",
+          "startOffsetSec": 0.2
+        },
+        {
+          "id": "ep02_l03",
+          "characterId": "prisoner",
+          "text": "I locked us inside to keep you [cyan]breathing[/cyan]. Check the door's thermal feed.",
+          "startOffsetSec": 4.5
+        }
+      ]
+    },
+    {
+      "id": "ep02_s03_thermal",
+      "startSec": 13.5,
+      "endSec": 25.0,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "blood_qi",
+      "clockMode": "countdown_45",
+      "callout": {
+        "type": "thermal_scanner",
+        "title": "THERMAL FEED // BLAST DOOR",
+        "body": "4 HOSTILES — BREACH AT 00:00",
+        "accent": "crimson",
+        "startSec": 0.25,
+        "endSec": 9.8
+      },
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "blast_door_thermal",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "seated_idle",
+          "thermalActive": true
+        },
+        {
+          "atSec": 4.0,
+          "preset": "wide_vault_dutch",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "lean_forward_calm",
+          "thermalActive": true
+        },
+        {
+          "atSec": 8.0,
+          "preset": "blast_door_thermal",
+          "dolly": true,
+          "kaelGesture": "seated_idle",
+          "prisonerGesture": "seated_idle",
+          "thermalActive": true
+        }
+      ],
+      "sfxTriggers": [
+        { "file": "assets/sfx/heartbeat_dread.wav", "atSec": 0.2, "volume": 0.85 }
+      ],
+      "dialogue": [
+        {
+          "id": "ep02_l04",
+          "characterId": "kael",
+          "text": "Four tactical silhouettes... aimed straight at the lock.",
+          "startOffsetSec": 0.25
+        },
+        {
+          "id": "ep02_l05",
+          "characterId": "prisoner",
+          "text": "Not backup, Detective. A [crimson]cleanup squad[/crimson]. I trigger the loop to stop them executing us.",
+          "startOffsetSec": 3.85
+        }
+      ]
+    },
+    {
+      "id": "ep02_s04_trap",
+      "startSec": 25.0,
+      "endSec": 33.5,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "normal",
+      "clockMode": "countdown_45",
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "over_shoulder_prisoner",
+          "dolly": true,
+          "kaelGesture": "slam_table",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 4.2,
+          "preset": "close_face_kael",
+          "dolly": true,
+          "kaelGesture": "touch_earpiece_dread",
+          "prisonerGesture": "lean_forward_calm"
+        }
+      ],
+      "sfxTriggers": [],
+      "dialogue": [
+        {
+          "id": "ep02_l06",
+          "characterId": "kael",
+          "text": "Precinct Nine doesn't execute its own detectives. Who signed that [gold]kill order[/gold]?",
+          "startOffsetSec": 0.25
+        },
+        {
+          "id": "ep02_l07",
+          "characterId": "prisoner",
+          "text": "Switch your dead earpiece to [cyan]Channel Four[/cyan]. Listen to who's commanding them.",
+          "startOffsetSec": 4.55
+        }
+      ]
+    },
+    {
+      "id": "ep02_s05_horror_cliffhanger",
+      "startSec": 33.5,
+      "endSec": 45.0,
+      "renderMode": "3d_stage",
+      "vaultMode": true,
+      "atmosphere": "time_stop",
+      "clockMode": "countdown_45",
+      "callout": {
+        "type": "radio_waveform",
+        "title": "CH-04 // INTERCEPTED AUDIO",
+        "body": "VOICE MATCH: 99.8% — DET. KAEL",
+        "accent": "cyan",
+        "startSec": 0.55,
+        "endSec": 10.6
+      },
+      "cameraBeats": [
+        {
+          "atSec": 0.0,
+          "preset": "close_face_kael",
+          "dolly": true,
+          "kaelGesture": "touch_earpiece_dread",
+          "prisonerGesture": "seated_idle"
+        },
+        {
+          "atSec": 4.2,
+          "preset": "wide_vault_dutch",
+          "dolly": true,
+          "kaelGesture": "touch_earpiece_dread",
+          "prisonerGesture": "lean_forward_calm"
+        },
+        {
+          "atSec": 8.0,
+          "preset": "clock_closeup",
+          "dolly": true,
+          "kaelGesture": "touch_earpiece_dread",
+          "prisonerGesture": "seated_idle"
+        }
+      ],
+      "sfxTriggers": [
+        { "file": "assets/sfx/radio_static.wav", "atSec": 0.05, "volume": 0.85 },
+        { "file": "assets/sfx/horror_riser.wav", "atSec": 6.4, "volume": 0.72 },
+        { "file": "assets/sfx/vault_beep.wav", "atSec": 10.85, "volume": 0.88 }
+      ],
+      "dialogue": [
+        {
+          "id": "ep02_l08",
+          "characterId": "kael_radio",
+          "text": "Breach team locked on Vault Forty-Five. Put two rounds in the [crimson]detective[/crimson].",
+          "startOffsetSec": 0.65,
+          "emphasis": "intense"
+        },
+        {
+          "id": "ep02_l09",
+          "characterId": "kael",
+          "text": "Wait... that's [crimson]my voice[/crimson].",
+          "startOffsetSec": 7.9,
+          "emphasis": "whisper"
+        }
+      ]
+    }
+  ]
+}

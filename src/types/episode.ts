@@ -3,7 +3,11 @@ export type VoiceProfile =
   | 'deep_villain'
   | 'rival_male'
   | 'lead_female'
-  | 'system_narrator';
+  | 'system_narrator'
+  | 'kael'
+  | 'prisoner'
+  | 'kael_radio'
+  | 'kael_clone_live';
 
 export type LegacyFfmpegProfile =
   | 'protagonist'
@@ -22,6 +26,30 @@ export type Action3D =
   | 'punch_strike'
   | 'turn_camera_orbit';
 
+export type VaultCameraPreset =
+  | 'over_shoulder_kael'
+  | 'over_shoulder_prisoner'
+  | 'close_face_kael'
+  | 'close_face_prisoner'
+  | 'wide_vault_dutch'
+  | 'clock_closeup'
+  | 'wrist_tally_closeup'
+  | 'under_table_reveal'
+  | 'blast_door_thermal'
+  | 'door_breach_smoke';
+
+export type VaultGesture =
+  | 'seated_idle'
+  | 'reach_holster'
+  | 'slam_table'
+  | 'lean_forward_calm'
+  | 'check_wrist_shock'
+  | 'duck_under_table'
+  | 'touch_earpiece_dread'
+  | 'dark_coat_swap'
+  | 'raise_weapon'
+  | 'clone_step_through_smoke';
+
 export type CameraMotion =
   | 'ken_burns_in'
   | 'ken_burns_out'
@@ -36,6 +64,8 @@ export type AtmosphereMode =
   | 'blood_qi';
 
 export type HudAccent = 'gold' | 'cyan' | 'crimson';
+
+export type CaptionColorTag = 'gold' | 'cyan' | 'crimson' | 'normal';
 
 export interface EpisodeCharacter {
   id: string;
@@ -56,6 +86,32 @@ export interface HudBannerSpec {
   delaySec?: number;
 }
 
+export interface VaultCalloutSpec {
+  type: 'wrist_tally' | 'table_note' | 'thermal_scanner' | 'radio_waveform' | 'clock_override';
+  title: string;
+  body: string;
+  accent: HudAccent;
+  startSec?: number; // relative to scene start (default 0)
+  endSec?: number;   // relative to scene start (default scene duration)
+}
+
+export interface VaultCameraBeat {
+  atSec: number; // relative to scene start
+  preset: VaultCameraPreset;
+  dolly?: boolean; // smooth drift during beat
+  kaelGesture?: VaultGesture;
+  prisonerGesture?: VaultGesture;
+  showClone?: boolean;
+  thermalActive?: boolean;
+  doorOpen?: number; // 0..1 target blast door openness
+  redStrobe?: boolean;
+}
+
+export interface TimeWindow {
+  startSec: number; // absolute episode seconds
+  endSec: number;   // absolute episode seconds
+}
+
 export interface SfxTrigger {
   file: string;
   atSec: number; // offset relative to scene start
@@ -65,19 +121,28 @@ export interface SfxTrigger {
 export interface DialogueLine {
   id: string;
   characterId: string;
-  text: string; // supports [gold]...[/gold] and [cyan]...[/cyan] inline markup
+  text: string; // supports [gold], [cyan], and [crimson] inline markup
   startOffsetSec: number; // relative to scene start
   durationSec?: number;
   emphasis?: 'normal' | 'intense' | 'whisper';
+}
+
+export interface EndCardSpec {
+  startSec: number; // absolute episode time to smash cut to black + title card
+  title: string;
+  subtitle?: string;
+  accent?: HudAccent;
 }
 
 export interface EpisodeScene {
   id: string;
   startSec: number;
   endSec: number;
-  /** Hybrid Stage 1.5 scene router (defaults to 'parallax_image' when omitted) */
+  /** Hybrid scene router (defaults to 'parallax_image') */
   renderMode?: RenderMode;
-  /** Used in 'parallax_image' mode (or fallback plate) */
+  /** Stage 2 noir-thriller vault mode inside Scene3D */
+  vaultMode?: boolean;
+  /** Used in 'parallax_image' mode */
   imageFile?: string;
   visualPrompt?: string;
   cameraMotion?: CameraMotion;
@@ -91,6 +156,13 @@ export interface EpisodeScene {
   cameraOrbit3d?: boolean;
   showRivalRig?: boolean;
   sceneAccent?: HudAccent;
+  /** Vault 45 beat-synced camera & lighting cues */
+  cameraBeats?: VaultCameraBeat[];
+  fluorescentFlickers?: TimeWindow[]; // absolute episode times when ceiling light dies/flickers
+  clockGlitchAtFrame?: number; // e.g., 1020 for Ep 3 -> glitch from 00:00 to cyan 00:46
+  clockMode?: 'countdown_45' | 'glitch_to_46';
+  callout?: VaultCalloutSpec;
+  topMicroBadge?: string;
   /** Shared dramatic effects */
   hitStopFrameOffset?: number;
   atmosphere: AtmosphereMode;
@@ -105,8 +177,14 @@ export interface EpisodeData {
   fps: 30;
   width: 1080;
   height: 1920;
+  /** Explicit exact episode duration in seconds (optional; otherwise max scene endSec) */
+  durationSec?: number;
   bgmTrack?: string;
   bgmVolumeDb?: number;
+  /** Absolute episode windows where BGM drops dead silent before horror reveals */
+  bgmMuteWindows?: TimeWindow[];
+  topMicroBadge?: string;
+  endCard?: EndCardSpec;
   characters: EpisodeCharacter[];
   scenes: EpisodeScene[];
 }
@@ -117,7 +195,7 @@ export interface WordTimestamp {
   endMs: number;
   lineId?: string;
   characterId?: string;
-  colorTag?: 'gold' | 'cyan' | 'normal';
+  colorTag?: CaptionColorTag;
 }
 
 export interface EpisodeAudioManifest {
