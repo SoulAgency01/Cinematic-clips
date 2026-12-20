@@ -42,9 +42,10 @@ export const THEME = {
     hudTopPx: 190,
     hudLeftPx: 64,
     hudWidthPx: 816, // stays well left of right rail (64 + 816 = 880 < 910)
-    captionBottomPx: 575, // 1920 - 575 = 1345 (strictly above 1382)
+    captionBottomPx: 590, // 1920 - 590 = 1330 (strictly above y = 1360 & 1382)
     captionLeftPx: 64,
-    captionWidthPx: 816,
+    captionRightPx: 190, // 1080 - 190 = 890 < 910 (strictly left of right action rail)
+    captionWidthPx: 826, // 1080 - 64 - 190 = 826
   },
 } as const;
 

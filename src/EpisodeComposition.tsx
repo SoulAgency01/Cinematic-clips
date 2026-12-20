@@ -2,6 +2,8 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Sequence, useVideoConfig} from 'remotion';
 import {EpisodeAudioManifest, EpisodeData} from './types/episode';
 import {ParallaxScene} from './components/ParallaxScene';
+import {Scene3D} from './components/Scene3D';
+import {VideoClipScene} from './components/VideoClipScene';
 import {RpgHudBanner} from './components/RpgHudBanner';
 import {AtmosphereOverlay} from './components/AtmosphereOverlay';
 import {KineticCaptions} from './components/KineticCaptions';
@@ -17,6 +19,13 @@ export type EpisodeCompositionProps = {
   showSafeArea?: boolean;
   /** Disable <Audio> during silent still-frame QA renders */
   muteAudio?: boolean;
+};
+
+const resolveAsset = (path: string, resolvedPublicDir: string): string => {
+  if (path.startsWith('http') || path.startsWith('data:')) {
+    return path;
+  }
+  return `${resolvedPublicDir}/${path}`.replace(/\/+/g, '/');
 };
 
 export const EpisodeComposition: React.FC<EpisodeCompositionProps> = ({
@@ -40,7 +49,7 @@ export const EpisodeComposition: React.FC<EpisodeCompositionProps> = ({
 
   const masterAudioSrc =
     !muteAudio && audioManifest?.masterAudioFile
-      ? `${resolvedPublicDir}/${audioManifest.masterAudioFile}`.replace(/\/+/g, '/')
+      ? resolveAsset(audioManifest.masterAudioFile, resolvedPublicDir)
       : undefined;
 
   return (
@@ -51,9 +60,72 @@ export const EpisodeComposition: React.FC<EpisodeCompositionProps> = ({
         const durationFrames = Math.max(1, endFrame - startFrame);
         const sceneDurationSec = scene.endSec - scene.startSec;
 
-        const imageSrc = scene.imageFile.startsWith('http') || scene.imageFile.startsWith('data:')
-          ? scene.imageFile
-          : `${resolvedPublicDir}/${scene.imageFile}`.replace(/\/+/g, '/');
+        const mode = scene.renderMode ?? 'parallax_image';
+
+        const overlays = (
+          <>
+            <AtmosphereOverlay
+              mode={scene.atmosphere}
+              durationInFrames={durationFrames}
+            />
+            {scene.hudBanner && (
+              <RpgHudBanner
+                banner={scene.hudBanner}
+                sceneDurationFrames={durationFrames}
+              />
+            )}
+            <KineticCaptions
+              words={audioManifest?.words}
+              fallbackLines={scene.dialogue}
+              sceneStartSec={scene.startSec}
+              sceneDurationSec={sceneDurationSec}
+              speakerNameById={speakerNameById}
+            />
+          </>
+        );
+
+        let sceneBody: React.ReactNode;
+        if (mode === '3d_stage') {
+          sceneBody = (
+            <Scene3D
+              modelGlb={scene.modelGlb}
+              animationName={scene.animationName}
+              action3d={scene.action3d}
+              cameraOrbit3d={scene.cameraOrbit3d}
+              showRivalRig={scene.showRivalRig}
+              sceneAccent={scene.sceneAccent}
+              durationInFrames={durationFrames}
+              hitStopFrameOffset={scene.hitStopFrameOffset}
+            >
+              {overlays}
+            </Scene3D>
+          );
+        } else if (mode === 'video_clip' && scene.videoFile) {
+          sceneBody = (
+            <VideoClipScene
+              videoSrc={resolveAsset(scene.videoFile, resolvedPublicDir)}
+              muted={scene.videoMuted ?? true}
+              durationInFrames={durationFrames}
+              hitStopFrameOffset={scene.hitStopFrameOffset}
+            >
+              {overlays}
+            </VideoClipScene>
+          );
+        } else {
+          const imageSrc = scene.imageFile
+            ? resolveAsset(scene.imageFile, resolvedPublicDir)
+            : '';
+          sceneBody = (
+            <ParallaxScene
+              imageSrc={imageSrc}
+              cameraMotion={scene.cameraMotion ?? 'ken_burns_in'}
+              durationInFrames={durationFrames}
+              hitStopFrameOffset={scene.hitStopFrameOffset}
+            >
+              {overlays}
+            </ParallaxScene>
+          );
+        }
 
         return (
           <Sequence
@@ -62,32 +134,7 @@ export const EpisodeComposition: React.FC<EpisodeCompositionProps> = ({
             durationInFrames={durationFrames}
             name={scene.id}
           >
-            <ParallaxScene
-              imageSrc={imageSrc}
-              cameraMotion={scene.cameraMotion}
-              durationInFrames={durationFrames}
-              hitStopFrameOffset={scene.hitStopFrameOffset}
-            >
-              <AtmosphereOverlay
-                mode={scene.atmosphere}
-                durationInFrames={durationFrames}
-              />
-
-              {scene.hudBanner && (
-                <RpgHudBanner
-                  banner={scene.hudBanner}
-                  sceneDurationFrames={durationFrames}
-                />
-              )}
-
-              <KineticCaptions
-                words={audioManifest?.words}
-                fallbackLines={scene.dialogue}
-                sceneStartSec={scene.startSec}
-                sceneDurationSec={sceneDurationSec}
-                speakerNameById={speakerNameById}
-              />
-            </ParallaxScene>
+            {sceneBody}
           </Sequence>
         );
       })}

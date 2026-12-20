@@ -19,6 +19,17 @@ interface StyledToken {
   colorTag: 'gold' | 'cyan' | 'normal';
 }
 
+const FILLER_WORDS = new Set([
+  'a', 'an', 'the', 'my', 'your', 'our', 'his', 'her', 'its', 'in', 'on', 'at', 'to', 'of', 'for', 'by', 'is', 'are', 'be',
+]);
+
+const sanitizeTag = (word: string, tag: 'gold' | 'cyan' | 'normal'): 'gold' | 'cyan' | 'normal' => {
+  if (tag === 'normal') return 'normal';
+  const cleaned = word.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (FILLER_WORDS.has(cleaned)) return 'normal';
+  return tag;
+};
+
 const parseTaggedTokens = (raw: string): StyledToken[] => {
   const tokens: StyledToken[] = [];
   const pattern = /\[(gold|cyan)\](.*?)\[\/\1\]/gi;
@@ -30,7 +41,7 @@ const parseTaggedTokens = (raw: string): StyledToken[] => {
       .split(/\s+/)
       .map((w) => w.trim())
       .filter(Boolean)
-      .forEach((word) => tokens.push({text: word, colorTag: tag}));
+      .forEach((word) => tokens.push({text: word, colorTag: sanitizeTag(word, tag)}));
   };
 
   while ((match = pattern.exec(raw)) !== null) {
@@ -74,7 +85,44 @@ const synthesizeWordsFromDialogue = (
   return out;
 };
 
-const CHUNK_SIZE = 4;
+/**
+ * Balanced 2-3 word grouping per line so we NEVER produce orphan single-word second lines.
+ * Groups per dialogue line so two different speakers never merge into one caption card.
+ */
+const buildBalancedChunks = (words: WordTimestamp[]): WordTimestamp[][] => {
+  const byLine: WordTimestamp[][] = [];
+  for (const w of words) {
+    const lastGrp = byLine[byLine.length - 1];
+    const lineKey = w.lineId ?? w.characterId ?? 'default';
+    const prevKey = lastGrp?.[0] ? (lastGrp[0].lineId ?? lastGrp[0].characterId ?? 'default') : null;
+    if (lastGrp && prevKey === lineKey) {
+      lastGrp.push(w);
+    } else {
+      byLine.push([w]);
+    }
+  }
+
+  const chunks: WordTimestamp[][] = [];
+  for (const lineWords of byLine) {
+    const n = lineWords.length;
+    let i = 0;
+    while (i < n) {
+      const remaining = n - i;
+      if (remaining === 4) {
+        // Split 4 words into 2 + 2 instead of 3 + 1 (no orphan!)
+        chunks.push(lineWords.slice(i, i + 2));
+        i += 2;
+      } else if (remaining <= 3) {
+        chunks.push(lineWords.slice(i, n));
+        break;
+      } else {
+        chunks.push(lineWords.slice(i, i + 3));
+        i += 3;
+      }
+    }
+  }
+  return chunks;
+};
 
 export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
   words,
@@ -88,28 +136,23 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
 
   const currentAbsMs = (sceneStartSec + frame / fps) * 1000;
 
-  // Build normalized word list (use exact timestamps when present, else distribute fallback lines)
   const timelineWords = useMemo(() => {
     const sceneStartMs = sceneStartSec * 1000;
     const sceneEndMs = (sceneStartSec + sceneDurationSec) * 1000;
 
     if (words && words.length > 0) {
-      const inScene = words.filter(
-        (w) => w.endMs > sceneStartMs - 50 && w.startMs < sceneEndMs + 50,
-      );
+      const inScene = words
+        .filter((w) => w.endMs > sceneStartMs - 50 && w.startMs < sceneEndMs + 50)
+        .map((w) => ({
+          ...w,
+          colorTag: sanitizeTag(w.text, w.colorTag ?? 'normal'),
+        }));
       if (inScene.length > 0) return inScene;
     }
     return synthesizeWordsFromDialogue(fallbackLines, sceneStartSec, sceneDurationSec);
   }, [words, fallbackLines, sceneStartSec, sceneDurationSec]);
 
-  // Group into short 3-4 word pages (TikTok/Shorts kinetic style)
-  const chunks = useMemo(() => {
-    const groups: WordTimestamp[][] = [];
-    for (let i = 0; i < timelineWords.length; i += CHUNK_SIZE) {
-      groups.push(timelineWords.slice(i, i + CHUNK_SIZE));
-    }
-    return groups;
-  }, [timelineWords]);
+  const chunks = useMemo(() => buildBalancedChunks(timelineWords), [timelineWords]);
 
   const activeChunk = chunks.find((chunk) => {
     const first = chunk[0];
@@ -135,115 +178,137 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
   const speakerLabel = speakerId ? speakerNameById[speakerId] : undefined;
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        bottom: THEME.safeZone.captionBottomPx,
-        left: THEME.safeZone.captionLeftPx,
-        width: THEME.safeZone.captionWidthPx,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: 10,
-        pointerEvents: 'none',
-        opacity: interpolate(popProgress, [0, 1], [0, 1], {
-          easing: THEME.easings.camera,
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
-        }),
-        transform: `translate3d(0, ${interpolate(popProgress, [0, 1], [18, 0], {
-          easing: THEME.easings.camera,
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
-        }).toFixed(2)}px, 0) scale(${interpolate(popProgress, [0, 1], [0.94, 1], {
-          easing: THEME.easings.camera,
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
-        }).toFixed(4)})`,
-      }}
-    >
-      {speakerLabel && (
-        <div
-          style={{
-            fontFamily: THEME.fonts.sans,
-            fontSize: 18,
-            fontWeight: 700,
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-            color: THEME.colors.gold,
-            backgroundColor: THEME.colors.obsidianGlass,
-            border: `1px solid ${THEME.colors.goldDim}`,
-            padding: '4px 14px',
-            borderRadius: 4,
-          }}
-        >
-          {speakerLabel}
-        </div>
-      )}
-
+    <>
+      {/* Subtle dark lower-third scrim for 100% readability over bright 3D lights / video */}
       <div
         style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 420,
+          height: 390,
+          pointerEvents: 'none',
+          background:
+            'radial-gradient(ellipse 85% 65% at 44% 58%, rgba(4, 6, 12, 0.72) 0%, rgba(4, 6, 12, 0.34) 55%, rgba(4, 6, 12, 0) 100%)',
+        }}
+      />
+
+      {/* Asymmetric safe-zone container: left 64px, right 190px (strictly left of x=910 rail & above y=1360) */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: THEME.safeZone.captionBottomPx,
+          left: THEME.safeZone.captionLeftPx,
+          right: THEME.safeZone.captionRightPx,
           display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
+          flexDirection: 'column',
           alignItems: 'center',
-          columnGap: 26,
-          rowGap: 12,
-          textAlign: 'center',
-          padding: '8px 20px',
+          gap: 10,
+          pointerEvents: 'none',
+          opacity: interpolate(popProgress, [0, 1], [0, 1], {
+            easing: THEME.easings.camera,
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          }),
+          transform: `translate3d(0, ${interpolate(popProgress, [0, 1], [16, 0], {
+            easing: THEME.easings.camera,
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          }).toFixed(2)}px, 0) scale(${interpolate(popProgress, [0, 1], [0.95, 1], {
+            easing: THEME.easings.camera,
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          }).toFixed(4)})`,
         }}
       >
-        {activeChunk.map((w, idx) => {
-          const isSpeaking = currentAbsMs >= w.startMs - 40 && currentAbsMs <= w.endMs + 40;
-          const color =
-            w.colorTag === 'gold'
-              ? THEME.colors.gold
-              : w.colorTag === 'cyan'
-                ? THEME.colors.cyan
-                : THEME.colors.boneWhite;
+        {speakerLabel && (
+          <div
+            style={{
+              fontFamily: THEME.fonts.sans,
+              fontSize: 18,
+              fontWeight: 700,
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              color: THEME.colors.gold,
+              backgroundColor: 'rgba(8, 10, 18, 0.90)',
+              border: `1.5px solid ${THEME.colors.goldDim}`,
+              padding: '4px 14px',
+              borderRadius: 4,
+              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.65)',
+            }}
+          >
+            {speakerLabel}
+          </div>
+        )}
 
-          const wordStartFrame = Math.max(
-            0,
-            Math.round(((w.startMs / 1000) - sceneStartSec) * fps),
-          );
-          const wordEnter = spring({
-            frame: Math.max(0, frame - wordStartFrame),
-            fps,
-            config: THEME.springs.captionPop,
-          });
-          const wordScale = isSpeaking ? 1.07 : 1.0;
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'nowrap',
+            justifyContent: 'center',
+            alignItems: 'center',
+            columnGap: 22,
+            textAlign: 'center',
+            padding: '10px 18px',
+            borderRadius: 10,
+            backgroundColor: 'rgba(5, 7, 14, 0.42)',
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.45)',
+            maxWidth: '100%',
+          }}
+        >
+          {activeChunk.map((w, idx) => {
+            const isSpeaking = currentAbsMs >= w.startMs - 40 && currentAbsMs <= w.endMs + 40;
+            const color =
+              w.colorTag === 'gold'
+                ? THEME.colors.goldBright
+                : w.colorTag === 'cyan'
+                  ? THEME.colors.cyan
+                  : THEME.colors.boneWhite;
 
-          return (
-            <span
-              key={`${w.text}-${idx}-${w.startMs}`}
-              style={{
-                display: 'inline-block',
-                fontFamily: THEME.fonts.sans,
-                fontSize: 48,
-                fontWeight: 900,
-                lineHeight: 1.15,
-                letterSpacing: '0.02em',
-                textTransform: 'uppercase',
-                color,
-                WebkitTextStroke: `4px ${THEME.colors.inkBlack}`,
-                paintOrder: 'stroke fill',
-                textShadow: isSpeaking
-                  ? `0 6px 18px rgba(0,0,0,0.92), 0 0 18px ${
-                      w.colorTag === 'cyan'
-                        ? THEME.colors.cyanDim
-                        : w.colorTag === 'gold'
-                          ? THEME.colors.goldDim
-                          : 'rgba(255,255,255,0.22)'
-                    }`
-                  : '0 4px 12px rgba(0,0,0,0.88)',
-                transform: `scale(${(wordScale * (0.94 + wordEnter * 0.06)).toFixed(3)})`,
-              }}
-            >
-              {w.text}
-            </span>
-          );
-        })}
+            const wordStartFrame = Math.max(
+              0,
+              Math.round(((w.startMs / 1000) - sceneStartSec) * fps),
+            );
+            const wordEnter = spring({
+              frame: Math.max(0, frame - wordStartFrame),
+              fps,
+              config: THEME.springs.captionPop,
+            });
+            const wordScale = isSpeaking ? 1.07 : 1.0;
+
+            return (
+              <span
+                key={`${w.text}-${idx}-${w.startMs}`}
+                style={{
+                  display: 'inline-block',
+                  whiteSpace: 'nowrap',
+                  fontFamily: THEME.fonts.sans,
+                  fontSize: 46,
+                  fontWeight: 900,
+                  lineHeight: 1.12,
+                  letterSpacing: '0.02em',
+                  textTransform: 'uppercase',
+                  color,
+                  WebkitTextStroke: `5px ${THEME.colors.inkBlack}`,
+                  paintOrder: 'stroke fill',
+                  textShadow: isSpeaking
+                    ? `0 6px 20px rgba(0,0,0,0.96), 0 0 18px ${
+                        w.colorTag === 'cyan'
+                          ? THEME.colors.cyanDim
+                          : w.colorTag === 'gold'
+                            ? THEME.colors.goldDim
+                            : 'rgba(255,255,255,0.28)'
+                      }`
+                    : '0 5px 14px rgba(0,0,0,0.95)',
+                  transform: `scale(${(wordScale * (0.94 + wordEnter * 0.06)).toFixed(3)})`,
+                }}
+              >
+                {w.text}
+              </span>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </>
   );
 };

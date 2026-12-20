@@ -11,6 +11,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -67,7 +68,8 @@ def main() -> None:
     npx_bin = find_npx()
     rendered_paths: list[tuple[int, Path]] = []
 
-    print(f"[QA] Rendering 6 safe-area still frames (540x960) for {ep_id}: frames={sample_frames}")
+    gl_backend = os.getenv("REMOTION_GL", "swangle")
+    print(f"[QA] Rendering 6 safe-area still frames (540x960, gl={gl_backend}) for {ep_id}: frames={sample_frames}")
     for idx, frame_no in enumerate(sample_frames):
         out_png = tmp_dir / f"frame_{idx:02d}_f{frame_no:04d}.png"
         cmd = [
@@ -76,6 +78,7 @@ def main() -> None:
             str(out_png),
             f"--frame={frame_no}",
             "--scale=0.5",
+            f"--gl={gl_backend}",
             f"--props={props_file}",
             "--overwrite",
             "--log=error",
@@ -125,7 +128,7 @@ def main() -> None:
     print(f"Episode: {ep_id} ({total_sec:.1f}s @ {fps}fps, {len(episode.get('scenes', []))} scenes)")
     print(f"[PASS] Safe Area Overlay Enabled: top 0-150px, right x>=910px, bottom 28% (y>=1382px)")
     print(f"[{'PASS' if hud_ok else 'FAIL'}] HUD Banner Placement: top=190px, left=64px, width=816px (right edge=880px < 910px)")
-    print(f"[{'PASS' if caption_ok else 'FAIL'}] Kinetic Captions Placement: bottom=575px (y<=1345px < 1382px), width=816px")
+    print(f"[{'PASS' if caption_ok else 'FAIL'}] Kinetic Captions Placement: left=64px, right=190px (x<=890px < 910px), bottom=590px (y<=1330px < 1382px)")
     print(f"[{'PASS' if manifest else 'WARN'}] Word-level Audio Manifest: {'loaded' if manifest else 'fallback timing used'}")
     print(f"[PASS] Contact Sheet Output: {out_sheet}")
 

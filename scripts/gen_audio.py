@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Dual-Mode Audio Pipeline for Dark Cultivation 2.5D Engine.
+"""Dual-Mode Studio Multi-Voice Audio Pipeline (Stage 1.5).
 
-1. Automatically prefers high-craft Colab voice stems if found at:
-   <episode_dir>/voice_colab/<line_id>.wav
-2. Otherwise synthesizes neural speech + word-boundary timestamps via edge-tts.
-3. Pipes each character stem through tailored FFmpeg FX filter chains.
-4. Mixes dialogue + SFX triggers + optional ducked BGM (-20dB under speech).
-5. Normalizes final master with two-pass FFmpeg loudnorm to -14 LUFS, <= -1 dBTP.
-6. Verifies output duration/sample-rate via ffprobe and mirrors to public/episodes/<id>/audio/.
+Key fixes in Stage 1.5:
+- Explicitly resamples EVERY voice stem to 44100 Hz FIRST before any pitch/tempo
+  adjustment, fixing the 24kHz edge-tts squeaky/chipmunk speed-up bug.
+- Probes exact input sample rate & duration via ffprobe and logs raw vs processed
+  duration so pitch/tempo regressions are immediately caught.
+- 5 distinct niche-neutral actor voice profiles (+ backward-compatible Stage 1 aliases).
+- Dual Voice Mode: prefers <episode_dir>/voice_colab/<line_id>.wav when present.
+- Auto-ducked procedural/custom BGM (-18dB under speech via FFmpeg sidechaincompress),
+  SFX mixing, and two-pass loudnorm mastering to -14.0 LUFS / <= -1.0 dBTP (48kHz stereo).
 
 Usage:
-    python scripts/gen_audio.py episodes/ep00_test
+    python scripts/gen_audio.py episodes/ep00_v2
 """
 from __future__ import annotations
 
@@ -26,40 +28,90 @@ from typing import Any
 import edge_tts
 
 SR = 48000
+WORK_SR = 44100
 TAG_PATTERN = re.compile(r"\[(gold|cyan)\](.*?)\[/\1\]", re.IGNORECASE | re.DOTALL)
 
-# Tailored FFmpeg character filter chains
-FFMPEG_PROFILES: dict[str, str] = {
-    "ancient_god": (
-        "asetrate=44100*0.86,aresample=48000,atempo=1.08,"
-        "bass=g=8:f=110:w=0.7,"
-        "aecho=0.75:0.65:48|96:0.28|0.18,"
-        "acompressor=threshold=-18dB:ratio=3:attack=10:release=140"
-    ),
-    "protagonist": (
-        "aresample=48000,"
-        "highpass=f=85,"
-        "equalizer=f=3200:t=q:w=1.2:g=3,"
-        "acompressor=threshold=-20dB:ratio=2.6:attack=8:release=120"
-    ),
-    "system": (
-        "aresample=48000,"
-        "highpass=f=240,lowpass=f=6800,"
-        "aecho=0.6:0.4:18:0.2,"
-        "acompressor=threshold=-18dB:ratio=3.5:attack=5:release=90"
-    ),
-    "rival": (
-        "asetrate=44100*0.95,aresample=48000,atempo=1.04,"
-        "equalizer=f=2600:t=q:w=1.2:g=3.5,"
-        "acompressor=threshold=-19dB:ratio=3:attack=8:release=120"
-    ),
-    "female_cultivator": (
-        "aresample=48000,"
-        "highpass=f=120,"
-        "equalizer=f=4200:t=q:w=1.0:g=2.5,"
-        "acompressor=threshold=-20dB:ratio=2.4:attack=10:release=130"
-    ),
+# 5 Distinct Niche-Neutral Studio Actor Defaults
+VOICE_PROFILES: dict[str, dict[str, str]] = {
+    "lead_male": {
+        "edgeVoice": "en-US-AndrewMultilingualNeural",
+        "edgeRate": "+0%",
+        "edgePitch": "+0Hz",
+        "af": (
+            f"aresample={WORK_SR},"
+            "highpass=f=80,"
+            "equalizer=f=3200:t=q:w=1.2:g=2.8,"
+            "equalizer=f=220:t=q:w=1.0:g=1.4,"
+            "acompressor=threshold=-20dB:ratio=2.4:attack=8:release=120"
+        ),
+    },
+    "deep_villain": {
+        "edgeVoice": "en-US-ChristopherNeural",
+        "edgeRate": "-4%",
+        "edgePitch": "-2Hz",
+        # CRITICAL: resample 24kHz -> 44100Hz FIRST, then gentle 0.86x pitch drop,
+        # re-anchor to 44100Hz, and restore natural timing with atempo=1.16 (0.86*1.16=0.9976x).
+        "af": (
+            f"aresample={WORK_SR},"
+            f"asetrate={WORK_SR}*0.86,"
+            f"aresample={WORK_SR},"
+            "atempo=1.16,"
+            "bass=g=4:f=110:w=0.7,"
+            "lowpass=f=9500,"
+            "aecho=0.8:0.75:35:0.18,"
+            "acompressor=threshold=-18dB:ratio=3.0:attack=10:release=150"
+        ),
+    },
+    "rival_male": {
+        "edgeVoice": "en-AU-WilliamNeural",
+        "edgeRate": "+5%",
+        "edgePitch": "+0Hz",
+        "af": (
+            f"aresample={WORK_SR},"
+            "highpass=f=95,"
+            "equalizer=f=2600:t=q:w=1.1:g=3.2,"
+            "acompressor=threshold=-19dB:ratio=2.8:attack=6:release=110"
+        ),
+    },
+    "lead_female": {
+        "edgeVoice": "en-US-AvaMultilingualNeural",
+        "edgeRate": "+0%",
+        "edgePitch": "+0Hz",
+        "af": (
+            f"aresample={WORK_SR},"
+            "highpass=f=110,"
+            "equalizer=f=4200:t=q:w=1.1:g=2.4,"
+            "equalizer=f=260:t=q:w=1.0:g=1.2,"
+            "acompressor=threshold=-20dB:ratio=2.3:attack=10:release=130"
+        ),
+    },
+    "system_narrator": {
+        "edgeVoice": "en-GB-RyanNeural",
+        "edgeRate": "+0%",
+        "edgePitch": "+0Hz",
+        "af": (
+            f"aresample={WORK_SR},"
+            "highpass=f=180,"
+            "lowpass=f=7600,"
+            "equalizer=f=3400:t=q:w=1.2:g=2.6,"
+            "aecho=0.6:0.4:22:0.14,"
+            "acompressor=threshold=-18dB:ratio=3.2:attack=5:release=100"
+        ),
+    },
 }
+
+# Backward-compatible aliases for Stage 1 ep00_test
+PROFILE_ALIASES: dict[str, str] = {
+    "protagonist": "lead_male",
+    "ancient_god": "deep_villain",
+    "rival": "rival_male",
+    "female_cultivator": "lead_female",
+    "system": "system_narrator",
+}
+
+
+def resolve_profile_key(profile: str) -> str:
+    return PROFILE_ALIASES.get(profile, profile if profile in VOICE_PROFILES else "lead_male")
 
 
 def run_cmd(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -119,22 +171,38 @@ async def synth_edge_tts(
     rate: str,
     pitch: str,
     out_mp3: Path,
+    retries: int = 3,
 ) -> list[dict[str, Any]]:
-    communicate = edge_tts.Communicate(clean_text, voice=voice, rate=rate, pitch=pitch, boundary="WordBoundary")
-    words: list[dict[str, Any]] = []
-    with open(out_mp3, "wb") as f:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                start_ms = chunk["offset"] / 10_000.0
-                dur_ms = chunk["duration"] / 10_000.0
-                words.append({
-                    "text": chunk["text"],
-                    "startMs": round(start_ms),
-                    "endMs": round(start_ms + dur_ms),
-                })
-    return words
+    last_err: Exception | None = None
+    for attempt in range(1, retries + 1):
+        try:
+            communicate = edge_tts.Communicate(
+                clean_text,
+                voice=voice,
+                rate=rate,
+                pitch=pitch,
+                boundary="WordBoundary",
+            )
+            words: list[dict[str, Any]] = []
+            with open(out_mp3, "wb") as f:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        f.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        start_ms = chunk["offset"] / 10_000.0
+                        dur_ms = chunk["duration"] / 10_000.0
+                        words.append({
+                            "text": chunk["text"],
+                            "startMs": round(start_ms),
+                            "endMs": round(start_ms + dur_ms),
+                        })
+            if out_mp3.exists() and out_mp3.stat().st_size > 0:
+                return words
+        except Exception as err:
+            last_err = err
+            print(f"  [RETRY] edge-tts attempt {attempt}/{retries} failed ({type(err).__name__}), retrying...")
+            await asyncio.sleep(1.5 * attempt)
+    raise RuntimeError(f"edge-tts failed after {retries} attempts for voice={voice}: {last_err}")
 
 
 def format_vtt_time(ms: float) -> str:
@@ -147,8 +215,8 @@ def format_vtt_time(ms: float) -> str:
 
 def write_vtt(words: list[dict[str, Any]], path: Path) -> None:
     lines = ["WEBVTT", ""]
-    for i in range(0, len(words), 4):
-        grp = words[i:i + 4]
+    for i in range(0, len(words), 3):
+        grp = words[i:i + 3]
         if not grp:
             continue
         lines.append(f"{format_vtt_time(grp[0]['startMs'])} --> {format_vtt_time(grp[-1]['endMs'])}")
@@ -157,18 +225,31 @@ def write_vtt(words: list[dict[str, Any]], path: Path) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def apply_character_fx(src_path: Path, dst_wav: Path, profile: str) -> None:
-    af = FFMPEG_PROFILES.get(profile, FFMPEG_PROFILES["protagonist"])
+def apply_character_fx(src_path: Path, dst_wav: Path, profile: str) -> tuple[int, float, float]:
+    """Probe source sample rate & duration, resample to 44100 Hz FIRST, then apply FX."""
+    key = resolve_profile_key(profile)
+    raw_probe = probe_audio(src_path)
+    raw_sr = int(raw_probe["streams"][0]["sample_rate"])
+    raw_dur = float(raw_probe["format"]["duration"])
+
+    af = VOICE_PROFILES[key]["af"]
+    # Output final processed stem at 48kHz stereo PCM
+    full_af = f"{af},aresample={SR}"
     run_cmd([
         "ffmpeg", "-y", "-i", str(src_path),
-        "-af", af,
+        "-af", full_af,
         "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le",
         str(dst_wav),
     ])
 
+    fx_probe = probe_audio(dst_wav)
+    fx_dur = float(fx_probe["format"]["duration"])
+    ratio = fx_dur / raw_dur if raw_dur > 0 else 1.0
+    print(f"  [FX:{key}] raw={raw_sr}Hz/{raw_dur:.3f}s -> fx={SR}Hz/{fx_dur:.3f}s (dur_ratio={ratio:.2f}x)")
+    return raw_sr, raw_dur, fx_dur
+
 
 def two_pass_loudnorm(src_wav: Path, dst_wav: Path) -> str:
-    # Pass 1: measure
     p1 = run_cmd([
         "ffmpeg", "-y", "-i", str(src_wav),
         "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json",
@@ -177,7 +258,6 @@ def two_pass_loudnorm(src_wav: Path, dst_wav: Path) -> str:
     json_start = p1.stderr.rfind("{")
     json_end = p1.stderr.rfind("}")
     if json_start == -1 or json_end == -1:
-        # Fallback single-pass if silent
         run_cmd([
             "ffmpeg", "-y", "-i", str(src_wav),
             "-af", "loudnorm=I=-14:TP=-1:LRA=11",
@@ -225,6 +305,15 @@ def distribute_words_evenly(
     return out
 
 
+def resolve_bgm_path(root: Path, bgm_rel: str | None) -> Path | None:
+    if not bgm_rel:
+        return None
+    for candidate in (root / bgm_rel, root / "public" / bgm_rel):
+        if candidate.exists():
+            return candidate
+    return None
+
+
 async def build_episode_audio(ep_dir: Path) -> None:
     root = Path(__file__).resolve().parent.parent
     ep_json = ep_dir / "episode.json"
@@ -243,7 +332,7 @@ async def build_episode_audio(ep_dir: Path) -> None:
 
     all_words: list[dict[str, Any]] = []
     line_records: list[dict[str, Any]] = []
-    speech_inputs: list[tuple[Path, float, float]] = []  # (path, start_sec, volume)
+    speech_inputs: list[tuple[Path, float, float]] = []
     sfx_inputs: list[tuple[Path, float, float]] = []
 
     for scene in episode.get("scenes", []):
@@ -260,7 +349,9 @@ async def build_episode_audio(ep_dir: Path) -> None:
             line_id = line["id"]
             char_id = line["characterId"]
             char = chars.get(char_id, {})
-            profile = char.get("ffmpegProfile", "protagonist")
+            raw_profile = char.get("voiceProfile") or char.get("ffmpegProfile") or "lead_male"
+            profile_key = resolve_profile_key(raw_profile)
+            defaults = VOICE_PROFILES[profile_key]
             abs_start = scene_start + float(line.get("startOffsetSec", 0.0))
 
             clean_text, tagged_tokens = parse_color_tokens(line["text"])
@@ -270,20 +361,17 @@ async def build_episode_audio(ep_dir: Path) -> None:
 
             raw_words: list[dict[str, Any]] = []
             if colab_stem.exists():
-                print(f"[VOICE] Using Colab stem for {line_id}: {colab_stem.name}")
-                apply_character_fx(colab_stem, fx_wav, profile)
+                print(f"[VOICE] Using Colab stem for {line_id}: {colab_stem.name} (profile={profile_key})")
+                raw_sr, raw_dur, fx_dur = apply_character_fx(colab_stem, fx_wav, profile_key)
                 source_mode = "colab"
             else:
-                voice = char.get("edgeVoice", "en-US-AndrewMultilingualNeural")
-                rate = char.get("edgeRate", "+0%")
-                pitch = char.get("edgePitch", "+0Hz")
-                print(f"[VOICE] Synthesizing {line_id} via edge-tts ({voice}, profile={profile})")
+                voice = char.get("edgeVoice") or defaults["edgeVoice"]
+                rate = char.get("edgeRate") or defaults["edgeRate"]
+                pitch = char.get("edgePitch") or defaults["edgePitch"]
+                print(f"[VOICE] Synthesizing {line_id} via edge-tts ({voice}, rate={rate}, profile={profile_key})")
                 raw_words = await synth_edge_tts(clean_text, voice, rate, pitch, raw_stem)
-                apply_character_fx(raw_stem, fx_wav, profile)
+                raw_sr, raw_dur, fx_dur = apply_character_fx(raw_stem, fx_wav, profile_key)
                 source_mode = "edge-tts"
-
-            info = probe_audio(fx_wav)
-            dur_sec = float(info["format"]["duration"])
 
             if raw_words:
                 cursor = 0
@@ -298,19 +386,22 @@ async def build_episode_audio(ep_dir: Path) -> None:
                         "colorTag": tag,
                     })
             else:
-                all_words.extend(distribute_words_evenly(tagged_tokens, abs_start, dur_sec, line_id, char_id))
+                all_words.extend(distribute_words_evenly(tagged_tokens, abs_start, fx_dur, line_id, char_id))
 
             speech_inputs.append((fx_wav, abs_start, 1.0))
             line_records.append({
                 "lineId": line_id,
                 "characterId": char_id,
+                "profile": profile_key,
                 "source": source_mode,
                 "audioFile": f"audio/stems/{fx_wav.name}",
                 "startSec": round(abs_start, 3),
-                "durationSec": round(dur_sec, 3),
+                "rawSampleRate": raw_sr,
+                "rawDurationSec": round(raw_dur, 3),
+                "durationSec": round(fx_dur, 3),
             })
 
-    # Mix dialogue bed + SFX + optional ducked BGM
+    # Mix dialogue bed
     dialog_bus = audio_dir / "dialogue_bus.wav"
     cmd_args = ["ffmpeg", "-y", "-f", "lavfi", "-t", f"{total_dur:.3f}", "-i", f"anullsrc=r={SR}:cl=stereo"]
     filter_parts = ["[0:a]volume=1.0[base]"]
@@ -328,39 +419,40 @@ async def build_episode_audio(ep_dir: Path) -> None:
     filter_parts.append(f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0[dbus]")
     run_cmd(cmd_args + ["-filter_complex", ";".join(filter_parts), "-map", "[dbus]", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(dialog_bus)])
 
-    # Build final raw mix with SFX + optional sidechain-ducked BGM (-20dB under speech)
+    # Build raw mix with SFX + auto-ducked BGM (-18dB under dialogue via sidechaincompress)
     mix_raw = audio_dir / "mix_raw.wav"
     m_args = ["ffmpeg", "-y", "-i", str(dialog_bus)]
-    m_filters = ["[0:a]asplit=2[dmain][dkey]"]
-    m_labels = ["[dmain]"]
-    idx = 1
-
     bgm_rel = episode.get("bgmTrack")
-    bgm_path = (root / "public" / bgm_rel) if bgm_rel else None
-    if bgm_path and bgm_path.exists():
-        bgm_db = float(episode.get("bgmVolumeDb", -18))
+    bgm_path = resolve_bgm_path(root, bgm_rel)
+    if bgm_path:
+        bgm_db = float(episode.get("bgmVolumeDb", -10))
         bgm_gain = 10 ** (bgm_db / 20.0)
+        print(f"[BGM] Mixing {bgm_path.name} (base={bgm_db:+.1f}dB, ducked ~-18dB under speech)")
+        m_filters = ["[0:a]asplit=2[dmain][dkey]"]
+        m_labels = ["[dmain]"]
         m_args += ["-stream_loop", "-1", "-i", str(bgm_path)]
-        m_filters.append(f"[{idx}:a]aresample={SR},atrim=0:{total_dur:.3f},volume={bgm_gain:.4f}[bgmraw]")
-        m_filters.append("[bgmraw][dkey]sidechaincompress=threshold=0.02:ratio=12:attack=25:release=320:makeup=1[bgmduck]")
+        m_filters.append(f"[1:a]aresample={SR},aformat=channel_layouts=stereo,atrim=0:{total_dur:.3f},volume={bgm_gain:.4f}[bgmraw]")
+        # Strong smooth ducking (~-18dB gain reduction under active speech)
+        m_filters.append("[bgmraw][dkey]sidechaincompress=threshold=0.015:ratio=12:attack=20:release=320:makeup=1:level_sc=2.0[bgmduck]")
         m_labels.append("[bgmduck]")
-        idx += 1
+        idx = 2
     else:
-        # Consume unused sidechain split
         m_filters = ["[0:a]volume=1.0[dmain]"]
+        m_labels = ["[dmain]"]
+        idx = 1
 
     for sfx_path, start_sec, vol in sfx_inputs:
         delay_ms = max(0, int(round(start_sec * 1000)))
         m_args += ["-i", str(sfx_path)]
         lbl = f"[sfx{idx}]"
-        m_filters.append(f"[{idx}:a]aresample={SR},volume={vol:.3f},adelay={delay_ms}|{delay_ms}{lbl}")
+        m_filters.append(f"[{idx}:a]aresample={SR},aformat=channel_layouts=stereo,volume={vol:.3f},adelay={delay_ms}|{delay_ms}{lbl}")
         m_labels.append(lbl)
         idx += 1
 
     m_filters.append(f"{''.join(m_labels)}amix=inputs={len(m_labels)}:duration=first:normalize=0,atrim=0:{total_dur:.3f}[mout]")
     run_cmd(m_args + ["-filter_complex", ";".join(m_filters), "-map", "[mout]", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(mix_raw)])
 
-    # Two-pass loudnorm master to -14 LUFS
+    # Two-pass loudnorm master to -14.0 LUFS / <= -1.0 dBTP
     master_wav = audio_dir / "master.wav"
     loud_info = two_pass_loudnorm(mix_raw, master_wav)
     final_probe = probe_audio(master_wav)

@@ -6,7 +6,7 @@ on:
       episode_dir:
         description: "Episode directory relative to repo root"
         required: true
-        default: "episodes/ep00_test"
+        default: "episodes/ep00_v2"
         type: string
       composition_id:
         description: "Remotion composition ID"
@@ -17,7 +17,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -35,10 +35,10 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg & headless WebGL runtime libs
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq ffmpeg libgl1 libglib2.0-0 libegl1 libgles2 libvulkan1 mesa-vulkan-drivers
 
       - name: Install Node dependencies
         run: npm ci
@@ -46,18 +46,37 @@ jobs:
       - name: Install lightweight Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Ensure procedural SFX and placeholder visuals exist
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Ensure procedural SFX, BGM, and episode visuals exist
         env:
           EP_DIR: ${{ inputs.episode_dir }}
         run: |
           python assets/sfx/generate_sfx.py
-          if [ ! -d "$EP_DIR/visuals" ] || [ -z "$(ls -A "$EP_DIR/visuals" 2>/dev/null)" ]; then
-            echo "No visuals found in $EP_DIR/visuals — generating procedural dark-manhwa plates..."
-            python scripts/make_placeholder_art.py "$EP_DIR"
+          if [ ! -f "assets/bgm/cinematic_pulse.wav" ]; then
+            echo "Generating procedural BGM assets/bgm/cinematic_pulse.wav..."
+            python scripts/generate_bgm.py
           else
-            EP_ID=$(python -c "import json,sys; print(json.load(open('$EP_DIR/episode.json'))['id'])")
-            mkdir -p "public/episodes/$EP_ID/visuals"
-            cp -f "$EP_DIR/visuals/"* "public/episodes/$EP_ID/visuals/"
+            mkdir -p public/assets/bgm
+            cp -f assets/bgm/cinematic_pulse.wav public/assets/bgm/cinematic_pulse.wav
+          fi
+          NEEDS_PLATES=$(python - <<'PY'
+          import json, os
+          ep = json.load(open(os.environ["EP_DIR"] + "/episode.json"))
+          needs = any((s.get("renderMode", "parallax_image") == "parallax_image" and s.get("imageFile")) for s in ep.get("scenes", []))
+          print("yes" if needs else "no")
+          PY
+          )
+          if [ "$NEEDS_PLATES" = "yes" ]; then
+            if [ ! -d "$EP_DIR/visuals" ] || [ -z "$(ls -A "$EP_DIR/visuals" 2>/dev/null)" ]; then
+              echo "No visuals found in $EP_DIR/visuals — generating procedural placeholder plates..."
+              python scripts/make_placeholder_art.py "$EP_DIR"
+            else
+              EP_ID=$(python -c "import json, os; print(json.load(open(os.environ['EP_DIR'] + '/episode.json'))['id'])")
+              mkdir -p "public/episodes/$EP_ID/visuals"
+              cp -f "$EP_DIR/visuals/"* "public/episodes/$EP_ID/visuals/"
+            fi
           fi
 
       - name: Generate audio & word-level timestamps
@@ -65,12 +84,13 @@ jobs:
           EP_DIR: ${{ inputs.episode_dir }}
         run: python scripts/gen_audio.py "$EP_DIR"
 
-      - name: Generate QA safe-area contact sheet
+      - name: Generate QA safe-area contact sheet (WebGL swangle)
         env:
           EP_DIR: ${{ inputs.episode_dir }}
+          REMOTION_GL: swangle
         run: python scripts/qa_contact_sheet.py "$EP_DIR"
 
-      - name: Render 1080x1920 30fps H.264 MP4
+      - name: Render 1080x1920 30fps H.264 MP4 (WebGL swangle)
         env:
           EP_DIR: ${{ inputs.episode_dir }}
           COMP_ID: ${{ inputs.composition_id }}
@@ -95,6 +115,7 @@ jobs:
           npx remotion render src/index.ts "$COMP_ID" "out/${EP_ID}.mp4" \
             --codec=h264 \
             --crf=17 \
+            --gl=swangle \
             --concurrency=2 \
             --props=remotion-tmp/render_props.json \
             --overwrite

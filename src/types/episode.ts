@@ -1,9 +1,26 @@
-export type FfmpegProfile =
+export type VoiceProfile =
+  | 'lead_male'
+  | 'deep_villain'
+  | 'rival_male'
+  | 'lead_female'
+  | 'system_narrator';
+
+export type LegacyFfmpegProfile =
   | 'protagonist'
   | 'ancient_god'
   | 'system'
   | 'rival'
   | 'female_cultivator';
+
+export type FfmpegProfile = VoiceProfile | LegacyFfmpegProfile;
+
+export type RenderMode = '3d_stage' | 'video_clip' | 'parallax_image';
+
+export type Action3D =
+  | 'walk_forward'
+  | 'confront_idle'
+  | 'punch_strike'
+  | 'turn_camera_orbit';
 
 export type CameraMotion =
   | 'ken_burns_in'
@@ -24,8 +41,9 @@ export interface EpisodeCharacter {
   id: string;
   name: string;
   role: string;
-  edgeVoice: string;
-  ffmpegProfile: FfmpegProfile;
+  edgeVoice?: string;
+  voiceProfile?: VoiceProfile;
+  ffmpegProfile?: FfmpegProfile;
   edgeRate?: string;
   edgePitch?: string;
 }
@@ -57,9 +75,23 @@ export interface EpisodeScene {
   id: string;
   startSec: number;
   endSec: number;
-  imageFile: string;
-  visualPrompt: string;
-  cameraMotion: CameraMotion;
+  /** Hybrid Stage 1.5 scene router (defaults to 'parallax_image' when omitted) */
+  renderMode?: RenderMode;
+  /** Used in 'parallax_image' mode (or fallback plate) */
+  imageFile?: string;
+  visualPrompt?: string;
+  cameraMotion?: CameraMotion;
+  /** Used in 'video_clip' mode */
+  videoFile?: string;
+  videoMuted?: boolean;
+  /** Used in '3d_stage' mode */
+  modelGlb?: string;
+  animationName?: string;
+  action3d?: Action3D;
+  cameraOrbit3d?: boolean;
+  showRivalRig?: boolean;
+  sceneAccent?: HudAccent;
+  /** Shared dramatic effects */
   hitStopFrameOffset?: number;
   atmosphere: AtmosphereMode;
   hudBanner?: HudBannerSpec;
@@ -95,6 +127,7 @@ export interface EpisodeAudioManifest {
   lines: Array<{
     lineId: string;
     characterId: string;
+    profile?: string;
     audioFile: string;
     startSec: number;
     durationSec: number;

@@ -1,0 +1,121 @@
+{
+  "id": "ep00_v2",
+  "title": "Stage 1.5 — Hybrid 3D Motion & Studio Multi-Voice Smoke Test",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgmTrack": "assets/bgm/cinematic_pulse.wav",
+  "bgmVolumeDb": -9,
+  "characters": [
+    {
+      "id": "lead",
+      "name": "Lead",
+      "role": "Primary Protagonist",
+      "voiceProfile": "lead_male",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "edgeRate": "+0%",
+      "edgePitch": "+0Hz"
+    },
+    {
+      "id": "villain",
+      "name": "Adversary",
+      "role": "Heavy Antagonist",
+      "voiceProfile": "deep_villain",
+      "edgeVoice": "en-US-ChristopherNeural",
+      "edgeRate": "-4%",
+      "edgePitch": "-2Hz"
+    },
+    {
+      "id": "rival",
+      "name": "Rival",
+      "role": "Sharp Counterpoint",
+      "voiceProfile": "rival_male",
+      "edgeVoice": "en-AU-WilliamNeural",
+      "edgeRate": "+5%",
+      "edgePitch": "+0Hz"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "startSec": 0,
+      "endSec": 5,
+      "renderMode": "3d_stage",
+      "action3d": "walk_forward",
+      "cameraOrbit3d": false,
+      "showRivalRig": false,
+      "sceneAccent": "cyan",
+      "atmosphere": "normal",
+      "hudBanner": {
+        "label": "STAGE 1.5",
+        "title": "3D MOTION ONLINE",
+        "subtitle": "Articulated Rig • Tracking Camera • Studio Audio",
+        "accent": "cyan",
+        "delaySec": 0.12
+      },
+      "sfxTriggers": [
+        {
+          "file": "assets/sfx/whoosh.wav",
+          "atSec": 0.05,
+          "volume": 0.45
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "v2_line_01",
+          "characterId": "lead",
+          "text": "Moving forward inside a [cyan]real 3D[/cyan] frame now.",
+          "startOffsetSec": 0.3,
+          "emphasis": "intense"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "startSec": 5,
+      "endSec": 10,
+      "renderMode": "3d_stage",
+      "action3d": "punch_strike",
+      "cameraOrbit3d": true,
+      "showRivalRig": true,
+      "sceneAccent": "crimson",
+      "hitStopFrameOffset": 34,
+      "atmosphere": "blood_qi",
+      "hudBanner": {
+        "label": "IMPACT CONFRONTATION",
+        "title": "MULTI-VOICE TEST",
+        "subtitle": "Orbit Camera • Hit-Stop Flash • Auto-Ducked BGM",
+        "accent": "gold",
+        "delaySec": 0.1
+      },
+      "sfxTriggers": [
+        {
+          "file": "assets/sfx/click.wav",
+          "atSec": 1.08,
+          "volume": 0.65
+        },
+        {
+          "file": "assets/sfx/impact.wav",
+          "atSec": 1.13,
+          "volume": 0.85
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "v2_line_02",
+          "characterId": "villain",
+          "text": "Your [gold]momentum[/gold] ends here.",
+          "startOffsetSec": 0.25,
+          "emphasis": "intense"
+        },
+        {
+          "id": "v2_line_03",
+          "characterId": "rival",
+          "text": "Wait, watch that [cyan]counterstrike[/cyan]!",
+          "startOffsetSec": 3.05,
+          "emphasis": "intense"
+        }
+      ]
+    }
+  ]
+}

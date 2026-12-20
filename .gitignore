@@ -42,8 +42,9 @@ renders/
 *.flac
 *.ogg
 
-# Allow tiny tracked test/procedural SFX under assets/sfx/ (<500KB)
+# Allow tiny tracked test/procedural SFX & BGM (<500KB)
 !assets/sfx/*.wav
+!assets/bgm/*.wav
 
 # --- Generated episode runtime artifacts (regenerated in CI/local) ---
 episodes/*/audio/
