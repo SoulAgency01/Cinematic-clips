@@ -1,10 +1,14 @@
 import React from 'react';
 import {Composition, staticFile} from 'remotion';
 import {EpisodeComposition, EpisodeCompositionProps} from './EpisodeComposition';
+import {AuraComposition, AuraCompositionProps} from './aura/AuraComposition';
+import {AuraEpisodeData} from './aura/types';
 import ep01EpisodeJson from '../episodes/ep01_loop14/episode.json';
+import defaultAuraJson from '../episodes/aura_clip01_test/episode.json';
 import {EpisodeAudioManifest, EpisodeData} from './types/episode';
 
 const defaultEpisode = ep01EpisodeJson as EpisodeData;
+const defaultAuraEpisode = defaultAuraJson as unknown as AuraEpisodeData;
 
 export const computeDurationFrames = (episode: EpisodeData): number => {
   const maxSceneEnd = episode.scenes.reduce((acc, s) => Math.max(acc, s.endSec), 0);
@@ -12,11 +16,23 @@ export const computeDurationFrames = (episode: EpisodeData): number => {
   return Math.max(30, Math.round(totalSec * episode.fps));
 };
 
+export const computeAuraDurationFrames = (episode: AuraEpisodeData): number => {
+  const maxShotEnd = episode.shots.reduce((acc, s) => Math.max(acc, s.endFrame), 0);
+  return Math.max(30, Math.round(episode.durationSec * episode.fps) || maxShotEnd);
+};
+
 export const RemotionRoot: React.FC = () => {
   const defaultProps: EpisodeCompositionProps = {
     episode: defaultEpisode,
     publicDir: `episodes/${defaultEpisode.id}`,
     showSafeArea: false, // Clean production output by default (no red debug overlays!)
+    muteAudio: false,
+  };
+
+  const defaultAuraProps: AuraCompositionProps = {
+    episode: defaultAuraEpisode,
+    audioSrc: `episodes/${defaultAuraEpisode.id}/audio/master.wav`,
+    showSafeArea: false,
     muteAudio: false,
   };
 
@@ -59,6 +75,33 @@ export const RemotionRoot: React.FC = () => {
               publicDir: pubDir,
               audioManifest,
               showSafeArea: typedProps.showSafeArea ?? false,
+            },
+          };
+        }}
+      />
+
+      <Composition
+        id="AuraComposition"
+        component={AuraComposition}
+        durationInFrames={computeAuraDurationFrames(defaultAuraEpisode)}
+        fps={defaultAuraEpisode.fps}
+        width={defaultAuraEpisode.width}
+        height={defaultAuraEpisode.height}
+        defaultProps={defaultAuraProps}
+        calculateMetadata={async ({props}) => {
+          const typed = props as AuraCompositionProps;
+          const ep = typed.episode ?? defaultAuraEpisode;
+          return {
+            durationInFrames: computeAuraDurationFrames(ep),
+            fps: ep.fps,
+            width: ep.width,
+            height: ep.height,
+            props: {
+              ...typed,
+              episode: ep,
+              audioSrc: typed.audioSrc ?? `episodes/${ep.id}/audio/master.wav`,
+              showSafeArea: typed.showSafeArea ?? false,
+              muteAudio: typed.muteAudio ?? false,
             },
           };
         }}

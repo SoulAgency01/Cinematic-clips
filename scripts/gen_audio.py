@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Dual-Mode Studio Multi-Voice & Noir Thriller Audio Pipeline (Stage 2).
+"""Dual-Mode Studio Multi-Voice & Beat-Sync Audio Pipeline (Vault 45 + Aura Engine).
 
 Key capabilities:
+- Supports BOTH:
+    (A) Aura Engine episodes (shots[] + flat dialogue[] + sfxCues[] + dropFrame sync)
+    (B) Legacy Vault 45 episodes (scenes[] + scene.dialogue[] + sfxTriggers[])
 - Explicitly resamples EVERY voice stem to 44100 Hz FIRST before any pitch/tempo
   adjustment, preventing the 24kHz edge-tts squeaky speed-up bug.
-- Probes exact input sample rate & duration via ffprobe and logs raw vs processed ratio.
-- Stage 2 Vault 45 cinema voices: kael, prisoner, kael_radio, kael_clone_live
-  + all Stage 1.5 actor profiles + Stage 1 legacy aliases.
-- Inline caption color tags: [gold], [cyan], and [crimson].
-- bgmMuteWindows: hard-silences BGM during scripted horror reveal pauses.
-- Loop timing guardrail: verifies spoken dialogue finishes before episode loop cutoff
-  (e.g. 44.6s for 45.0s episodes, 45.5s for 46.0s episodes) and logs/auto-trims spacing
-  with slight rate bump if needed so ZERO words ever clip!
-- Two-pass loudnorm master to -14.0 LUFS / <= -1.0 dBTP at 48000 Hz stereo.
+- Auto-prioritizes expressive studio stems in <episode_dir>/voice_colab/<line_id>.wav
+  and prints a clear COLAB_STUDIO vs EDGE_TTS_TEST status table (+ [PUBLISH GUARD]
+  reminder for full episodes >= 25s still using edge-tts fallback).
+- Aligns active BGM (prefers mortalume_slowwalk.wav -> aura_phonk_fallback.wav) using
+  bgmDropStartTimeSec from scripts/beat_sync.py so the exact bass drop hits dropFrame.
+- Applies bgmMuteWindows hard-silencing during cold deadpan & comedy cuts.
+- Masters final mix via two-pass loudnorm to -14.0 LUFS / <= -1.0 dBTP @ 48000 Hz stereo.
 """
 from __future__ import annotations
 
@@ -29,9 +30,64 @@ import edge_tts
 
 SR = 48000
 WORK_SR = 44100
-TAG_PATTERN = re.compile(r"\[(gold|cyan|crimson)\](.*?)\[/\1\]", re.IGNORECASE | re.DOTALL)
+TAG_PATTERN = re.compile(r"\[(gold|cyan|crimson|UPPER)\](.*?)\[/\1\]", re.IGNORECASE | re.DOTALL)
 
 VOICE_PROFILES: dict[str, dict[str, str]] = {
+    # --- Aura Engine Voices (Phase 4.4) ---
+    "hero_white": {
+        "edgeVoice": "en-US-AndrewMultilingualNeural",
+        "edgeRate": "+2%",
+        "edgePitch": "-1Hz",
+        "af": (
+            f"aresample={WORK_SR},"
+            "highpass=f=85,"
+            "equalizer=f=3200:t=q:w=1.2:g=3.2,"
+            "equalizer=f=185:t=q:w=1.0:g=1.8,"
+            "acompressor=threshold=-20dB:ratio=2.8:attack=6:release=110"
+        ),
+    },
+    "sidekick_black": {
+        "edgeVoice": "en-AU-WilliamNeural",
+        "edgeRate": "+4%",
+        "edgePitch": "-1Hz",
+        "af": (
+            f"aresample={WORK_SR},"
+            "highpass=f=90,"
+            "equalizer=f=2700:t=q:w=1.1:g=2.8,"
+            "acompressor=threshold=-19dB:ratio=2.7:attack=6:release=105"
+        ),
+    },
+    "giant_villain": {
+        "edgeVoice": "en-US-ChristopherNeural",
+        "edgeRate": "+0%",
+        "edgePitch": "-2Hz",
+        # Resample 24kHz -> 44100Hz FIRST, then deep 0.80x booming pitch + atempo=1.22 + cavern echo
+        "af": (
+            f"aresample={WORK_SR},"
+            f"asetrate={WORK_SR}*0.80,"
+            f"aresample={WORK_SR},"
+            "atempo=1.22,"
+            "bass=g=5.5:f=105:w=0.65,"
+            "lowpass=f=8800,"
+            "aecho=0.82:0.75:45|90:0.22|0.12,"
+            "acompressor=threshold=-18dB:ratio=3.2:attack=10:release=150"
+        ),
+    },
+    "giant_titan": {
+        "edgeVoice": "en-US-ChristopherNeural",
+        "edgeRate": "+0%",
+        "edgePitch": "-2Hz",
+        "af": (
+            f"aresample={WORK_SR},"
+            f"asetrate={WORK_SR}*0.80,"
+            f"aresample={WORK_SR},"
+            "atempo=1.22,"
+            "bass=g=5.5:f=105:w=0.65,"
+            "lowpass=f=8800,"
+            "aecho=0.82:0.75:45|90:0.22|0.12,"
+            "acompressor=threshold=-18dB:ratio=3.2:attack=10:release=150"
+        ),
+    },
     # --- Stage 2 Cinema Voices (Vault 45) ---
     "kael": {
         "edgeVoice": "en-US-AndrewMultilingualNeural",
@@ -49,7 +105,6 @@ VOICE_PROFILES: dict[str, dict[str, str]] = {
         "edgeVoice": "en-US-ChristopherNeural",
         "edgeRate": "+2%",
         "edgePitch": "-2Hz",
-        # Resample 24kHz -> 44100Hz FIRST, then gentle 0.88x pitch drop + atempo=1.136 (0.9997x natural speed)
         "af": (
             f"aresample={WORK_SR},"
             f"asetrate={WORK_SR}*0.88,"
@@ -65,7 +120,6 @@ VOICE_PROFILES: dict[str, dict[str, str]] = {
         "edgeVoice": "en-US-AndrewMultilingualNeural",
         "edgeRate": "+6%",
         "edgePitch": "+0Hz",
-        # Identical base voice to Kael passed through tactical earpiece bandpass + tight compression
         "af": (
             f"aresample={WORK_SR},"
             "highpass=f=480,"
@@ -79,7 +133,6 @@ VOICE_PROFILES: dict[str, dict[str, str]] = {
         "edgeVoice": "en-US-AndrewMultilingualNeural",
         "edgeRate": "+2%",
         "edgePitch": "+0Hz",
-        # Subtle eerie metallic detune (0.985x pitch drop after 44100 Hz resample)
         "af": (
             f"aresample={WORK_SR},"
             f"asetrate={WORK_SR}*0.985,"
@@ -90,7 +143,6 @@ VOICE_PROFILES: dict[str, dict[str, str]] = {
             "acompressor=threshold=-19dB:ratio=3.2:attack=8:release=120"
         ),
     },
-    # --- Stage 1.5 Studio Actor Profiles ---
     "lead_male": {
         "edgeVoice": "en-US-AndrewMultilingualNeural",
         "edgeRate": "+0%",
@@ -251,7 +303,7 @@ async def synth_edge_tts(
                             "endMs": round(start_ms + dur_ms),
                         })
             if out_mp3.exists() and out_mp3.stat().st_size > 0:
-                await asyncio.sleep(0.55)  # Polite pause prevents edge-tts 1006 rate limiting
+                await asyncio.sleep(0.45)
                 return words
         except Exception as err:
             last_err = err
@@ -282,14 +334,14 @@ def write_vtt(words: list[dict[str, Any]], path: Path) -> None:
 
 
 def apply_character_fx(src_path: Path, dst_wav: Path, profile: str) -> tuple[int, float, float]:
-    """Probe source sample rate & duration, resample to 44100 Hz FIRST, then apply FX."""
     key = resolve_profile_key(profile)
     raw_probe = probe_audio(src_path)
     raw_sr = int(raw_probe["streams"][0]["sample_rate"])
     raw_dur = float(raw_probe["format"]["duration"])
 
     af = VOICE_PROFILES[key]["af"]
-    full_af = f"{af},aresample={SR}"
+    trim_silence = "silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB:detection=peak,areverse,silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB:detection=peak,areverse,"
+    full_af = f"{trim_silence}{af},aresample={SR}"
     run_cmd([
         "ffmpeg", "-y", "-i", str(src_path),
         "-af", full_af,
@@ -360,6 +412,19 @@ def distribute_words_evenly(
     return out
 
 
+def resolve_aura_bgm(root: Path, episode: dict) -> Path | None:
+    candidates = [
+        root / "assets" / "bgm" / "mortalume_slowwalk.wav",
+        root / (episode.get("bgmTrack") or "assets/bgm/mortalume_slowwalk.wav"),
+        root / (episode.get("bgmFallbackTrack") or "assets/bgm/aura_phonk_fallback.wav"),
+        root / "assets" / "bgm" / "aura_phonk_fallback.wav",
+    ]
+    for c in candidates:
+        if c.exists() and c.stat().st_size > 1024:
+            return c
+    return None
+
+
 def resolve_bgm_path(root: Path, bgm_rel: str | None) -> Path | None:
     if not bgm_rel:
         return None
@@ -372,8 +437,7 @@ def resolve_bgm_path(root: Path, bgm_rel: str | None) -> Path | None:
 def bump_rate(rate_str: str, extra_pct: int) -> str:
     m = re.match(r"([+-]?\d+)%", rate_str.strip())
     base = int(m.group(1)) if m else 0
-    val = base + extra_pct
-    return f"{val:+d}%"
+    return f"{base + extra_pct:+d}%"
 
 
 def build_mute_volume_expr(windows: list[dict[str, float]]) -> str:
@@ -391,40 +455,57 @@ async def build_episode_audio(ep_dir: Path) -> None:
 
     episode = json.loads(ep_json.read_text(encoding="utf-8"))
     ep_id = episode["id"]
-    max_scene_end = max(float(s["endSec"]) for s in episode["scenes"])
-    total_dur = float(episode.get("durationSec", max_scene_end))
-    # Leave crisp tail room for seamless loop reset beep (Ep1/Ep2: 44.6s, Ep3: 45.5s)
-    dialog_ceiling = total_dur - 0.40 if total_dur >= 40 else total_dur - 0.08
-    chars = {c["id"]: c for c in episode.get("characters", [])}
+    is_aura = "shots" in episode
+    fps = int(episode.get("fps", 30))
 
+    if is_aura:
+        total_dur = float(episode.get("durationSec", 15.0))
+        dialog_ceiling = total_dur - 0.15
+    else:
+        max_scene_end = max(float(s["endSec"]) for s in episode["scenes"])
+        total_dur = float(episode.get("durationSec", max_scene_end))
+        dialog_ceiling = total_dur - 0.40 if total_dur >= 40 else total_dur - 0.08
+
+    chars = {c["id"]: c for c in episode.get("characters", [])}
     audio_dir = ep_dir / "audio"
     stems_dir = audio_dir / "stems"
     colab_dir = ep_dir / "voice_colab"
     stems_dir.mkdir(parents=True, exist_ok=True)
 
-    # Flatten dialogue list chronologically to inspect collisions & loop fit
     pending_lines: list[dict[str, Any]] = []
     sfx_inputs: list[tuple[Path, float, float]] = []
-    for scene in episode.get("scenes", []):
-        scene_start = float(scene["startSec"])
-        for trig in scene.get("sfxTriggers", []):
-            sfx_path = root / trig["file"]
+
+    if is_aura:
+        for cue in episode.get("sfxCues", []):
+            sfx_path = root / cue["file"]
             if sfx_path.exists():
-                sfx_inputs.append((sfx_path, scene_start + float(trig.get("atSec", 0.0)), float(trig.get("volume", 0.6))))
+                sfx_inputs.append((sfx_path, float(cue["atFrame"]) / fps, float(cue.get("volume", 0.72))))
             else:
-                print(f"[WARN] SFX not found: {sfx_path}")
-        for line in scene.get("dialogue", []):
-            pending_lines.append({
-                "scene_start": scene_start,
-                "abs_start": scene_start + float(line.get("startOffsetSec", 0.0)),
-                "line": line,
-            })
+                print(f"[WARN] Aura SFX not found: {sfx_path}")
+        for line in episode.get("dialogue", []):
+            pending_lines.append({"abs_start": float(line["startSec"]), "line": line})
+    else:
+        for scene in episode.get("scenes", []):
+            scene_start = float(scene["startSec"])
+            for trig in scene.get("sfxTriggers", []):
+                sfx_path = root / trig["file"]
+                if sfx_path.exists():
+                    sfx_inputs.append((sfx_path, scene_start + float(trig.get("atSec", 0.0)), float(trig.get("volume", 0.6))))
+                else:
+                    print(f"[WARN] SFX not found: {sfx_path}")
+            for line in scene.get("dialogue", []):
+                pending_lines.append({
+                    "abs_start": scene_start + float(line.get("startOffsetSec", 0.0)),
+                    "line": line,
+                })
 
     pending_lines.sort(key=lambda item: item["abs_start"])
 
     all_words: list[dict[str, Any]] = []
     line_records: list[dict[str, Any]] = []
     speech_inputs: list[tuple[Path, float, float]] = []
+    status_rows: list[tuple[str, str, str, float]] = []
+    edge_count = 0
 
     prev_end_sec = 0.0
     for idx, item in enumerate(pending_lines):
@@ -432,15 +513,12 @@ async def build_episode_audio(ep_dir: Path) -> None:
         line_id = line["id"]
         char_id = line["characterId"]
         char = chars.get(char_id, {})
-        raw_profile = char.get("voiceProfile") or char.get("ffmpegProfile") or "lead_male"
+        raw_profile = char.get("voiceProfile") or char.get("ffmpegProfile") or char_id
         profile_key = resolve_profile_key(raw_profile)
         defaults = VOICE_PROFILES[profile_key]
 
         desired_start = item["abs_start"]
-        next_desired = pending_lines[idx + 1]["abs_start"] if idx + 1 < len(pending_lines) else dialog_ceiling
-        # Guard against overlap with previous line while keeping tight dramatic cadence
-        actual_start = max(desired_start, prev_end_sec + (0.08 if idx > 0 else 0.0))
-        max_slot = max(0.8, (next_desired if idx + 1 < len(pending_lines) else dialog_ceiling) - actual_start)
+        actual_start = max(desired_start, prev_end_sec + (0.06 if idx > 0 else 0.0))
 
         clean_text, tagged_tokens = parse_color_tokens(line["text"])
         colab_stem = colab_dir / f"{line_id}.wav"
@@ -449,33 +527,36 @@ async def build_episode_audio(ep_dir: Path) -> None:
 
         raw_words: list[dict[str, Any]] = []
         if colab_stem.exists():
-            print(f"[VOICE] Using Colab stem for {line_id}: {colab_stem.name} (profile={profile_key})")
             raw_sr, raw_dur, fx_dur = apply_character_fx(colab_stem, fx_wav, profile_key)
-            source_mode = "colab"
+            source_mode = "COLAB_STUDIO"
         else:
+            edge_count += 1
             voice = char.get("edgeVoice") or defaults["edgeVoice"]
             base_rate = char.get("edgeRate") or defaults["edgeRate"]
             pitch = char.get("edgePitch") or defaults["edgePitch"]
-            print(f"[VOICE] Synthesizing {line_id} ({char_id} -> {profile_key}, start={actual_start:.2f}s, base_rate={base_rate})")
             raw_words = await synth_edge_tts(clean_text, voice, base_rate, pitch, raw_stem)
             raw_sr, raw_dur, fx_dur = apply_character_fx(raw_stem, fx_wav, profile_key)
 
-            # Natural-cadence guardrail: only bump slightly (+6% max) if this line would breach the final episode cutoff
-            if actual_start + fx_dur > dialog_ceiling and total_dur >= 30:
-                fast_rate = bump_rate(base_rate, 6)
-                print(f"  [GUARD] {line_id} ends at {actual_start + fx_dur:.2f}s > ceiling {dialog_ceiling:.2f}s; gentle bump to rate={fast_rate}")
+            # Gentle rate bump if line would overrun slot / episode ceiling
+            next_start = pending_lines[idx + 1]["abs_start"] if idx + 1 < len(pending_lines) else dialog_ceiling
+            if actual_start + fx_dur > min(dialog_ceiling, next_start - 0.04) and is_aura:
+                fast_rate = bump_rate(base_rate, 10)
+                print(f"  [GUARD] {line_id} ({actual_start:.2f}s + {fx_dur:.2f}s) tight -> bump rate {base_rate}->{fast_rate}")
                 raw_words = await synth_edge_tts(clean_text, voice, fast_rate, pitch, raw_stem)
                 raw_sr, raw_dur, fx_dur = apply_character_fx(raw_stem, fx_wav, profile_key)
-            source_mode = "edge-tts"
+            elif actual_start + fx_dur > dialog_ceiling and total_dur >= 30:
+                fast_rate = bump_rate(base_rate, 6)
+                raw_words = await synth_edge_tts(clean_text, voice, fast_rate, pitch, raw_stem)
+                raw_sr, raw_dur, fx_dur = apply_character_fx(raw_stem, fx_wav, profile_key)
+            source_mode = "EDGE_TTS_TEST"
 
-        if actual_start + fx_dur > dialog_ceiling and total_dur >= 30:
-            # Pull start slightly left if safe and non-overlapping
-            shifted = max(prev_end_sec + 0.05, dialog_ceiling - fx_dur)
+        if actual_start + fx_dur > dialog_ceiling:
+            shifted = max(prev_end_sec + 0.03, dialog_ceiling - fx_dur)
             if shifted < actual_start:
-                print(f"  [GUARD] Shifting {line_id} start {actual_start:.2f}s -> {shifted:.2f}s to fit loop cutoff {dialog_ceiling:.2f}s")
                 actual_start = shifted
 
         prev_end_sec = actual_start + fx_dur
+        status_rows.append((line_id, char_id, source_mode, fx_dur))
 
         if raw_words:
             cursor = 0
@@ -506,6 +587,15 @@ async def build_episode_audio(ep_dir: Path) -> None:
             "durationSec": round(fx_dur, 3),
         })
 
+    print("\n=== VOICE SOURCE STATUS TABLE ===")
+    print(f"{'LINE_ID':<12} {'CHARACTER':<16} {'SOURCE':<15} {'DUR(s)':>6}")
+    for lid, cid, src, dur in status_rows:
+        print(f"{lid:<12} {cid:<16} {src:<15} {dur:>6.2f}")
+    if total_dur >= 25.0 and edge_count > 0:
+        print(
+            f"[PUBLISH GUARD] {edge_count} line(s) in this full episode ({total_dur:.1f}s) used EDGE_TTS_TEST fallback.\n"
+            f"  Drop studio stems into {ep_dir / 'voice_colab'}/ via scripts/export_colab_voice_sheet.py + Colab Chatterbox before final publish!"
+        )
     print(f"[LOOP CHECK] Final spoken word ends at {prev_end_sec:.2f}s (ceiling={dialog_ceiling:.2f}s, total={total_dur:.2f}s)")
 
     # Mix dialogue bed
@@ -513,40 +603,44 @@ async def build_episode_audio(ep_dir: Path) -> None:
     cmd_args = ["ffmpeg", "-y", "-f", "lavfi", "-t", f"{total_dur:.3f}", "-i", f"anullsrc=r={SR}:cl=stereo"]
     filter_parts = ["[0:a]volume=1.0[base]"]
     mix_labels = ["[base]"]
-    input_idx = 1
-
-    for path, start_sec, vol in speech_inputs:
+    for idx_i, (path, start_sec, vol) in enumerate(speech_inputs, start=1):
         delay_ms = max(0, int(round(start_sec * 1000)))
         cmd_args += ["-i", str(path)]
-        lbl = f"[sp{input_idx}]"
-        filter_parts.append(f"[{input_idx}:a]aresample={SR},volume={vol:.3f},adelay={delay_ms}|{delay_ms}{lbl}")
+        lbl = f"[sp{idx_i}]"
+        filter_parts.append(f"[{idx_i}:a]aresample={SR},volume={vol:.3f},adelay={delay_ms}|{delay_ms}{lbl}")
         mix_labels.append(lbl)
-        input_idx += 1
-
     filter_parts.append(f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0,atrim=0:{total_dur:.3f}[dbus]")
     run_cmd(cmd_args + ["-filter_complex", ";".join(filter_parts), "-map", "[dbus]", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(dialog_bus)])
 
-    # Build raw mix with SFX + auto-ducked BGM (-18dB under dialogue) + bgmMuteWindows
+    # Build raw mix with SFX + beat-aligned BGM + hard silence mute windows
     mix_raw = audio_dir / "mix_raw.wav"
     m_args = ["ffmpeg", "-y", "-i", str(dialog_bus)]
-    bgm_rel = episode.get("bgmTrack")
-    bgm_path = resolve_bgm_path(root, bgm_rel)
+    bgm_path = resolve_aura_bgm(root, episode) if is_aura else resolve_bgm_path(root, episode.get("bgmTrack"))
     mute_windows = episode.get("bgmMuteWindows", [])
     mute_expr = build_mute_volume_expr(mute_windows)
 
     if bgm_path:
-        bgm_db = float(episode.get("bgmVolumeDb", -10))
+        bgm_db = float(episode.get("bgmVolumeDb", -7 if is_aura else -10))
         bgm_gain = 10 ** (bgm_db / 20.0)
-        print(f"[BGM] Mixing {bgm_path.name} (base={bgm_db:+.1f}dB, ducked ~-18dB under speech, mute_windows={len(mute_windows)})")
+        offset_sec = float(episode.get("bgmDropStartTimeSec", 0.0)) if is_aura else 0.0
+        print(f"[BGM] Mixing {bgm_path.name} (base={bgm_db:+.1f}dB, dropSeekOffset={offset_sec:+.3f}s, mute_windows={len(mute_windows)})")
         m_filters = ["[0:a]asplit=2[dmain][dkey]"]
         m_labels = ["[dmain]"]
-        m_args += ["-stream_loop", "-1", "-i", str(bgm_path)]
-        bgm_chain = f"[1:a]aresample={SR},aformat=channel_layouts=stereo,atrim=0:{total_dur:.3f},volume={bgm_gain:.4f}"
+        if offset_sec > 0.0:
+            m_args += ["-stream_loop", "-1", "-ss", f"{offset_sec:.3f}", "-i", str(bgm_path)]
+            bgm_chain = f"[1:a]aresample={SR},aformat=channel_layouts=stereo,atrim=0:{total_dur:.3f},volume={bgm_gain:.4f}"
+        elif offset_sec < 0.0:
+            delay_ms = int(round(abs(offset_sec) * 1000))
+            m_args += ["-stream_loop", "-1", "-i", str(bgm_path)]
+            bgm_chain = f"[1:a]aresample={SR},aformat=channel_layouts=stereo,adelay={delay_ms}|{delay_ms},atrim=0:{total_dur:.3f},volume={bgm_gain:.4f}"
+        else:
+            m_args += ["-stream_loop", "-1", "-i", str(bgm_path)]
+            bgm_chain = f"[1:a]aresample={SR},aformat=channel_layouts=stereo,atrim=0:{total_dur:.3f},volume={bgm_gain:.4f}"
         if mute_expr:
             bgm_chain += f",{mute_expr}"
         bgm_chain += "[bgmraw]"
         m_filters.append(bgm_chain)
-        m_filters.append("[bgmraw][dkey]sidechaincompress=threshold=0.015:ratio=12:attack=20:release=320:makeup=1:level_sc=2.0[bgmduck]")
+        m_filters.append("[bgmraw][dkey]sidechaincompress=threshold=0.018:ratio=10:attack=15:release=260:makeup=1:level_sc=2.0[bgmduck]")
         m_labels.append("[bgmduck]")
         idx = 2
     else:
@@ -562,11 +656,9 @@ async def build_episode_audio(ep_dir: Path) -> None:
         extra_fx = ""
         eff_vol = vol
         if sfx_name == "horror_riser.wav":
-            # Stage 2.5 hotfix: -12 dB attenuation + clean fade-out so dialogue stays crystal clear
             eff_vol = vol * (10 ** (-12.0 / 20.0))
             extra_fx = ",afade=t=out:st=1.9:d=0.7"
         elif sfx_name in ("radio_static.wav", "blast_door_hiss.wav"):
-            # Stage 2.5 hotfix: gentle -8 dB below speech
             eff_vol = vol * (10 ** (-8.0 / 20.0))
             if sfx_name == "blast_door_hiss.wav":
                 extra_fx = ",afade=t=out:st=1.1:d=1.0"
@@ -584,7 +676,6 @@ async def build_episode_audio(ep_dir: Path) -> None:
     stream = final_probe["streams"][0]
     print(f"[MASTER] {master_wav} | {loud_info} | {stream['sample_rate']}Hz {stream['channels']}ch | {float(final_probe['format']['duration']):.3f}s")
 
-    # Save timestamps JSON + VTT + manifest
     all_words.sort(key=lambda w: w["startMs"])
     (audio_dir / "words.json").write_text(json.dumps(all_words, indent=2), encoding="utf-8")
     write_vtt(all_words, audio_dir / "captions.vtt")
@@ -597,7 +688,6 @@ async def build_episode_audio(ep_dir: Path) -> None:
     }
     (audio_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
-    # Mirror audio artifacts into public/episodes/<id>/audio/ for Remotion staticFile()
     public_audio_dir = root / "public" / "episodes" / ep_id / "audio"
     public_audio_dir.mkdir(parents=True, exist_ok=True)
     for fname in ("master.wav", "words.json", "captions.vtt", "manifest.json"):

@@ -1,0 +1,619 @@
+{
+  "id": "aura_clip01_test",
+  "title": "Aura I \u2014 Bridge of Giants (15s Showcase Test)",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 15.0,
+  "dropFrame": 270,
+  "bgmDropStartTimeSec": -0.02,
+  "bgmTrack": "assets/bgm/mortalume_slowwalk.wav",
+  "bgmFallbackTrack": "assets/bgm/aura_phonk_fallback.wav",
+  "bgmVolumeDb": -6.0,
+  "bgmMuteWindows": [
+    {
+      "startSec": 6.8,
+      "endSec": 9.0
+    },
+    {
+      "startSec": 12.8,
+      "endSec": 15.0
+    }
+  ],
+  "chromaticPulseFrames": [
+    116,
+    270,
+    286
+  ],
+  "characters": [
+    {
+      "id": "hero_white",
+      "name": "Zero",
+      "glb": "assets/models/hero_white.glb",
+      "atlasPng": "assets/faces/hero_white_atlas.png",
+      "voiceProfile": "hero_white",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "edgeRate": "+14%",
+      "edgePitch": "-1Hz",
+      "position": [
+        -0.62,
+        0,
+        4.0
+      ],
+      "rotationY": 0,
+      "scale": 1.0,
+      "eyeFlareColor": "#1ed2ff",
+      "trailColor": "#28dcff",
+      "showCoin": true
+    },
+    {
+      "id": "sidekick_black",
+      "name": "Ren",
+      "glb": "assets/models/sidekick_black.glb",
+      "atlasPng": "assets/faces/sidekick_black_atlas.png",
+      "voiceProfile": "sidekick_black",
+      "edgeVoice": "en-AU-WilliamNeural",
+      "edgeRate": "+4%",
+      "edgePitch": "-1Hz",
+      "position": [
+        0.68,
+        0,
+        3.85
+      ],
+      "rotationY": 0,
+      "scale": 1.0,
+      "eyeFlareColor": "#20f0b0",
+      "trailColor": "#18d8a0"
+    },
+    {
+      "id": "giant_titan",
+      "name": "Bridge Titan",
+      "glb": "assets/models/giant_titan.glb",
+      "atlasPng": "assets/faces/giant_titan_atlas.png",
+      "voiceProfile": "giant_villain",
+      "edgeVoice": "en-US-ChristopherNeural",
+      "edgeRate": "+14%",
+      "edgePitch": "-2Hz",
+      "position": [
+        0,
+        0,
+        -6.5
+      ],
+      "rotationY": 0,
+      "scale": 1.0,
+      "eyeFlareColor": "#ffd238",
+      "showCrown": true,
+      "showCape": true
+    }
+  ],
+  "skyActs": [
+    {
+      "startFrame": 0,
+      "endFrame": 108,
+      "mode": "golden_sunset",
+      "blendFrames": 1
+    },
+    {
+      "startFrame": 108,
+      "endFrame": 270,
+      "mode": "purple_eclipse",
+      "blendFrames": 18,
+      "showEclipseSun": true,
+      "ashRain": true
+    },
+    {
+      "startFrame": 270,
+      "endFrame": 384,
+      "mode": "crimson_apocalypse",
+      "blendFrames": 10,
+      "ashRain": true
+    },
+    {
+      "startFrame": 384,
+      "endFrame": 450,
+      "mode": "golden_sunset",
+      "blendFrames": 12
+    }
+  ],
+  "magicCircles": [
+    {
+      "id": "titan_ritual_circle",
+      "startFrame": 108,
+      "endFrame": 270,
+      "position": [
+        0,
+        0,
+        -6.5
+      ],
+      "radius": 3.8,
+      "color": "violet",
+      "rings": 3,
+      "spinSpeed": 1.0,
+      "emissiveIntensity": 2.0
+    },
+    {
+      "id": "hero_infinity_circle",
+      "startFrame": 216,
+      "endFrame": 336,
+      "position": [
+        -0.62,
+        0,
+        2.2
+      ],
+      "radius": 2.4,
+      "color": "cyan",
+      "rings": 3,
+      "spinSpeed": 2.1,
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "mangaImpacts": [
+    {
+      "startFrame": 270,
+      "durationFrames": 4,
+      "hitStopFrames": 5,
+      "accentColor": "cyan",
+      "focalX": 0.48,
+      "focalY": 0.56
+    }
+  ],
+  "rankCards": [
+    {
+      "startFrame": 286,
+      "endFrame": 344,
+      "title": "ZERO // SYSTEM ANOMALY",
+      "rankLabel": "RANK: ERROR",
+      "subLabel": "INSUFFICIENT DIMENSIONS",
+      "theme": "cyan_error",
+      "position": "upper_mid"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01_twilight_walk",
+      "startFrame": 0,
+      "endFrame": 108,
+      "cameraPreset": "backward_walk_dolly",
+      "focusCharacter": "hero_white",
+      "secondaryCharacter": "sidekick_black",
+      "fov": 46,
+      "characters": {
+        "hero_white": {
+          "action": "CasualWalk",
+          "expression": "smirk",
+          "position": [
+            -0.52,
+            0,
+            5.2
+          ],
+          "positionEnd": [
+            -0.52,
+            0,
+            2.6
+          ],
+          "rotationY": 0
+        },
+        "sidekick_black": {
+          "action": "CasualWalk",
+          "expression": "deadpan",
+          "position": [
+            0.54,
+            0,
+            5.0
+          ],
+          "positionEnd": [
+            0.54,
+            0,
+            2.4
+          ],
+          "rotationY": 0
+        },
+        "giant_titan": {
+          "action": "Idle",
+          "expression": "deadpan",
+          "position": [
+            0,
+            0,
+            -14.5
+          ],
+          "rotationY": 0
+        }
+      }
+    },
+    {
+      "id": "shot_02_giant_stomp",
+      "startFrame": 108,
+      "endFrame": 204,
+      "cameraPreset": "towering_giant_low_angle",
+      "focusCharacter": "hero_white",
+      "secondaryCharacter": "giant_titan",
+      "fov": 50,
+      "shakeIntensity": 0.34,
+      "shakeStartFrame": 116,
+      "shakeDurationFrames": 18,
+      "characters": {
+        "hero_white": {
+          "action": "Idle",
+          "expression": "deadpan",
+          "position": [
+            -0.65,
+            0,
+            2.2
+          ],
+          "rotationY": 3.14
+        },
+        "sidekick_black": {
+          "action": "Idle",
+          "expression": "shock",
+          "position": [
+            0.7,
+            0,
+            2.0
+          ],
+          "rotationY": 3.14
+        },
+        "giant_titan": {
+          "action": "Stomp",
+          "expression": "glowing_eye_glint",
+          "position": [
+            0,
+            0,
+            -6.5
+          ],
+          "rotationY": 0,
+          "eyeFlare": true
+        }
+      }
+    },
+    {
+      "id": "shot_03a_deadpan_calm",
+      "startFrame": 204,
+      "endFrame": 228,
+      "cameraPreset": "tight_deadpan_face",
+      "focusCharacter": "hero_white",
+      "fov": 35,
+      "characters": {
+        "hero_white": {
+          "action": "Idle",
+          "expression": "closed_eyes_calm",
+          "position": [
+            -0.62,
+            0,
+            2.2
+          ],
+          "rotationY": 0
+        },
+        "sidekick_black": {
+          "action": "Idle",
+          "expression": "deadpan",
+          "position": [
+            0.7,
+            0,
+            2.0
+          ],
+          "rotationY": 0
+        },
+        "giant_titan": {
+          "action": "Idle",
+          "expression": "smirk",
+          "position": [
+            0,
+            0,
+            -6.5
+          ],
+          "rotationY": 0
+        }
+      }
+    },
+    {
+      "id": "shot_03b_eye_glint_ding",
+      "startFrame": 228,
+      "endFrame": 254,
+      "cameraPreset": "tight_deadpan_face",
+      "focusCharacter": "hero_white",
+      "fov": 38,
+      "characters": {
+        "hero_white": {
+          "action": "Idle",
+          "expression": "glowing_eye_glint",
+          "position": [
+            -0.62,
+            0,
+            2.2
+          ],
+          "rotationY": 0,
+          "eyeFlare": true
+        },
+        "sidekick_black": {
+          "action": "Idle",
+          "expression": "deadpan",
+          "position": [
+            0.7,
+            0,
+            2.0
+          ],
+          "rotationY": 0
+        },
+        "giant_titan": {
+          "action": "Idle",
+          "expression": "sweat_panic",
+          "position": [
+            0,
+            0,
+            -6.5
+          ],
+          "rotationY": 0
+        }
+      },
+      "cameraOffset": [
+        0.08,
+        0.04,
+        2.55
+      ]
+    },
+    {
+      "id": "shot_03c_titan_sweat_panic",
+      "startFrame": 254,
+      "endFrame": 270,
+      "cameraPreset": "tight_deadpan_face",
+      "focusCharacter": "giant_titan",
+      "fov": 44,
+      "cameraOffset": [
+        0.0,
+        0.25,
+        6.2
+      ],
+      "characters": {
+        "hero_white": {
+          "action": "Idle",
+          "expression": "glowing_eye_glint",
+          "position": [
+            -0.62,
+            0,
+            2.2
+          ],
+          "rotationY": 0
+        },
+        "giant_titan": {
+          "action": "Idle",
+          "expression": "sweat_panic",
+          "position": [
+            0,
+            0,
+            -6.5
+          ],
+          "rotationY": 0
+        }
+      }
+    },
+    {
+      "id": "shot_04_sky_beam_shockwave",
+      "startFrame": 270,
+      "endFrame": 336,
+      "cameraPreset": "sky_beam_wide",
+      "focusCharacter": "hero_white",
+      "secondaryCharacter": "giant_titan",
+      "fov": 52,
+      "shakeIntensity": 0.48,
+      "shakeStartFrame": 270,
+      "shakeDurationFrames": 24,
+      "vfx": {
+        "groundShatter": true,
+        "infinityDome": true,
+        "skyBeam": true
+      },
+      "characters": {
+        "hero_white": {
+          "action": "CasualWalk",
+          "expression": "smirk",
+          "position": [
+            -0.62,
+            0,
+            2.2
+          ],
+          "positionEnd": [
+            -0.62,
+            0,
+            1.4
+          ],
+          "rotationY": 0,
+          "eyeFlare": true
+        },
+        "sidekick_black": {
+          "action": "Idle",
+          "expression": "shock",
+          "position": [
+            0.78,
+            0,
+            2.4
+          ],
+          "rotationY": 0
+        },
+        "giant_titan": {
+          "action": "BlownBack",
+          "expression": "sweat_panic",
+          "position": [
+            0,
+            0,
+            -6.5
+          ],
+          "positionEnd": [
+            0,
+            1.8,
+            -16.0
+          ],
+          "rotationY": 0
+        }
+      }
+    },
+    {
+      "id": "shot_05_macro_earth_pullback",
+      "startFrame": 336,
+      "endFrame": 384,
+      "cameraPreset": "macro_earth_pullback",
+      "focusCharacter": "hero_white",
+      "fov": 50,
+      "vfx": {
+        "skyBeam": true,
+        "earthShockwave": true
+      },
+      "characters": {
+        "hero_white": {
+          "action": "Idle",
+          "expression": "smirk",
+          "position": [
+            -0.62,
+            0,
+            1.4
+          ]
+        },
+        "giant_titan": {
+          "action": "BlownBack",
+          "expression": "shock",
+          "position": [
+            0,
+            1.8,
+            -16.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "shot_06_deadpan_comedy_loop",
+      "startFrame": 384,
+      "endFrame": 450,
+      "cameraPreset": "tight_deadpan_face",
+      "focusCharacter": "sidekick_black",
+      "fov": 42,
+      "cameraOffset": [
+        0.0,
+        -0.08,
+        4.15
+      ],
+      "vfx": {
+        "shadowHands": true
+      },
+      "characters": {
+        "hero_white": {
+          "action": "Idle",
+          "expression": "smug_wink",
+          "position": [
+            -0.72,
+            0,
+            2.0
+          ],
+          "rotationY": 0.3
+        },
+        "sidekick_black": {
+          "action": "Idle",
+          "expression": "deadpan",
+          "position": [
+            0.55,
+            0,
+            2.1
+          ],
+          "rotationY": 0,
+          "shadowVoid": false
+        },
+        "giant_titan": {
+          "action": "Kneel",
+          "expression": "sweat_panic",
+          "position": [
+            0,
+            0,
+            -16.5
+          ],
+          "rotationY": 0
+        }
+      }
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "l01",
+      "characterId": "hero_white",
+      "speaker": "Zero",
+      "text": "[UPPER]IN THIS TOWN,[/UPPER] giants block the bridge\u2014and everybody kneels.",
+      "startSec": 0.15,
+      "endSec": 3.55,
+      "actingTag": "[deadpan]"
+    },
+    {
+      "id": "l02",
+      "characterId": "giant_titan",
+      "speaker": "Bridge Titan",
+      "text": "Cross that bridge, insects... and I'll [UPPER]CRUSH[/UPPER] you.",
+      "startSec": 3.85,
+      "endSec": 6.65,
+      "actingTag": "[booming_echo]"
+    },
+    {
+      "id": "l03",
+      "characterId": "hero_white",
+      "speaker": "Zero",
+      "text": "[UPPER]You first.[/UPPER]",
+      "startSec": 7.15,
+      "endSec": 8.45,
+      "actingTag": "[deadpan]",
+      "style": "italic"
+    },
+    {
+      "id": "l04",
+      "characterId": "sidekick_black",
+      "speaker": "Ren",
+      "text": "Eleven... zero.",
+      "startSec": 12.95,
+      "endSec": 14.1,
+      "actingTag": "[deadpan]"
+    }
+  ],
+  "sfxCues": [
+    {
+      "file": "assets/sfx/aura/giant_step.wav",
+      "atFrame": 116,
+      "volume": 0.85
+    },
+    {
+      "file": "assets/sfx/aura/silence_cut.wav",
+      "atFrame": 204,
+      "volume": 0.7
+    },
+    {
+      "file": "assets/sfx/aura/eye_glint_ding.wav",
+      "atFrame": 228,
+      "volume": 0.8
+    },
+    {
+      "file": "assets/sfx/aura/coin_clink.wav",
+      "atFrame": 236,
+      "volume": 0.65
+    },
+    {
+      "file": "assets/sfx/aura/sub_boom.wav",
+      "atFrame": 270,
+      "volume": 0.95
+    },
+    {
+      "file": "assets/sfx/aura/stone_shatter.wav",
+      "atFrame": 272,
+      "volume": 0.85
+    },
+    {
+      "file": "assets/sfx/aura/whoosh.wav",
+      "atFrame": 336,
+      "volume": 0.72
+    },
+    {
+      "file": "assets/sfx/aura/silence_cut.wav",
+      "atFrame": 384,
+      "volume": 0.75
+    }
+  ],
+  "loopTitleCard": {
+    "startFrame": 423,
+    "endFrame": 450,
+    "label": "\u2014 AURA I \u2014",
+    "leadText": "In this",
+    "heroWord": "TOWN..."
+  }
+}

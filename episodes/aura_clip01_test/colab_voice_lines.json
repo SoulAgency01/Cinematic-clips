@@ -1,0 +1,45 @@
+{
+  "episodeId": "aura_clip01_test",
+  "title": "Aura I \u2014 Bridge of Giants (15s Showcase Test)",
+  "engine": "aura",
+  "supportedActingTags": [
+    "[deadpan]",
+    "[gasp_tremble]",
+    "[smug_laugh]",
+    "[booming_echo]"
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "speaker": "Zero",
+      "characterId": "hero_white",
+      "text": "IN THIS TOWN, giants block the bridge\u2014and everybody kneels.",
+      "actingTag": "[deadpan]",
+      "startSec": 0.15
+    },
+    {
+      "id": "l02",
+      "speaker": "Bridge Titan",
+      "characterId": "giant_titan",
+      "text": "Cross that bridge, insects... and I'll CRUSH you.",
+      "actingTag": "[booming_echo]",
+      "startSec": 3.85
+    },
+    {
+      "id": "l03",
+      "speaker": "Zero",
+      "characterId": "hero_white",
+      "text": "You first.",
+      "actingTag": "[deadpan]",
+      "startSec": 7.15
+    },
+    {
+      "id": "l04",
+      "speaker": "Ren",
+      "characterId": "sidekick_black",
+      "text": "Eleven... zero.",
+      "actingTag": "[deadpan]",
+      "startSec": 12.95
+    }
+  ]
+}

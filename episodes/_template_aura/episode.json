@@ -1,0 +1,214 @@
+{
+  "_README": "Reusable Master Template for the Option B 'In This Town' Aura Engine. Copy this folder to episodes/<new_ep_id>/ and customize.",
+  "_ENUMS": {
+    "cameraPreset": [
+      "backward_walk_dolly",
+      "tight_deadpan_face",
+      "towering_giant_low_angle",
+      "over_shoulder_confrontation",
+      "sky_beam_wide",
+      "macro_earth_pullback"
+    ],
+    "expression": [
+      "deadpan",
+      "smirk",
+      "closed_eyes_calm",
+      "open_laugh",
+      "shock",
+      "talk_open",
+      "talk_mid",
+      "glowing_eye_glint",
+      "sweat_panic",
+      "smug_wink"
+    ],
+    "action": [
+      "Idle",
+      "CasualWalk",
+      "Sprint",
+      "Stomp",
+      "DapClap",
+      "Kneel",
+      "BlownBack",
+      "Talk"
+    ],
+    "skyActMode": [
+      "golden_sunset",
+      "purple_eclipse",
+      "crimson_apocalypse"
+    ],
+    "rankCardTheme": [
+      "gold_divine",
+      "cyan_error",
+      "crimson_calamity"
+    ],
+    "actingTag": [
+      "[deadpan]",
+      "[gasp_tremble]",
+      "[smug_laugh]",
+      "[booming_echo]"
+    ],
+    "vfxTriggers": [
+      "groundShatter",
+      "infinityDome",
+      "skyBeam",
+      "shadowHands",
+      "earthShockwave"
+    ]
+  },
+  "id": "_template_aura",
+  "title": "Aura Episode Template",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 15.0,
+  "dropFrame": 270,
+  "bgmDropStartTimeSec": 0.0,
+  "bgmTrack": "assets/bgm/mortalume_slowwalk.wav",
+  "bgmFallbackTrack": "assets/bgm/aura_phonk_fallback.wav",
+  "bgmVolumeDb": -6.0,
+  "bgmMuteWindows": [
+    { "startSec": 6.8, "endSec": 9.0 }
+  ],
+  "chromaticPulseFrames": [270],
+  "characters": [
+    {
+      "id": "hero_white",
+      "name": "Zero",
+      "glb": "assets/models/hero_white.glb",
+      "atlasPng": "assets/faces/hero_white_atlas.png",
+      "voiceProfile": "hero_white",
+      "edgeVoice": "en-US-AndrewMultilingualNeural",
+      "position": [-0.62, 0, 4.0],
+      "rotationY": 0,
+      "scale": 1.0,
+      "eyeFlareColor": "#1ed2ff",
+      "trailColor": "#28dcff",
+      "showCoin": true
+    },
+    {
+      "id": "sidekick_black",
+      "name": "Ren",
+      "glb": "assets/models/sidekick_black.glb",
+      "atlasPng": "assets/faces/sidekick_black_atlas.png",
+      "voiceProfile": "sidekick_black",
+      "edgeVoice": "en-AU-WilliamNeural",
+      "position": [0.68, 0, 3.85],
+      "rotationY": 0,
+      "scale": 1.0,
+      "eyeFlareColor": "#20f0b0",
+      "trailColor": "#18d8a0"
+    },
+    {
+      "id": "giant_titan",
+      "name": "Monarch Giant",
+      "glb": "assets/models/giant_titan.glb",
+      "atlasPng": "assets/faces/giant_titan_atlas.png",
+      "voiceProfile": "giant_villain",
+      "edgeVoice": "en-US-ChristopherNeural",
+      "position": [0, 0, -6.5],
+      "rotationY": 0,
+      "scale": 1.0,
+      "eyeFlareColor": "#ffd238",
+      "showCrown": true,
+      "showCape": true
+    }
+  ],
+  "skyActs": [
+    { "startFrame": 0, "endFrame": 120, "mode": "golden_sunset", "blendFrames": 1 },
+    { "startFrame": 120, "endFrame": 270, "mode": "purple_eclipse", "blendFrames": 18, "showEclipseSun": true, "ashRain": true },
+    { "startFrame": 270, "endFrame": 450, "mode": "crimson_apocalypse", "blendFrames": 10, "ashRain": true }
+  ],
+  "magicCircles": [
+    {
+      "id": "example_circle",
+      "startFrame": 210,
+      "endFrame": 330,
+      "position": [-0.62, 0, 2.2],
+      "radius": 2.4,
+      "color": "cyan",
+      "rings": 3,
+      "spinSpeed": 2.0,
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "mangaImpacts": [
+    {
+      "startFrame": 270,
+      "durationFrames": 3,
+      "hitStopFrames": 5,
+      "accentColor": "cyan",
+      "focalX": 0.5,
+      "focalY": 0.55
+    }
+  ],
+  "rankCards": [
+    {
+      "startFrame": 286,
+      "endFrame": 344,
+      "title": "ZERO // SYSTEM ANOMALY",
+      "rankLabel": "RANK: ERROR",
+      "subLabel": "INSUFFICIENT DIMENSIONS",
+      "theme": "cyan_error",
+      "position": "upper_mid"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01_intro",
+      "startFrame": 0,
+      "endFrame": 270,
+      "cameraPreset": "backward_walk_dolly",
+      "focusCharacter": "hero_white",
+      "secondaryCharacter": "sidekick_black",
+      "fov": 46,
+      "characters": {
+        "hero_white": { "action": "CasualWalk", "expression": "smirk", "position": [-0.62, 0, 4.5], "positionEnd": [-0.62, 0, 2.0], "eyeFlare": false, "trail": false },
+        "sidekick_black": { "action": "CasualWalk", "expression": "deadpan", "position": [0.68, 0, 4.4], "positionEnd": [0.68, 0, 1.9], "shadowVoid": false }
+      }
+    },
+    {
+      "id": "shot_02_drop",
+      "startFrame": 270,
+      "endFrame": 450,
+      "cameraPreset": "sky_beam_wide",
+      "focusCharacter": "hero_white",
+      "secondaryCharacter": "giant_titan",
+      "fov": 52,
+      "shakeIntensity": 0.45,
+      "shakeStartFrame": 270,
+      "shakeDurationFrames": 20,
+      "vfx": {
+        "groundShatter": true,
+        "infinityDome": true,
+        "skyBeam": true,
+        "shadowHands": false,
+        "earthShockwave": false
+      },
+      "characters": {
+        "hero_white": { "action": "Idle", "expression": "glowing_eye_glint", "position": [-0.62, 0, 2.0], "eyeFlare": true },
+        "giant_titan": { "action": "BlownBack", "expression": "sweat_panic", "position": [0, 0, -6.5], "positionEnd": [0, 1.5, -16.0] }
+      }
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "l01",
+      "characterId": "hero_white",
+      "speaker": "Zero",
+      "text": "[UPPER]IN THIS TOWN,[/UPPER] replace this hook line.",
+      "startSec": 0.2,
+      "endSec": 3.0,
+      "actingTag": "[deadpan]"
+    }
+  ],
+  "sfxCues": [
+    { "file": "assets/sfx/aura/sub_boom.wav", "atFrame": 270, "volume": 0.92 }
+  ],
+  "loopTitleCard": {
+    "startFrame": 423,
+    "endFrame": 450,
+    "label": "— AURA —",
+    "leadText": "In this",
+    "heroWord": "TOWN..."
+  }
+}

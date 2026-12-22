@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0",
+  "engineOption": "B_to_C_Ready",
+  "blenderFactoryDir": "blender_factory/",
+  "colabNotes": "Each generator script is deterministic & self-contained; run blender --background --python <script> on Colab T4 for Option C Cycles/Eevee native renders with zero asset rebuild.",
+  "assets": [
+    {
+      "glb": "hero_white.glb",
+      "script": "blender_factory/build_hero_white.py",
+      "role": "Lead Hero (Gojo-inspired, snow-white spiky hair, NO blindfold, obsidian coat, silver coin)",
+      "textures": [
+        "public/assets/textures/wool_fabric",
+        "public/assets/faces/hero_white_atlas.png"
+      ],
+      "rigged": true,
+      "glbPath": "public/assets/models/hero_white.glb",
+      "exists": true,
+      "sizeBytes": 750040,
+      "sizeMB": 0.715,
+      "meshCount": 47,
+      "triangleCount": 5172,
+      "animations": [
+        "Idle",
+        "CasualWalk",
+        "Sprint",
+        "Stomp",
+        "DapClap",
+        "Kneel",
+        "BlownBack",
+        "Talk"
+      ],
+      "bones": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot"
+      ]
+    },
+    {
+      "glb": "sidekick_black.glb",
+      "script": "blender_factory/build_sidekick_black.py",
+      "role": "Best Friend (Megumi-inspired, jet-black spiky hair, tactical navy jacket, satchel)",
+      "textures": [
+        "public/assets/textures/wool_fabric",
+        "public/assets/faces/sidekick_black_atlas.png"
+      ],
+      "rigged": true,
+      "glbPath": "public/assets/models/sidekick_black.glb",
+      "exists": true,
+      "sizeBytes": 703676,
+      "sizeMB": 0.671,
+      "meshCount": 43,
+      "triangleCount": 4284,
+      "animations": [
+        "Idle",
+        "CasualWalk",
+        "Sprint",
+        "Stomp",
+        "DapClap",
+        "Kneel",
+        "BlownBack",
+        "Talk"
+      ],
+      "bones": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot"
+      ]
+    },
+    {
+      "glb": "giant_titan.glb",
+      "script": "blender_factory/build_giant_titan.py",
+      "role": "20-ft Armored Giant & Crowned King Variant (violet-gold armor, halo, crown, cape)",
+      "textures": [
+        "public/assets/textures/violet_armor",
+        "public/assets/textures/gold_trim",
+        "public/assets/faces/giant_titan_atlas.png"
+      ],
+      "rigged": true,
+      "glbPath": "public/assets/models/giant_titan.glb",
+      "exists": true,
+      "sizeBytes": 903508,
+      "sizeMB": 0.862,
+      "meshCount": 38,
+      "triangleCount": 5228,
+      "animations": [
+        "Idle",
+        "CasualWalk",
+        "Sprint",
+        "Stomp",
+        "DapClap",
+        "Kneel",
+        "BlownBack",
+        "Talk"
+      ],
+      "bones": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot"
+      ]
+    },
+    {
+      "glb": "shadow_hands.glb",
+      "script": "blender_factory/build_shadow_hands.py",
+      "role": "Giant obsidian clawed shadow hands & ink tendrils",
+      "textures": [],
+      "rigged": false,
+      "glbPath": "public/assets/models/shadow_hands.glb",
+      "exists": true,
+      "sizeBytes": 70700,
+      "sizeMB": 0.067,
+      "meshCount": 20,
+      "triangleCount": 1592,
+      "animations": [],
+      "bones": []
+    },
+    {
+      "glb": "town_bridge.glb",
+      "script": "blender_factory/build_town_biome.py",
+      "role": "Wet reflective cobblestone bridge, slate-blue medieval houses, warm glowing windows, lanterns",
+      "textures": [
+        "public/assets/textures/cobblestone",
+        "public/assets/textures/slate_brick"
+      ],
+      "rigged": false,
+      "glbPath": "public/assets/models/town_bridge.glb",
+      "exists": true,
+      "sizeBytes": 1324228,
+      "sizeMB": 1.263,
+      "meshCount": 234,
+      "triangleCount": 26510,
+      "animations": [],
+      "bones": []
+    },
+    {
+      "glb": "citadel_gate.glb",
+      "script": "blender_factory/build_town_biome.py",
+      "role": "Grand medieval citadel gate with twin spire towers & glowing golden emblem",
+      "textures": [
+        "public/assets/textures/slate_brick",
+        "public/assets/textures/gold_trim"
+      ],
+      "rigged": false,
+      "glbPath": "public/assets/models/citadel_gate.glb",
+      "exists": true,
+      "sizeBytes": 438548,
+      "sizeMB": 0.418,
+      "meshCount": 27,
+      "triangleCount": 4972,
+      "animations": [],
+      "bones": []
+    }
+  ]
+}

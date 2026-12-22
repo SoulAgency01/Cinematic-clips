@@ -1,0 +1,10 @@
+{
+  "episodeId": "aura_clip01_test",
+  "activeBgm": "assets/bgm/aura_phonk_fallback.wav",
+  "detectedBgmDropMs": 8980,
+  "detectedBgmDropSec": 8.98,
+  "targetDropFrame": 270,
+  "targetDropSec": 9.0,
+  "bgmDropStartTimeSec": -0.02,
+  "onsetConfidenceScore": 1.1277
+}

@@ -42,9 +42,16 @@ renders/
 *.flac
 *.ogg
 
-# Allow tiny tracked test/procedural SFX & BGM (<500KB)
+# Allow tiny tracked test/procedural SFX & BGM (<600KB)
 !assets/sfx/*.wav
+!assets/sfx/aura/*.wav
 !assets/bgm/*.wav
+
+# Never commit raw copyrighted/user BGM drops or large Blender .blend master caches
+assets/bgm/raw_*
+blender_factory/sources/
+*.blend
+*.blend1
 
 # --- Generated episode runtime artifacts (regenerated in CI/local) ---
 episodes/*/audio/

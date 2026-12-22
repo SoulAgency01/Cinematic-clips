@@ -1,4 +1,4 @@
-name: Render Dark Cultivation Episode (Cloud MP4)
+name: Render Cinematic Episode (Cloud MP4)
 
 on:
   workflow_dispatch:
@@ -6,12 +6,12 @@ on:
       episode_dir:
         description: "Episode directory relative to repo root"
         required: true
-        default: "episodes/ep01_loop14"
+        default: "episodes/aura_clip01_test"
         type: string
       composition_id:
-        description: "Remotion composition ID"
+        description: "Remotion composition ID (AuraComposition or EpisodeComposition)"
         required: true
-        default: "EpisodeComposition"
+        default: "AuraComposition"
         type: string
 
 jobs:
@@ -49,28 +49,48 @@ jobs:
       - name: TypeScript typecheck
         run: npm run typecheck
 
-      - name: Ensure procedural SFX, BGM, and episode visuals exist
+      - name: Ensure SFX, BGM, and episode assets exist
         env:
           EP_DIR: ${{ inputs.episode_dir }}
+          COMP_ID: ${{ inputs.composition_id }}
         run: |
-          python assets/sfx/generate_sfx.py
-          python scripts/generate_sfx.py
-          python scripts/generate_bgm.py
-          NEEDS_PLATES=$(python - <<'PY'
+          if [ "$COMP_ID" = "AuraComposition" ]; then
+            if [ ! -f "assets/sfx/aura/sub_boom.wav" ]; then
+              python scripts/generate_aura_sfx.py
+            else
+              mkdir -p public/assets/sfx/aura
+              cp -f assets/sfx/aura/*.wav public/assets/sfx/aura/
+            fi
+            if [ ! -f "assets/bgm/aura_phonk_fallback.wav" ]; then
+              python scripts/prepare_bgm.py
+            else
+              mkdir -p public/assets/bgm
+              cp -f assets/bgm/*.wav public/assets/bgm/
+            fi
+            if [ ! -f "public/assets/faces/hero_white_atlas.png" ]; then
+              python scripts/generate_face_atlases.py
+            fi
+            python scripts/beat_sync.py "$EP_DIR"
+          else
+            python assets/sfx/generate_sfx.py
+            python scripts/generate_sfx.py
+            python scripts/generate_bgm.py
+            NEEDS_PLATES=$(python - <<'PY'
           import json, os
           ep = json.load(open(os.environ["EP_DIR"] + "/episode.json"))
           needs = any((s.get("renderMode", "parallax_image") == "parallax_image" and s.get("imageFile")) for s in ep.get("scenes", []))
           print("yes" if needs else "no")
           PY
           )
-          if [ "$NEEDS_PLATES" = "yes" ]; then
-            if [ ! -d "$EP_DIR/visuals" ] || [ -z "$(ls -A "$EP_DIR/visuals" 2>/dev/null)" ]; then
-              echo "No visuals found in $EP_DIR/visuals — generating procedural placeholder plates..."
-              python scripts/make_placeholder_art.py "$EP_DIR"
-            else
-              EP_ID=$(python -c "import json, os; print(json.load(open(os.environ['EP_DIR'] + '/episode.json'))['id'])")
-              mkdir -p "public/episodes/$EP_ID/visuals"
-              cp -f "$EP_DIR/visuals/"* "public/episodes/$EP_ID/visuals/"
+            if [ "$NEEDS_PLATES" = "yes" ]; then
+              if [ ! -d "$EP_DIR/visuals" ] || [ -z "$(ls -A "$EP_DIR/visuals" 2>/dev/null)" ]; then
+                echo "No visuals found in $EP_DIR/visuals — generating procedural placeholder plates..."
+                python scripts/make_placeholder_art.py "$EP_DIR"
+              else
+                EP_ID=$(python -c "import json, os; print(json.load(open(os.environ['EP_DIR'] + '/episode.json'))['id'])")
+                mkdir -p "public/episodes/$EP_ID/visuals"
+                cp -f "$EP_DIR/visuals/"* "public/episodes/$EP_ID/visuals/"
+              fi
             fi
           fi
 
@@ -82,10 +102,16 @@ jobs:
       - name: Generate QA safe-area contact sheet (WebGL swangle)
         env:
           EP_DIR: ${{ inputs.episode_dir }}
+          COMP_ID: ${{ inputs.composition_id }}
           REMOTION_GL: swangle
-        run: python scripts/qa_contact_sheet.py "$EP_DIR"
+        run: |
+          if [ "$COMP_ID" = "AuraComposition" ]; then
+            python scripts/qa_aura_contact_sheet.py "$EP_DIR"
+          else
+            python scripts/qa_contact_sheet.py "$EP_DIR"
+          fi
 
-      - name: Render 1080x1920 30fps H.264 MP4 (WebGL swangle)
+      - name: Render 1080x1920 30fps H.264 MP4 (WebGL swangle, clean feed)
         env:
           EP_DIR: ${{ inputs.episode_dir }}
           COMP_ID: ${{ inputs.composition_id }}
@@ -95,15 +121,24 @@ jobs:
           python - <<'PY'
           import json, os
           ep_dir = os.environ["EP_DIR"]
+          comp_id = os.environ["COMP_ID"]
           ep = json.load(open(f"{ep_dir}/episode.json"))
-          manifest = json.load(open(f"{ep_dir}/audio/manifest.json"))
-          props = {
-              "episode": ep,
-              "audioManifest": manifest,
-              "publicDir": f"episodes/{ep['id']}",
-              "showSafeArea": False,
-              "muteAudio": False,
-          }
+          if comp_id == "AuraComposition":
+              props = {
+                  "episode": ep,
+                  "audioSrc": f"episodes/{ep['id']}/audio/master.wav",
+                  "showSafeArea": False,
+                  "muteAudio": False,
+              }
+          else:
+              manifest = json.load(open(f"{ep_dir}/audio/manifest.json"))
+              props = {
+                  "episode": ep,
+                  "audioManifest": manifest,
+                  "publicDir": f"episodes/{ep['id']}",
+                  "showSafeArea": False,
+                  "muteAudio": False,
+              }
           with open("remotion-tmp/render_props.json", "w") as f:
               json.dump(props, f)
           PY
@@ -122,7 +157,7 @@ jobs:
           EP_ID=$(python -c "import json, os; print(json.load(open(os.environ['EP_DIR'] + '/episode.json'))['id'])")
           OUT_MP4="out/${EP_ID}.mp4"
           test -s "$OUT_MP4"
-          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels:format=duration -of json "$OUT_MP4" | tee remotion-tmp/ffprobe_report.json
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels:format=duration -of json "$OUT_MP4" | tee remotion-tmp/ffprobe_report.json
           python - <<'PY'
           import json
           data = json.load(open("remotion-tmp/ffprobe_report.json"))
@@ -132,8 +167,9 @@ jobs:
           assert v["width"] == 1080 and v["height"] == 1920, f"Unexpected resolution: {v}"
           assert v["r_frame_rate"] in ("30/1", "30"), f"Unexpected fps: {v}"
           assert len(a) >= 1, "Missing audio stream!"
+          assert int(a[0]["sample_rate"]) == 48000, f"Unexpected audio SR: {a[0]}"
           assert dur > 0, "Duration must be > 0!"
-          print(f"FFPROBE PASS: 1080x1920 {v['r_frame_rate']}fps, audio={a[0]['codec_name']}, duration={dur:.2f}s")
+          print(f"FFPROBE PASS: 1080x1920 {v['r_frame_rate']}fps frames={v.get('nb_frames')}, audio={a[0]['codec_name']} {a[0]['sample_rate']}Hz {a[0]['channels']}ch, duration={dur:.2f}s")
           PY
 
       - name: Upload rendered MP4 & QA contact sheet artifacts
