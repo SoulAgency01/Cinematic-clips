@@ -1,5 +1,6 @@
 {
   "projectId": "aura_v_20s",
+  "mode": "mode_b_plus_hybrid",
   "updatedAt": "2026-12-22",
   "targetSpec": {
     "resolution": "1080x1920",
@@ -10,41 +11,56 @@
     "audioSampleRate": 48000,
     "totalDurationSec": 20.3
   },
+  "waterfallOrder": [
+    "Tier 1: Dreamina (Seedance 2.5)",
+    "Tier 2: Google Flow (Veo 3.1 Lite / Omni Flash 1.2, ~50 free credits/day)",
+    "Tier 3: Kling (Kling Video 3.0 Omni / 4.0 — top fallback for facial micro-acting)"
+  ],
   "providers": {
-    "google_flow": {
-      "label": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "tier": "free_daily_credits",
-      "dailyBudgetLabel": "Daily free / trial quota (varies by account)",
-      "creditsRemaining": null,
-      "notes": "Primary I2V engine for all C01-C11 clips; strong motion coherence and clean stylized lighting."
-    },
     "dreamina": {
+      "tierRank": 1,
       "label": "Dreamina (Seedance 2.5)",
       "tier": "free_daily_credits",
-      "dailyBudgetLabel": "Daily refreshing free credits",
+      "dailyBudgetLabel": "Daily refreshing free credits (run FIRST until cap)",
       "creditsRemaining": null,
-      "notes": "Fallback 1 for Action/VFX/Wide/Camera-arc; Fallback 2 for facial acting."
+      "notes": "Primary I2V engine; best dynamic wide shots, crowd physics, shockwaves & camera arcs (C01, C02, C03, C08, C10)."
+    },
+    "google_flow": {
+      "tierRank": 2,
+      "label": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "tier": "free_daily_credits",
+      "dailyBudgetLabel": "~50 free credits/day",
+      "creditsRemaining": null,
+      "notes": "Auto-Fallback 1 when Seedance caps; seamless backup for action & mid-shots."
     },
     "kling": {
-      "label": "Kling (Kling 4.0 / 3.0)",
+      "tierRank": 3,
+      "label": "Kling (Kling Video 3.0 Omni / 4.0)",
       "tier": "free_daily_credits",
       "dailyBudgetLabel": "Daily / monthly free credits",
       "creditsRemaining": null,
-      "notes": "Fallback 1 for Facial acting/close-ups/smirks; Fallback 2 for action/wide."
+      "notes": "Overflow Fallback 2; top choice for tight facial micro-acting, eye darts & smirks (C04, C05, C06, C07, C09, C11)."
     },
     "nano_banana": {
       "label": "Nano Banana (Gemini Web Image Gen)",
       "tier": "free_web",
-      "dailyBudgetLabel": "Free web image generation tier",
+      "dailyBudgetLabel": "Free web tier",
       "creditsRemaining": null,
-      "notes": "Generates 4 cast anchors, C01-C11 start keyframes, and M01 manga impact frame."
+      "notes": "Primary for 4 cast anchors + hero close-ups & manga frame (C05, C06, C07, C11, M01)."
     },
-    "colab_chatterbox": {
-      "label": "Google Colab T4 (Chatterbox TTS)",
+    "colab_flux_nf4": {
+      "label": "Google Colab T4 (FLUX.1-schnell NF4 / RealVisXL fallback)",
       "tier": "free_t4_gpu",
-      "dailyBudgetLabel": "Free T4 GPU session",
+      "dailyBudgetLabel": "Free 15 GB T4 GPU session",
       "creditsRemaining": null,
-      "notes": "Generates line_01.wav-line_06.wav via colab/aura_v_20s_voice.ipynb."
+      "notes": "Overflow batch-generator via colab/aura_v_20s_keyframes_flux.ipynb -> keyframes_20s.zip."
+    },
+    "colab_voice_studio": {
+      "label": "Google Colab T4 (Chatterbox TTS / F5-TTS dual engine)",
+      "tier": "free_t4_gpu",
+      "dailyBudgetLabel": "Free 15 GB T4 GPU session",
+      "creditsRemaining": null,
+      "notes": "3-take audition studio via colab/aura_v_20s_voice.ipynb -> voice_studio_20s.zip."
     }
   },
   "castAnchors": {
@@ -57,7 +73,7 @@
     "M01": {
       "keyframe": "shots_keyframes/M01.png",
       "shots": ["S11"],
-      "timeSec": [11.6, 11.8],
+      "timeSec": [11.6, 12.2],
       "status": "pending",
       "provider": "nano_banana"
     }
@@ -67,9 +83,9 @@
       "lane": "action_wide",
       "durationSec": 4,
       "shots": ["S01", "S02"],
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Dreamina (Seedance 2.5)",
-      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
@@ -78,10 +94,10 @@
       "lane": "action_wide",
       "durationSec": 4,
       "shots": ["S03", "S04", "S05"],
-      "notes": "Verify baked crimson TRAITOR spelling in C02.png before I2V.",
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Dreamina (Seedance 2.5)",
-      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "notes": "TRAITOR already baked in C02.png; I2V animates ONLY footsteps, ripples & rim glow.",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
@@ -90,9 +106,9 @@
       "lane": "action_wide",
       "durationSec": 4,
       "shots": ["S06"],
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Dreamina (Seedance 2.5)",
-      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
@@ -101,9 +117,9 @@
       "lane": "facial_acting",
       "durationSec": 4,
       "shots": ["S07"],
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Kling (Kling 4.0 / 3.0)",
-      "fallback2": "Dreamina (Seedance 2.5)",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
@@ -112,9 +128,9 @@
       "lane": "facial_acting",
       "durationSec": 4,
       "shots": ["S08"],
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Kling (Kling 4.0 / 3.0)",
-      "fallback2": "Dreamina (Seedance 2.5)",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
@@ -123,9 +139,9 @@
       "lane": "facial_acting",
       "durationSec": 4,
       "shots": ["S09"],
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Kling (Kling 4.0 / 3.0)",
-      "fallback2": "Dreamina (Seedance 2.5)",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
@@ -134,10 +150,10 @@
       "lane": "facial_acting",
       "durationSec": 5,
       "shots": ["S10", "S14"],
-      "notes": "Generate 5s clip: tight front deadpan Renn for S10 + tail (2.8-3.8s) reused for S14.",
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Kling (Kling 4.0 / 3.0)",
-      "fallback2": "Dreamina (Seedance 2.5)",
+      "notes": "Generate 5s clip: S10 deadpan + calm tail (2.8-3.8s) reused for S14.",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
@@ -146,9 +162,9 @@
       "lane": "action_wide",
       "durationSec": 4,
       "shots": ["S12", "S13"],
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Dreamina (Seedance 2.5)",
-      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
@@ -157,9 +173,9 @@
       "lane": "facial_acting",
       "durationSec": 4,
       "shots": ["S15"],
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Kling (Kling 4.0 / 3.0)",
-      "fallback2": "Dreamina (Seedance 2.5)",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
@@ -169,9 +185,9 @@
       "durationSec": 4,
       "shots": ["S16"],
       "notes": "Steep top-down vertical two-shot.",
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Dreamina (Seedance 2.5)",
-      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
@@ -181,20 +197,20 @@
       "durationSec": 4,
       "shots": ["S17"],
       "notes": "Dedicated tight close-up Renn smirk.",
-      "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-      "fallback1": "Kling (Kling 4.0 / 3.0)",
-      "fallback2": "Dreamina (Seedance 2.5)",
+      "primary": "Dreamina (Seedance 2.5)",
+      "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
       "keyframeStatus": "pending",
       "status": "pending",
       "usedProvider": null
     }
   },
   "voiceLines": {
-    "line_01": { "file": "voice_studio/line_01.wav", "tag": "[narrator_calm_gritty]", "windowSec": [0.0, 4.2], "status": "pending", "provider": "colab_chatterbox" },
-    "line_02": { "file": "voice_studio/line_02.wav", "tag": "[pip_nervous_fast]", "windowSec": [6.8, 7.8], "status": "pending", "provider": "colab_chatterbox" },
-    "line_03": { "file": "voice_studio/line_03.wav", "tag": "[king_booming_fury]", "windowSec": [7.8, 9.8], "status": "pending", "provider": "colab_chatterbox" },
-    "line_04": { "file": "voice_studio/line_04.wav", "tag": "[renn_ice_cold_deadpan]", "windowSec": [9.8, 11.6], "status": "pending", "provider": "colab_chatterbox" },
-    "line_05": { "file": "voice_studio/line_05.wav", "tag": "[pip_casual_banter]", "windowSec": [15.5, 18.5], "status": "pending", "provider": "colab_chatterbox" },
-    "line_06": { "file": "voice_studio/line_06.wav", "tag": "[renn_amused_smirk]", "windowSec": [18.5, 20.3], "status": "pending", "provider": "colab_chatterbox" }
+    "line_01": { "file": "voice_studio/line_01.wav", "tag": "[narrator_calm_gritty]", "windowSec": [0.0, 4.2], "status": "pending", "provider": "colab_voice_studio" },
+    "line_02": { "file": "voice_studio/line_02.wav", "tag": "[pip_nervous_fast]", "windowSec": [6.8, 7.8], "status": "pending", "provider": "colab_voice_studio" },
+    "line_03": { "file": "voice_studio/line_03.wav", "tag": "[king_booming_fury]", "windowSec": [7.8, 9.8], "status": "pending", "provider": "colab_voice_studio" },
+    "line_04": { "file": "voice_studio/line_04.wav", "tag": "[renn_ice_cold_deadpan]", "windowSec": [9.8, 11.6], "status": "pending", "provider": "colab_voice_studio" },
+    "line_05": { "file": "voice_studio/line_05.wav", "tag": "[pip_casual_banter]", "windowSec": [15.5, 18.5], "status": "pending", "provider": "colab_voice_studio" },
+    "line_06": { "file": "voice_studio/line_06.wav", "tag": "[renn_amused_smirk]", "windowSec": [18.5, 20.3], "status": "pending", "provider": "colab_voice_studio" }
   }
 }

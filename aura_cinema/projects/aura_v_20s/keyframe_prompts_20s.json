@@ -1,0 +1,176 @@
+{
+  "projectId": "aura_v_20s",
+  "styleSeed": 4202026,
+  "nativeResolution": [768, 1344],
+  "outputResolution": [1080, 1920],
+  "palette": {
+    "twilightIndigo": "#131b3a",
+    "warmAmberWindow": "#ff8f1f",
+    "warmYellowWindow": "#ffd24a",
+    "electricBlueAura": "#1d7fff",
+    "electricBlueGlow": "#5bc0ff",
+    "kingAmberEyes": "#ff9c1a"
+  },
+  "hybridRule": "Generate the 4 Master Cast Anchors (cast_renn, cast_pip, cast_king, cast_guards) plus hero close-ups & manga frame (C05, C06, C07, C11, M01) in Nano Banana first, then run colab/aura_v_20s_keyframes_flux.ipynb to batch-fill remaining wide/crowd overflow frames.",
+  "globalStyleSuffix": "beveled Roblox-meets-Cinema 3D stylized character animation frame, smooth chamfered blocky silhouettes with high-craft PBR fabrics and subtle subsurface skin shading, twilight-indigo wet cobblestone medieval town square (#131b3a), slate-roof townhouses with warm amber and yellow glowing square windows (#ff8f1f and #ffd24a), volumetric cool blue moonlight haze, crisp rim lighting, shallow depth of field, anamorphic cinema lens bokeh, vertical 9:16 framing, ultra-sharp render, no UI, no watermarks, no captions",
+  "negativePrompt": "photorealistic human skin, blurry face, deformed hands, extra limbs, misspelled text, black bars, watermark, subtitle, logo, flat 2D cartoon, washed out daylight, neon green",
+  "items": [
+    {
+      "filename": "cast_renn.png",
+      "category": "cast_anchor",
+      "recommendedTool": "nano_banana",
+      "refs": [],
+      "seedOffset": 1,
+      "img2imgStrength": 0.0,
+      "prompt": "Vertical 9:16 full-body character turnaround anchor sheet in clean neutral studio lighting on soft twilight-indigo backdrop (#131b3a). Beveled Roblox-meets-Cinema 3D stylized character: Renn, confident young hero with light warm skin, wavy brown swept hair parted slightly off-center, calm half-lidded eyes, subtle confident posture, golden wheat straw gripped loosely at the corner of his mouth. Wearing an olive-green chunky ribbed knit sweater with visible wool weave, a rich crimson-red scarf fastened with a round brushed-gold brooch and delicate gold leaf trim along the hem, dark charcoal tapered trousers, and sturdy dark leather laced boots. Crisp bevels, subtle PBR cloth texture, soft amber rim light (#ff8f1f) contrasting cool indigo fill. Show clean front 3/4 view and crisp close portrait face lock, no text, no labels."
+    },
+    {
+      "filename": "cast_pip.png",
+      "category": "cast_anchor",
+      "recommendedTool": "nano_banana",
+      "refs": [],
+      "seedOffset": 2,
+      "img2imgStrength": 0.0,
+      "prompt": "Vertical 9:16 full-body character turnaround anchor sheet in clean neutral studio lighting on soft twilight-indigo backdrop (#131b3a). Beveled Roblox-meets-Cinema 3D stylized character: Pip, expressive young baker sidekick with warm dark-brown skin, a small scatter of white flour specks dusted on his right cheek, wide worried eyes, rounded slightly shorter silhouette. Wearing a puffy white knit baker's hat slightly tilted, a cream-colored laced medieval tunic with rolled sleeves, a beige stitched canvas apron with small wooden spoon and pastry brush tucked into the front pocket, brown work trousers, and scuffed leather boots. Crisp chamfered geometry, rich fabric bump, warm amber rim highlight (#ffd24a). Front 3/4 view and expressive face close-up, no text, no labels."
+    },
+    {
+      "filename": "cast_king.png",
+      "category": "cast_anchor",
+      "recommendedTool": "nano_banana",
+      "refs": [],
+      "seedOffset": 3,
+      "img2imgStrength": 0.0,
+      "prompt": "Vertical 9:16 full-body colossal character anchor sheet in dramatic low-angle lighting against deep twilight-indigo (#131b3a). Beveled Roblox-meets-Cinema 3D stylized character: towering colossal King, intimidating broad-shouldered giant scale dwarfing normal townsfolk. Wearing a heavy crimson velvet robe richly embroidered with gold filigree patterns and wide sculpted gold lapels, a heavy layered gold chain necklace holding a glowing red diamond-cut chest pendant, and a chunky faceted golden crown inset with a large red center diamond gem. Dark geometric sculpted beard and mustache, furrowed brow, blazing glowing amber-yellow eyes (#ff9c1a) casting subtle fiery bloom onto his cheekbones. High-craft PBR velvet and brushed gold reflections, no text, no labels."
+    },
+    {
+      "filename": "cast_guards.png",
+      "category": "cast_anchor",
+      "recommendedTool": "nano_banana",
+      "refs": [],
+      "seedOffset": 4,
+      "img2imgStrength": 0.0,
+      "prompt": "Vertical 9:16 lineup reference sheet showing a disciplined squad of 15 to 20 dark-navy and gold armored Royal Guards standing in tight formation on twilight-indigo wet cobblestones (#131b3a). Beveled Roblox-meets-Cinema 3D stylized armor: matte dark-navy steel cuirass with raised polished gold chevron V chest plate, matching dark-navy pauldrons with gold edging, enclosed visored helmets topped with sharp gold brow bands, navy gauntlets and greaves, each guard gripping an upright tall dark-wood spear with gleaming faceted gold spear tip. Moody indigo backlighting with warm amber window bounce (#ff8f1f), crisp metal speculars, no text, no labels."
+    },
+    {
+      "filename": "C01.png",
+      "category": "keyframe_wide",
+      "shots": ["S01", "S02"],
+      "recommendedTool": "colab_flux_overflow",
+      "refs": ["cast_king.png", "cast_pip.png", "cast_renn.png", "cast_guards.png"],
+      "seedOffset": 101,
+      "img2imgStrength": 0.72,
+      "prompt": "Vertical 9:16 high over-the-shoulder establishing shot from behind the towering colossal King's massive crimson gold-embroidered velvet shoulder and chunky golden crown corner in the foreground edge, his outstretched gloved arm pointing straight down into a sprawling twilight-indigo wet cobblestone medieval square (#131b3a). Far below between slate-roof townhouses glowing with warm amber and yellow square windows (#ff8f1f and #ffd24a), a crowd and 15 to 20 dark-navy and gold armored Royal Guards holding upright gold-tipped spears surround two tiny stylized figures — Pip in his puffy white baker's hat and Renn in his olive sweater and crimson scarf. Moody volumetric twilight mist, beveled Roblox-meets-Cinema 3D style, crisp moonlight rim edges, shallow depth of field, no text, no watermark."
+    },
+    {
+      "filename": "C02.png",
+      "category": "keyframe_wide",
+      "shots": ["S03", "S04", "S05"],
+      "recommendedTool": "nano_banana_or_flux",
+      "refs": ["cast_pip.png", "cast_renn.png"],
+      "seedOffset": 102,
+      "img2imgStrength": 0.70,
+      "note": "Verify exact spelling T-R-A-I-T-O-R baked into cobblestones before I2V.",
+      "prompt": "Vertical 9:16 dramatic low-angle tracking frame angled slightly downward toward Pip standing tensely in the mid-ground (puffy white knit baker's hat, warm dark-brown skin with flour specks on right cheek, cream laced tunic, beige stitched apron with baking utensils) as wet twilight-indigo cobblestones (#131b3a) fill the lower foreground. Etched razor-sharp directly into the wet stone surface directly ahead of Pip's boots are deeply carved glowing crimson-red capital letters reading \"TRAITOR\" — exact crisp serif stone grooves radiating warm crimson inner glow reflected in thin puddles, exact spelling T-R-A-I-T-O-R, zero extra letters, zero distortion. To the left edge sits space for Renn stepping calmly beside him in olive sweater and crimson scarf. Warm amber square window bokeh (#ff8f1f / #ffd24a) behind, beveled Roblox-meets-Cinema 3D style, razor-sharp focus on the etched word \"TRAITOR\"."
+    },
+    {
+      "filename": "C03.png",
+      "category": "keyframe_wide",
+      "shots": ["S06"],
+      "recommendedTool": "colab_flux_overflow",
+      "refs": ["cast_renn.png", "cast_pip.png", "cast_guards.png"],
+      "seedOffset": 103,
+      "img2imgStrength": 0.74,
+      "prompt": "Vertical 9:16 high-angle wide action pullback over the wet twilight-indigo cobblestone square (#131b3a) at the explosive moment a giant translucent white-blue shockwave energy dome (#1d7fff / #5bc0ff with blazing white rim crest) blasts outward from centered tiny Renn and Pip. Surrounding villagers and 15 to 20 dark-navy and gold armored Royal Guards with gold chevron V chest plates and upright gold-tipped spears stagger backward shielding their visored helmets from flying spray and mist. Steep slate-roof townhouses with warm amber and yellow glowing square windows (#ff8f1f / #ffd24a) frame the symmetrical canyon street. Crisp rim lighting, beveled Roblox-meets-Cinema 3D style, grand cinema scale."
+    },
+    {
+      "filename": "C04.png",
+      "category": "keyframe_mid",
+      "shots": ["S07"],
+      "recommendedTool": "colab_flux_overflow",
+      "refs": ["cast_renn.png"],
+      "seedOffset": 104,
+      "img2imgStrength": 0.68,
+      "prompt": "Vertical 9:16 tight side-profile close-up of Renn amidst swirling post-blast debris and sleek horizontal pale-gold spark streaks tearing across dark twilight-indigo air (#131b3a). Wavy brown swept hair slightly tousled by wind, light skin, calm unbothered half-lidded eyes gazing straight ahead, golden wheat straw held steady at the corner of his mouth. Olive-green chunky ribbed knit sweater collar and flowing crimson-red scarf with polished round gold brooch and gold leaf trim sharply rim-lit with warm amber window glow (#ff8f1f) against cool blue twilight bounce. Beveled Roblox-meets-Cinema 3D style, ultra-crisp shallow depth of field."
+    },
+    {
+      "filename": "C05.png",
+      "category": "keyframe_hero_cu",
+      "shots": ["S08"],
+      "recommendedTool": "nano_banana",
+      "refs": ["cast_pip.png"],
+      "seedOffset": 105,
+      "img2imgStrength": 0.64,
+      "prompt": "Vertical 9:16 tight front close-up portrait of Pip framed chest-up during eerie dead silence. Puffy white knit baker's hat tilted slightly, warm dark-brown skin dusted with subtle white flour specks on his right cheek, wide anxious eyes darting sideways, tense lips barely parted mid-whisper, cream laced tunic collar and beige stitched apron straps crisp in foreground. Background melts completely into soft deep twilight-indigo (#131b3a) and blurred warm amber square window bokeh (#ff8f1f / #ffd24a). Beveled Roblox-meets-Cinema 3D style, intimate shallow cinema depth of field, crisp cool moonlight rim on hat edge."
+    },
+    {
+      "filename": "C06.png",
+      "category": "keyframe_hero_cu",
+      "shots": ["S09"],
+      "recommendedTool": "nano_banana",
+      "refs": ["cast_king.png"],
+      "seedOffset": 106,
+      "img2imgStrength": 0.64,
+      "prompt": "Vertical 9:16 extreme low-angle close-medium hero frame looking steeply upward at the colossal King towering above the dark slate eaves and glowing warm square windows (#ffd24a) of the twilight-indigo square (#131b3a). Heavy crimson velvet gold-embroidered robe with wide gold lapels, heavy layered gold chain necklace with glowing red diamond chest pendant, chunky faceted golden crown inset with a large red center diamond gem. Dark geometric beard and snarling jaw framed by intense blazing amber-yellow glowing eyes (#ff9c1a) casting fiery bloom across his beveled brows. Swirling dark twilight mist, beveled Roblox-meets-Cinema 3D style, monumental threatening authority."
+    },
+    {
+      "filename": "C07.png",
+      "category": "keyframe_hero_cu",
+      "shots": ["S10", "S14"],
+      "recommendedTool": "nano_banana",
+      "refs": ["cast_renn.png"],
+      "seedOffset": 107,
+      "img2imgStrength": 0.62,
+      "prompt": "Vertical 9:16 tight front-facing medium close-up of Renn staring deadpan straight toward camera with slightly raised skeptical brows and golden wheat straw angled down-right in the corner of his mouth. Wavy brown swept hair, light skin, crisp olive-green chunky ribbed knit sweater shoulders, rich crimson-red scarf fastened with round brushed-gold brooch and gold leaf trim catching dual-tone lighting: cool twilight-indigo rim (#131b3a) plus subtle pale-gold and faint electric-blue ambient sparks drifting vertically in the dark out-of-focus background behind warm amber square window bokeh (#ff8f1f). Beveled Roblox-meets-Cinema 3D style, razor-sharp iconic hero composition."
+    },
+    {
+      "filename": "C08.png",
+      "category": "keyframe_wide",
+      "shots": ["S12", "S13"],
+      "recommendedTool": "colab_flux_overflow",
+      "refs": ["cast_pip.png", "cast_renn.png", "cast_guards.png", "cast_king.png"],
+      "seedOffset": 108,
+      "img2imgStrength": 0.74,
+      "prompt": "Vertical 9:16 high diagonal over-the-shoulder perspective framed just behind Pip's puffy white baker's hat and Renn's wavy brown hair and crimson scarf edge in the lower foreground, looking straight across the rain-slick twilight-indigo cobblestone square (#131b3a). Below in tight symmetrical ranks stand 15 to 20 dark-navy and gold armored Royal Guards wearing gold chevron V chest plates and visored helmets with gold brow bands, holding a dense forest of upright gold-tipped spears. Towering in the far distance framed cleanly between slate-roof townhouses with warm amber and yellow glowing square windows (#ff8f1f / #ffd24a) looms the colossal crimson-robed King silhouette. Beveled Roblox-meets-Cinema 3D style, epic spatial depth."
+    },
+    {
+      "filename": "C09.png",
+      "category": "keyframe_mid",
+      "shots": ["S15"],
+      "recommendedTool": "colab_flux_overflow",
+      "refs": ["cast_pip.png"],
+      "seedOffset": 109,
+      "img2imgStrength": 0.66,
+      "prompt": "Vertical 9:16 medium-tight waist-up front shot of Pip angled slightly left toward off-camera Renn, captured mid-casual banter after the tension drops: puffy white knit baker's hat, warm dark-brown skin with white flour specks on his right cheek, expressive eyebrows lifted mid-explanation, one hand gesturing casually beside his chest. Wearing cream laced tunic and beige stitched canvas apron with tiny wooden spoon and pastry brush tucked in front pocket. Soft wet twilight-indigo square (#131b3a) and glowing warm amber square window bokeh (#ff8f1f / #ffd24a) behind, beveled Roblox-meets-Cinema 3D style, clean shallow depth of field."
+    },
+    {
+      "filename": "C10.png",
+      "category": "keyframe_wide",
+      "shots": ["S16"],
+      "recommendedTool": "colab_flux_overflow",
+      "refs": ["cast_renn.png", "cast_pip.png"],
+      "seedOffset": 110,
+      "img2imgStrength": 0.72,
+      "prompt": "Vertical 9:16 extreme steep top-down 90-degree overhead bird's-eye two-shot looking straight down onto wet purple-blue twilight-indigo cobblestones (#131b3a). Perfectly balanced side-by-side center framing: Renn on the left (wavy brown hair crown, olive-green chunky knit sweater shoulders, crimson-red scarf with gold trim draping outward) and Pip on the right (distinctive puffy white knit baker's hat, cream tunic, beige stitched apron edges). Rain-slick stone mortar lines radiate crisply beneath their dark boots with warm amber townhouse window light (#ff8f1f) pooling faintly from frame edges across wet stone puddles. Beveled Roblox-meets-Cinema 3D style, iconic minimalist symmetrical poster framing."
+    },
+    {
+      "filename": "C11.png",
+      "category": "keyframe_hero_cu",
+      "shots": ["S17"],
+      "recommendedTool": "nano_banana",
+      "refs": ["cast_renn.png"],
+      "seedOffset": 111,
+      "img2imgStrength": 0.60,
+      "prompt": "Vertical 9:16 ultra-tight front close-up portrait of Renn filling the frame on the final punchline. Wavy brown swept hair illuminated by crisp cool electric-blue rim highlight (#5bc0ff) on one side and warm amber townhouse window bokeh (#ff8f1f) glowing softly behind the opposite shoulder. Renn lifts one corner of his mouth into a cool amused half-smirk, sharp confident half-lidded eyes locked straight at camera, golden wheat straw angled casually in his smile. Top knit collar of olive-green sweater and gleaming round brushed-gold brooch on his crimson scarf barely visible at the bottom edge. Deep #131b3a twilight vignette, shallowest cinema depth of field, beveled Roblox-meets-Cinema 3D style, unforgettable final hold."
+    },
+    {
+      "filename": "M01.png",
+      "category": "manga_impact",
+      "shots": ["S11"],
+      "recommendedTool": "nano_banana",
+      "refs": [],
+      "seedOffset": 901,
+      "img2imgStrength": 0.0,
+      "prompt": "Vertical 9:16 full-frame hand-inked black-and-white Japanese manga impact panel with stark high-contrast ink brushwork and dense cross-hatching across a dramatic perspective cobblestone medieval street. Aggressive pure black and white radial speed lines explode outward from dead center, heavy ink splatter and shattered wind streaks tearing across overhanging slate rooftops. Dead-center in stark solid black ink silhouette stand two stylized figures side-by-side (a calm taller hero silhouette and shorter round-hatted baker silhouette), violently engulfed by a jagged roaring vivid electric-blue cel-shaded flame aura (#1d7fff outer flames, #5bc0ff mid glow, blinding pure white-hot blazing inner core). Zero background color anywhere except the electric-blue aura and white-hot core. Dynamic comic key-animation impact frame, razor-sharp crisp ink linework, no speech bubbles, no text, no watermark."
+    }
+  ]
+}

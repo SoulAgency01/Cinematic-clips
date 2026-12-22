@@ -1,15 +1,25 @@
-# 02 — I2V Waterfall Prompts (`aura_v_20s`)
+# 02 — Seedance-First Free I2V Waterfall Prompts (`aura_v_20s`)
 
 **Drop Folder:** `aura_cinema/projects/aura_v_20s/shots_video/` (`C01.mp4`–`C11.mp4`)  
-**Target Spec:** `9:16` vertical, `1080x1920 @ 30fps CFR` (auto-normalized by `python aura_cinema/scripts/check_drops.py --crop-watermark 1.06`)  
-**Clip Lengths:** `4s` each, except **`C07.mp4` = `5s`** (first portion drives `S10`; calm tail `2.8–3.8s` is reused for `S14`). `M01.png` is a static manga impact PNG (`kind: image`), not an I2V video.
+**Auto-Normalize & Color-Match Command:**  
+`.\venv\Scripts\python.exe aura_cinema\scripts\check_drops.py --crop-watermark 1.06 --match-grade`  
+**Clip Lengths:** `4s` each, except **`C07.mp4` = `5s`** (`0.0–1.8s` drives `S10`; calm tail `2.8–3.8s` is reused for `S14`). `M01.png` is a static hand-inked Manga Impact PNG (`kind: image`), not an I2V clip.
 
-## Free Generator Waterfall Rules
+## Mode B+ Free Generator Waterfall Routing (Run Top-to-Bottom)
 
-| Lane | Clips | Primary | Fallback 1 | Fallback 2 |
-|---|---|---|---|---|
-| **Action / VFX / Wide / Camera-Arc** | `C01`, `C02`, `C03`, `C08`, `C10` | **Google Flow** (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Dreamina** (`Seedance 2.5`) | **Kling** (`Kling 4.0` / `3.0`) |
-| **Facial Acting / Close-Ups / Smirks** | `C04`, `C05`, `C06`, `C07`, `C09`, `C11` | **Google Flow** (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Kling** (`Kling 4.0` / `3.0`) | **Dreamina** (`Seedance 2.5`) |
+| Priority Tier | Free Tool | Daily Free Budget | Best For |
+|---|---|---|---|
+| **Tier 1 (Primary — Run First Until Cap)** | **Dreamina (`Seedance 2.5`)** | Daily refreshing free credits | Dynamic wide shots, crowd physics, shockwave blasts & camera arcs (`C01`, `C02`, `C03`, `C08`, `C10`) |
+| **Tier 2 (Auto-Fallback 1 When Seedance Caps)** | **Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`)** | ~50 free credits/day | Seamless backup for both action and mid-shots |
+| **Tier 3 (Overflow Fallback 2 When Flow Caps)** | **Kling (`Kling Video 3.0 Omni / 4.0`)** | Daily / monthly free credits | **Top fallback for tight facial micro-acting, eye darts & smirks (`C04`, `C05`, `C06`, `C07`, `C09`, `C11`)** |
+
+## Cross-Generator Consistency Directives (Prevent Visual Drift!)
+- **Always prepend/keep:** `"preserve exact start-frame twilight-indigo (#131b3a) lighting, warm amber square windows (#ff8f1f), beveled 3D stylized shading, and exact character outfits from input image."`
+- **Camera Speed Locking:** Specify `"slow steady cinema push-in"` or `"stabilized crane momentum"` — avoid chaotic handheld wording that causes different models to mismatch motion energy.
+- **Seedance Tip:** Mention exact physics direction (`"left-to-right debris"`, `"radial shockwave dome outward"`); keep prompt concise and physical.
+- **Flow Tip:** Keep camera verbs crisp (`"crane downward along pointing hand"`); lock character stillness during dead-silence beats (`C05`, `C07`).
+- **Kling Tip:** Flag micro-acting (`"eyes dart sharply left then right"`, `"one mouth corner curls into half-smirk"`) and avoid inventing new objects mid-shot.
+- **`C02.png` Anti-Warp Reminder:** The glowing crimson **`TRAITOR`** stone carvings are **already baked into `C02.png`** — instruct I2V ONLY to animate footsteps, puddle ripples, and rim glow!
 
 ## Global Negative Prompt (Paste into Negative / Avoid field if available)
 ```text
@@ -19,99 +29,88 @@ photorealistic human skin, morphing outfits, extra limbs, warped helmet visors, 
 ---
 
 ### `C01.mp4` — High OTS King Pointing Crane-Down (`4s`, `S01`–`S02`)
-- **Lane:** Action / Wide / Camera-Arc
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Dreamina (`Seedance 2.5`) | **Fallback 2:** Kling (`Kling 4.0` / `3.0`)
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2):** Kling (`Kling Video 3.0 Omni / 4.0`)
 - **Input Image:** `shots_keyframes/C01.png`
 ```text
-Commanding high over-the-shoulder push-in starting behind the colossal King's crimson velvet shoulder and outstretched pointing arm, smoothly craning downward along the line of his pointed hand toward the rain-slick twilight-indigo cobblestone square below where dark-navy and gold armored Royal Guards and crowd ring around Pip and Renn. Cool mist drifts past glowing amber square windows, subtle fabric sway, stabilized cinema crane momentum, zero sudden cuts.
+Preserve exact start-frame twilight-indigo (#131b3a) lighting, warm amber square windows (#ff8f1f), beveled 3D stylized shading, and exact character outfits. Commanding high over-the-shoulder push-in with stabilized crane momentum starting behind the colossal King's crimson velvet shoulder and outstretched pointing arm, smoothly craning downward along the line of his pointed hand toward the rain-slick cobblestone square below where dark-navy and gold Royal Guards and crowd ring around Pip and Renn. Cool mist drifts past glowing amber windows, subtle fabric sway, zero sudden cuts.
 ```
 
 ### `C02.mp4` — Baked Crimson `TRAITOR` Cobblestones & Dual Aura (`4s`, `S03`–`S05`, Bass Drop #1)
-- **Lane:** Action / VFX / Camera-Arc
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Dreamina (`Seedance 2.5`) | **Fallback 2:** Kling (`Kling 4.0` / `3.0`)
-- **Input Image:** `shots_keyframes/C02.png`
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2):** Kling (`Kling Video 3.0 Omni / 4.0`)
+- **Input Image:** `shots_keyframes/C02.png` *(TRAITOR already baked — animate ONLY footsteps, ripples & rim glow!)*
 ```text
-Low-angle cinematic push-in toward Pip behind the glowing etched crimson stone letters "TRAITOR" — keep the carved letters strictly locked, razor-sharp, and perfectly spelled T-R-A-I-T-O-R on the wet cobblestones with zero warping. Camera smoothly pulls back and pans slightly left to reveal Renn stepping calmly beside Pip in his olive sweater and crimson scarf. In the final second, the glowing crimson stone runes surge bright white-hot as electric-blue dual aura wisps erupt upward around both silhouettes. Rain puddle ripples, high-energy cinema rhythm.
+Preserve exact start-frame twilight-indigo (#131b3a) lighting, warm amber windows (#ff8f1f), character outfits, and the already-carved crimson stone letters "TRAITOR" strictly locked with zero warping or respelling. Low-angle steady push-in toward Pip behind the glowing stone mark while wet puddles ripple faintly. Camera pulls back and pans smoothly left as Renn steps calmly beside Pip in his olive sweater and crimson scarf. In the final second, only the existing crimson grooves pulse bright white-hot as electric-blue dual rim aura wisps erupt upward around both figures.
 ```
 
 ### `C03.mp4` — Wide Translucent Shockwave Dome (`4s`, `S06`)
-- **Lane:** Action / VFX / Wide / Camera-Arc
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Dreamina (`Seedance 2.5`) | **Fallback 2:** Kling (`Kling 4.0` / `3.0`)
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2):** Kling (`Kling Video 3.0 Omni / 4.0`)
 - **Input Image:** `shots_keyframes/C03.png`
 ```text
-High-angle wide dynamic pullback as a gigantic translucent white-blue shockwave energy dome expands explosively across the twilight-indigo cobblestone square from centered Renn and Pip. Spray, mist, and blue-white energy rings blast outward throwing villagers and flanking dark-navy and gold Royal Guards backward shielding visored helmets against howling gale force. Slate-roof townhouses and warm amber windows hold rock-solid in background framing.
+Preserve exact start-frame twilight-indigo (#131b3a) lighting, warm amber windows (#ff8f1f), and beveled 3D stylized armor/outfits. High-angle wide dynamic pullback as the giant translucent white-blue shockwave energy dome expands explosively outward from centered Renn and Pip. Radial spray, mist, and blue-white energy rings blast villagers and flanking dark-navy and gold Royal Guards backward shielding visored helmets against gale force. Slate-roof townhouses and glowing amber windows stay rock-solid.
 ```
 
 ### `C04.mp4` — Tight Side-Profile Renn Wheat Straw (`4s`, `S07`)
-- **Lane:** Facial Acting / Close-Up
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Kling (`Kling 4.0` / `3.0`) | **Fallback 2:** Dreamina (`Seedance 2.5`)
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2 — Top Facial Acting):** Kling (`Kling Video 3.0 Omni / 4.0`)
 - **Input Image:** `shots_keyframes/C04.png`
 ```text
-Locked tight side-profile close-up of Renn calmly chewing the golden wheat straw in total unbothered composure while swirling post-shockwave debris and crisp horizontal pale-gold spark streaks fly swiftly left-to-right across the dark twilight background. Crimson scarf tails and wavy brown hair whip briskly in the blast wind while his eyes stay steady and relaxed. Subtle amber rim light flicker, smooth cinema slow-motion poise.
+Preserve exact start-frame twilight-indigo (#131b3a) lighting, warm amber rim highlight (#ff8f1f), and Renn's exact olive sweater, crimson scarf, and golden wheat straw. Locked tight side-profile close-up as Renn calmly chews the wheat straw in unbothered composure while post-shockwave debris and crisp horizontal pale-gold spark streaks fly left-to-right across the dark sky. Scarf tails and wavy brown hair whip briskly in the blast wind while his eyes stay steady and relaxed.
 ```
 
 ### `C05.mp4` — Tight Front Close-Up Pip Nervous (`4s`, `S08`, Dead Silence #1)
-- **Lane:** Facial Acting / Close-Up
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Kling (`Kling 4.0` / `3.0`) | **Fallback 2:** Dreamina (`Seedance 2.5`)
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2 — Top Facial Acting):** Kling (`Kling Video 3.0 Omni / 4.0`)
 - **Input Image:** `shots_keyframes/C05.png`
 ```text
-Eerie dead-silence stillness with tiny micro-drift push-in on Pip's tight front close-up. His wide nervous eyes dart sharply left then right checking unseen guards before snapping tense toward Renn as his lips deliver a fast whispered line ("Bro, keep walking."), shoulders hunching slightly and puffy white baker's hat tilting subtly. Crisp flour specks on cheek locked cleanly, soft warm amber bokeh background completely steady.
+Preserve exact start-frame twilight-indigo (#131b3a) lighting, warm amber bokeh windows (#ff8f1f), flour specks on cheek, and Pip's puffy white baker's hat and beige apron. Eerie dead-silence stillness with tiny slow steady push-in on Pip's tight close-up. His wide nervous eyes dart sharply left then right checking unseen guards before snapping tense toward Renn while his lips whisper fast ("Bro, keep walking."), shoulders hunching slightly. Background completely steady.
 ```
 
 ### `C06.mp4` — Low-Angle Towering King Snarl (`4s`, `S09`)
-- **Lane:** Facial Acting / Close-Up
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Kling (`Kling 4.0` / `3.0`) | **Fallback 2:** Dreamina (`Seedance 2.5`)
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2 — Top Facial Acting):** Kling (`Kling Video 3.0 Omni / 4.0`)
 - **Input Image:** `shots_keyframes/C06.png`
 ```text
-Continuous menacing low-angle push-in ascending smoothly toward the colossal King culminating in a snarling close-up as he roars fury down at the square ("You don't even know what he DID."). Blazing amber-yellow eyes flare brighter with glowing bloom, heavy geometric dark beard and jaw articulating strongly, crimson gold-embroidered robe lapels swelling in swirling twilight mist. Chunky gold crown and glowing red diamond chest pendant glint sharply, zero anatomy distortion.
+Preserve exact start-frame twilight-indigo (#131b3a) lighting, glowing amber eyes (#ff9c1a), crimson gold-embroidered robe, heavy gold chain, red diamond pendant, and chunky faceted crown. Continuous menacing low-angle steady push-in rising toward a tight snarling close-up as the King roars ("You don't even know what he DID."). Blazing amber eyes flare brighter, geometric dark beard and jaw articulate powerfully, mist swirls past gold lapels, zero anatomy warping.
 ```
 
 ### `C07.mp4` — Tight Front Deadpan Renn (`5s`, `S10` + Reused Tail `S14`)
-- **Lane:** Facial Acting / Close-Up
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Kling (`Kling 4.0` / `3.0`) | **Fallback 2:** Dreamina (`Seedance 2.5`)
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2 — Top Facial Acting):** Kling (`Kling Video 3.0 Omni / 4.0`)
 - **Input Image:** `shots_keyframes/C07.png`
-- **Duration Note:** Generate **`5s`**! First section (`0.0–1.8s`) drives `S10` deadpan question (`"What'd WE do?"`); calm settling tail (`2.8–3.8s`) is reused cleanly in `blueprint.json` for `S14` calm listening beat with pale-gold vertical sparks.
+- **Duration Note:** Generate **`5s`**! First segment (`0.0–1.8s`) drives `S10`; calm tail (`2.8–3.8s`) is reused for `S14`.
 ```text
-Five-second controlled front push-in: Seconds 0-2 hold Renn in razor-deadpan composure, slightly raised skeptical brows and wheat straw angled down-right as his lips move minimally on "What'd WE do?" while faint ambient energy hums along his crimson scarf edge. Seconds 2-5 settle effortlessly into a quiet unbothered listening stare with gentle breathing, tiny head tilt, subtle wind lifting wavy brown hair ends, and delicate pale-gold vertical spark embers drifting softly upward in dark indigo bokeh behind him.
+Preserve exact start-frame twilight-indigo (#131b3a) lighting, warm amber window bokeh (#ff8f1f), olive sweater, crimson scarf, gold brooch, and wheat straw. Five-second steady slow front push-in: Seconds 0-2 hold Renn in icy deadpan composure, slightly raised skeptical brows, minimal lip motion on "What'd WE do?". Seconds 2-5 settle effortlessly into a quiet unbothered listening stare with gentle breathing, tiny hair sway, and delicate pale-gold vertical spark embers drifting softly upward in the bokeh behind him.
 ```
 
-### `C08.mp4` — High Diagonal OTS Overlooking Guards -> King (`4s`, `S12`–`S13`)
-- **Lane:** Action / Wide / Camera-Arc
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Dreamina (`Seedance 2.5`) | **Fallback 2:** Kling (`Kling 4.0` / `3.0`)
+### `C08.mp4` — High Diagonal OTS Overlooking Guards → King (`4s`, `S12`–`S13`)
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2):** Kling (`Kling Video 3.0 Omni / 4.0`)
 - **Input Image:** `shots_keyframes/C08.png`
 ```text
-Sweeping cinema camera-arc gliding smoothly from the high diagonal over-the-shoulder vantage behind Pip and Renn overlooking the dense formation of 15 to 20 dark-navy and gold armored Royal Guards snapping upright gold-tipped spears into guard stance, sweeping down-center into a symmetrical low-angle hero view peering up between warm amber glowing townhouse windows toward the towering colossal King silhouetted in swirling twilight mist.
+Preserve exact start-frame twilight-indigo (#131b3a) lighting, warm amber square windows (#ff8f1f), Pip and Renn's exact foreground silhouettes, and dark-navy/gold Royal Guard armor. Stabilized sweeping cinema crane-arc gliding smoothly from the high diagonal over-the-shoulder vantage over 15-20 armored guards snapping gold-tipped spears into stance, sweeping down-center into a symmetrical low-angle hero view peering up between glowing amber windows toward the colossal King silhouette in mist.
 ```
 
 ### `C09.mp4` — Medium-Tight Front Shot Pip Banter (`4s`, `S15`)
-- **Lane:** Facial Acting / Close-Up
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Kling (`Kling 4.0` / `3.0`) | **Fallback 2:** Dreamina (`Seedance 2.5`)
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2 — Top Facial Acting):** Kling (`Kling Video 3.0 Omni / 4.0`)
 - **Input Image:** `shots_keyframes/C09.png`
 ```text
-Relaxed steady front medium-tight shot with gentle subtle camera breathe as Pip leans slightly left toward off-camera Renn delivering casual animated banter ("He told me to bring you in for waking that dragon."). Expressive eyebrows lift, small exasperated head shake, open palm gesturing naturally near his beige stitched apron while the puffy white baker's hat shifts softly. Crisp stylized lip motion, warm amber square window bokeh steady behind.
+Preserve exact start-frame twilight-indigo (#131b3a) lighting, warm amber window bokeh (#ff8f1f), and Pip's puffy white baker's hat, cream tunic, flour specks, and stitched apron. Relaxed steady medium-tight front shot with subtle camera breathe as Pip leans slightly left toward off-camera Renn delivering casual banter ("He told me to bring you in for waking that dragon."). Expressive eyebrows lift, small exasperated head shake, open palm gesturing naturally near chest, crisp stylized lip motion.
 ```
 
 ### `C10.mp4` — Dedicated Steep Top-Down Two-Shot (`4s`, `S16`)
-- **Lane:** Action / Wide / Camera-Arc
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Dreamina (`Seedance 2.5`) | **Fallback 2:** Kling (`Kling 4.0` / `3.0`)
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2):** Kling (`Kling Video 3.0 Omni / 4.0`)
 - **Input Image:** `shots_keyframes/C10.png`
 ```text
-Overhead 90-degree vertical bird's-eye camera floating smoothly upward with razor-gentle counter-clockwise drift looking straight down onto Renn (left) and Pip (right) standing calm on glistening purple-blue twilight-indigo cobblestones. Crisp subtle breeze ripples the tail of Renn's crimson scarf and gentle puddles shimmer softly with warm amber edge reflections from nearby townhouse windows. Ultra-clean symmetrical composition, zero warping.
+Preserve exact start-frame twilight-indigo (#131b3a) wet cobblestone lighting, warm amber edge reflections (#ff8f1f), and exact outfits of Renn (left) and Pip (right). Overhead 90-degree vertical bird's-eye camera floating slowly upward with gentle counter-clockwise drift. Subtle breeze ripples Renn's crimson scarf tail while wet stone puddles shimmer softly. Symmetrical clean composition, zero facial or body warping.
 ```
 
 ### `C11.mp4` — Dedicated Tight Close-Up Renn Smirk (`4s`, `S17`, `"And?"`)
-- **Lane:** Facial Acting / Close-Up / Smirk
-- **Primary:** Google Flow (`Veo 3.1 Lite` / `Omni Flash 1.2`) | **Fallback 1:** Kling (`Kling 4.0` / `3.0`) | **Fallback 2:** Dreamina (`Seedance 2.5`)
+- **Tier 1 (Primary):** Dreamina (`Seedance 2.5`) | **Tier 2 (Fallback 1):** Google Flow (`Veo 3.1 Lite / Omni Flash 1.2`) | **Tier 3 (Fallback 2 — Top Facial Acting):** Kling (`Kling Video 3.0 Omni / 4.0`)
 - **Input Image:** `shots_keyframes/C11.png`
 ```text
-Intimate ultra-subtle cinema push-in holding tight on Renn's front portrait. Calm half-lidded eyes lock straight on camera as one corner of his mouth curves effortlessly upward into a cool amused half-smirk on the punchline "And?", tilting the golden wheat straw smoothly upward. Delicate cool electric-blue rim sheen shimmers once across his wavy brown hair and cheekbone against rich warm amber townhouse window bokeh. Unforgettable effortless charisma, zero distortion.
+Preserve exact start-frame twilight-indigo (#131b3a) vignette, cool electric-blue rim (#5bc0ff), warm amber window bokeh (#ff8f1f), olive knit collar, gold brooch, and wheat straw. Intimate slow steady cinema push-in holding tight on Renn's front portrait. Calm half-lidded eyes lock straight at camera as one mouth corner curves effortlessly upward into a cool amused half-smirk on "And?", tilting the golden wheat straw smoothly upward. Delicate rim sheen glints once across his wavy brown hair, zero distortion.
 ```
 
 ---
 
-## Quick Verification After Each Drop Batch
+## Quick Verify + Auto-Ingest + Grade Match
 
 ```powershell
-# Normalize dropped videos to 1080x1920 @ 30fps CFR (add --crop-watermark 1.06 if tool adds corner watermark)
-python aura_cinema/scripts/check_drops.py --project aura_cinema/projects/aura_v_20s --crop-watermark 1.06
+# Unpack Colab ZIPs + normalize C01-C11.mp4 (crop corner marks + smooth cross-model luminance jumps)
+.\venv\Scripts\python.exe aura_cinema\scripts\check_drops.py --crop-watermark 1.06 --match-grade
 ```

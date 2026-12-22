@@ -53,8 +53,10 @@ blender_factory/sources/
 *.blend
 *.blend1
 
-# --- Aura Cinema $0 Mode-B Web-Drop Media (NEVER COMMIT) ---
+# --- Aura Cinema $0 Mode-B / Mode-B+ Web-Drop Media (NEVER COMMIT) ---
 ref/
+aura_cinema/projects/*/*.zip
+aura_cinema/projects/*/colab_drops/
 aura_cinema/projects/*/shots_keyframes/
 aura_cinema/projects/*/shots_video/
 aura_cinema/projects/*/voice_studio/
