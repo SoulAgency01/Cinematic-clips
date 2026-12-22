@@ -53,6 +53,13 @@ blender_factory/sources/
 *.blend
 *.blend1
 
+# --- Aura Cinema $0 Mode-B Web-Drop Media (NEVER COMMIT) ---
+ref/
+aura_cinema/projects/*/shots_keyframes/
+aura_cinema/projects/*/shots_video/
+aura_cinema/projects/*/voice_studio/
+aura_cinema/projects/*/audio/
+
 # --- Generated episode runtime artifacts (regenerated in CI/local) ---
 episodes/*/audio/
 episodes/*/voice_colab/

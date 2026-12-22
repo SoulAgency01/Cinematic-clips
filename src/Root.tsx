@@ -6,9 +6,23 @@ import {AuraEpisodeData} from './aura/types';
 import ep01EpisodeJson from '../episodes/ep01_loop14/episode.json';
 import defaultAuraJson from '../episodes/aura_clip01_test/episode.json';
 import {EpisodeAudioManifest, EpisodeData} from './types/episode';
+import {
+  AuraCinemaBlueprint,
+  AuraCinemaComposition,
+  AuraCinemaCompositionProps,
+  FALLBACK_AURA_CINEMA_BLUEPRINT,
+} from './AuraCinema';
 
 const defaultEpisode = ep01EpisodeJson as EpisodeData;
 const defaultAuraEpisode = defaultAuraJson as unknown as AuraEpisodeData;
+
+export const computeAuraCinemaDurationFrames = (blueprint: AuraCinemaBlueprint): number => {
+  if (blueprint.durationFrames && blueprint.durationFrames > 0) {
+    return Math.round(blueprint.durationFrames);
+  }
+  const maxShotEnd = blueprint.shots.reduce((acc, s) => Math.max(acc, s.endFrame), 0);
+  return Math.max(30, Math.round(blueprint.durationSec * blueprint.fps) || maxShotEnd);
+};
 
 export const computeDurationFrames = (episode: EpisodeData): number => {
   const maxSceneEnd = episode.scenes.reduce((acc, s) => Math.max(acc, s.endSec), 0);
@@ -32,6 +46,14 @@ export const RemotionRoot: React.FC = () => {
   const defaultAuraProps: AuraCompositionProps = {
     episode: defaultAuraEpisode,
     audioSrc: `episodes/${defaultAuraEpisode.id}/audio/master.wav`,
+    showSafeArea: false,
+    muteAudio: false,
+  };
+
+  const defaultAuraCinemaProps: AuraCinemaCompositionProps = {
+    blueprint: FALLBACK_AURA_CINEMA_BLUEPRINT,
+    projectId: FALLBACK_AURA_CINEMA_BLUEPRINT.projectId,
+    availableMedia: {},
     showSafeArea: false,
     muteAudio: false,
   };
@@ -100,6 +122,34 @@ export const RemotionRoot: React.FC = () => {
               ...typed,
               episode: ep,
               audioSrc: typed.audioSrc ?? `episodes/${ep.id}/audio/master.wav`,
+              showSafeArea: typed.showSafeArea ?? false,
+              muteAudio: typed.muteAudio ?? false,
+            },
+          };
+        }}
+      />
+
+      <Composition
+        id="AuraCinemaComposition"
+        component={AuraCinemaComposition}
+        durationInFrames={computeAuraCinemaDurationFrames(FALLBACK_AURA_CINEMA_BLUEPRINT)}
+        fps={FALLBACK_AURA_CINEMA_BLUEPRINT.fps}
+        width={FALLBACK_AURA_CINEMA_BLUEPRINT.width}
+        height={FALLBACK_AURA_CINEMA_BLUEPRINT.height}
+        defaultProps={defaultAuraCinemaProps}
+        calculateMetadata={async ({props}) => {
+          const typed = props as AuraCinemaCompositionProps;
+          const bp = typed.blueprint ?? FALLBACK_AURA_CINEMA_BLUEPRINT;
+          return {
+            durationInFrames: computeAuraCinemaDurationFrames(bp),
+            fps: bp.fps,
+            width: bp.width,
+            height: bp.height,
+            props: {
+              ...typed,
+              blueprint: bp,
+              projectId: typed.projectId ?? bp.projectId,
+              availableMedia: typed.availableMedia ?? {},
               showSafeArea: typed.showSafeArea ?? false,
               muteAudio: typed.muteAudio ?? false,
             },

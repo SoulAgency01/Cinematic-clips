@@ -1,0 +1,365 @@
+{
+  "_schemaDocs": {
+    "purpose": "Universal Aura Cinema episode blueprint template for future original 'In This Town' shorts. Copy this folder to aura_cinema/projects/<your_project_id>/ and swap media, characters, timings, and text with zero Remotion code changes.",
+    "frameMath": "At fps=30: frame = round(seconds * fps). Keep shots contiguous from 0.0 -> durationSec (0 -> durationFrames) with zero gaps.",
+    "captionMarkup": "Wrap emphasized uppercase segments in [UPPER]...[/UPPER]. Supported styles: 'normal', 'italic'. Omit captions over pure VFX/impact/breathing shots via hideCaption: true on the shot.",
+    "toolRouting": {
+      "action_vfx_or_wide": "Primary: Google Flow (Veo 3.1 Lite / Omni Flash 1.2) | Fallback 1: Dreamina (Seedance 2.5) | Fallback 2: Kling (Kling 4.0 / 3.0)",
+      "facial_acting_closeup": "Primary: Google Flow (Veo 3.1 Lite / Omni Flash 1.2) | Fallback 1: Kling (Kling 4.0 / 3.0) | Fallback 2: Dreamina (Seedance 2.5)"
+    },
+    "clipReuse": "A single generated video clip can feed multiple shots (including non-adjacent tail reuse) using distinct clipInSec / clipOutSec windows. Image-kind clips (e.g. M01 Manga Impact Frames) use genDurationSec: 0 and point to shots_keyframes/<ID>.png."
+  },
+  "projectId": "_template_cinema",
+  "title": "In This Town — <Episode Title Template>",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 20.0,
+  "durationFrames": 600,
+  "referenceVideo": "ref/<optional_reference_clip>.mp4",
+  "bgmTrack": "assets/bgm/<your_bgm_track>.wav",
+  "audioMaster": "aura_cinema/projects/_template_cinema/audio/master_20s.wav",
+  "characters": [
+    {
+      "id": "narrator",
+      "displayName": "Narrator",
+      "role": "voiceover",
+      "voiceProfile": "calm_gritty_baritone",
+      "defaultActingTag": "[narrator_calm_gritty]",
+      "palette": {
+        "primary": "#e8ecf8",
+        "accent": "#89a7ff"
+      },
+      "signatureProps": []
+    },
+    {
+      "id": "hero",
+      "displayName": "Hero Name",
+      "role": "protagonist",
+      "voiceProfile": "ice_cold_deadpan",
+      "defaultActingTag": "[hero_deadpan]",
+      "palette": {
+        "primary": "#1c233a",
+        "accent": "#6ec8ff"
+      },
+      "signatureProps": ["signature_accessory", "aura_sigil"]
+    },
+    {
+      "id": "sidekick",
+      "displayName": "Sidekick Name",
+      "role": "foil",
+      "voiceProfile": "nervous_fast_banter",
+      "defaultActingTag": "[sidekick_nervous]",
+      "palette": {
+        "primary": "#2f3652",
+        "accent": "#f6c453"
+      },
+      "signatureProps": ["satchel_or_badge"]
+    },
+    {
+      "id": "antagonist",
+      "displayName": "Ruler / Boss Name",
+      "role": "antagonist",
+      "voiceProfile": "booming_authority",
+      "defaultActingTag": "[boss_booming_fury]",
+      "palette": {
+        "primary": "#131b3a",
+        "accent": "#ff9e2c"
+      },
+      "signatureProps": ["crown_or_crest", "blazing_eyes"]
+    }
+  ],
+  "titleCard": {
+    "startFrame": 0,
+    "endFrame": 30,
+    "label": "— SERIES EPISODE LABEL —",
+    "leadText": "In this",
+    "heroWord": "TOWN..."
+  },
+  "bassDrops": [
+    {
+      "id": "drop_1",
+      "timeSec": 4.0,
+      "frame": 120,
+      "shakeIntensity": 0.9,
+      "flashFrames": 2,
+      "groundGlowPulse": true
+    },
+    {
+      "id": "drop_2",
+      "timeSec": 11.5,
+      "frame": 345,
+      "shakeIntensity": 1.2,
+      "flashFrames": 2,
+      "hitStopFrames": 4
+    }
+  ],
+  "muteWindows": [
+    {
+      "id": "silence_1",
+      "startSec": 6.5,
+      "endSec": 11.5,
+      "startFrame": 195,
+      "endFrame": 345
+    }
+  ],
+  "clips": [
+    {
+      "id": "C01",
+      "kind": "video",
+      "file": "shots_video/C01.mp4",
+      "genDurationSec": 4,
+      "shots": ["S01"],
+      "category": "wide_camera_arc",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Dreamina (Seedance 2.5)",
+      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "description": "Establishing wide OTS shot introducing the setting and central power dynamic."
+    },
+    {
+      "id": "C02",
+      "kind": "video",
+      "file": "shots_video/C02.mp4",
+      "genDurationSec": 4,
+      "shots": ["S02"],
+      "category": "action_vfx",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Dreamina (Seedance 2.5)",
+      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "description": "Inciting aura/shockwave burst timed to drop_1."
+    },
+    {
+      "id": "C03",
+      "kind": "video",
+      "file": "shots_video/C03.mp4",
+      "genDurationSec": 5,
+      "shots": ["S03", "S05"],
+      "category": "facial_acting",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Kling (Kling 4.0 / 3.0)",
+      "fallback2": "Dreamina (Seedance 2.5)",
+      "description": "Protagonist close-up dialogue beat; reuse tail (e.g. 2.8-4.3s) for calm reaction shot S05."
+    },
+    {
+      "id": "M01",
+      "kind": "image",
+      "file": "shots_keyframes/M01.png",
+      "genDurationSec": 0,
+      "shots": ["S04"],
+      "category": "manga_impact_frame",
+      "primaryTool": "Nano Banana / Flux Keyframe",
+      "fallback1": "Midjourney",
+      "fallback2": "SDXL Lineart ControlNet",
+      "description": "Full-frame B&W cross-hatched + accent-color hand-inked Manga Impact Frame held for drop_2."
+    },
+    {
+      "id": "C04",
+      "kind": "video",
+      "file": "shots_video/C04.mp4",
+      "genDurationSec": 4,
+      "shots": ["S06"],
+      "category": "facial_acting",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Kling (Kling 4.0 / 3.0)",
+      "fallback2": "Dreamina (Seedance 2.5)",
+      "description": "Final punchline smirk / cliffhanger close-up."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "clipId": "C01",
+      "kind": "video",
+      "startSec": 0.0,
+      "endSec": 3.5,
+      "startFrame": 0,
+      "endFrame": 105,
+      "clipInSec": 0.0,
+      "clipOutSec": 3.5,
+      "hideCaption": true,
+      "camera": "high_ots_push",
+      "description": "Opening world-rule establisher under titleCard."
+    },
+    {
+      "id": "S02",
+      "clipId": "C02",
+      "kind": "video",
+      "startSec": 3.5,
+      "endSec": 6.5,
+      "startFrame": 105,
+      "endFrame": 195,
+      "clipInSec": 0.0,
+      "clipOutSec": 3.0,
+      "hideCaption": false,
+      "groundGlowPulse": true,
+      "shake": true,
+      "flash": true,
+      "camera": "low_impact_pullback",
+      "description": "First bass drop reveal and shockwave."
+    },
+    {
+      "id": "S03",
+      "clipId": "C03",
+      "kind": "video",
+      "startSec": 6.5,
+      "endSec": 11.5,
+      "startFrame": 195,
+      "endFrame": 345,
+      "clipInSec": 0.0,
+      "clipOutSec": 2.5,
+      "hideCaption": false,
+      "camera": "tight_front_slow_push",
+      "description": "Dead-silence confrontation beat before impact frame."
+    },
+    {
+      "id": "S04",
+      "clipId": "M01",
+      "kind": "image",
+      "startSec": 11.5,
+      "endSec": 12.1,
+      "startFrame": 345,
+      "endFrame": 363,
+      "clipInSec": 0.0,
+      "clipOutSec": 0.6,
+      "hideCaption": true,
+      "hitStopFrames": 4,
+      "shake": true,
+      "flash": true,
+      "camera": "static_impact_hold",
+      "description": "Manga impact frame hit-stop on bass drop #2."
+    },
+    {
+      "id": "S05",
+      "clipId": "C03",
+      "kind": "video",
+      "startSec": 12.1,
+      "endSec": 16.0,
+      "startFrame": 363,
+      "endFrame": 480,
+      "clipInSec": 2.8,
+      "clipOutSec": 4.3,
+      "hideCaption": true,
+      "camera": "tight_front_hold",
+      "description": "Reused C03 tail for aftermath/listening beat."
+    },
+    {
+      "id": "S06",
+      "clipId": "C04",
+      "kind": "video",
+      "startSec": 16.0,
+      "endSec": 20.0,
+      "startFrame": 480,
+      "endFrame": 600,
+      "clipInSec": 0.0,
+      "clipOutSec": 4.0,
+      "hideCaption": false,
+      "camera": "tight_front_closeup",
+      "description": "Closing punchline beat."
+    }
+  ],
+  "captions": [
+    {
+      "id": "cap_01",
+      "startSec": 3.5,
+      "endSec": 6.5,
+      "startFrame": 105,
+      "endFrame": 195,
+      "text": "One rule — [UPPER]DON'T BLINK.[/UPPER]",
+      "style": "normal"
+    },
+    {
+      "id": "cap_02",
+      "startSec": 6.5,
+      "endSec": 11.5,
+      "startFrame": 195,
+      "endFrame": 345,
+      "text": "You know what [UPPER]HE DID.[/UPPER]",
+      "style": "normal"
+    },
+    {
+      "id": "cap_03",
+      "startSec": 16.0,
+      "endSec": 20.0,
+      "startFrame": 480,
+      "endFrame": 600,
+      "text": "Your turn.",
+      "style": "italic"
+    }
+  ],
+  "voiceLines": [
+    {
+      "id": "line_01",
+      "startSec": 0.0,
+      "endSec": 4.0,
+      "startFrame": 0,
+      "endFrame": 120,
+      "speaker": "narrator",
+      "actingTag": "[narrator_calm_gritty]",
+      "text": "In this town, every law has a shadow."
+    },
+    {
+      "id": "line_02",
+      "startSec": 6.5,
+      "endSec": 11.5,
+      "startFrame": 195,
+      "endFrame": 345,
+      "speaker": "antagonist",
+      "actingTag": "[boss_booming_fury]",
+      "text": "You know what he did."
+    },
+    {
+      "id": "line_03",
+      "startSec": 16.0,
+      "endSec": 20.0,
+      "startFrame": 480,
+      "endFrame": 600,
+      "speaker": "hero",
+      "actingTag": "[hero_deadpan]",
+      "text": "Your turn."
+    }
+  ],
+  "sfxCues": [
+    {
+      "id": "sfx_01",
+      "name": "aura_ignite",
+      "timeSec": 3.85,
+      "frame": 116,
+      "gain": 0.9
+    },
+    {
+      "id": "sfx_02",
+      "name": "shockwave_boom",
+      "timeSec": 4.0,
+      "frame": 120,
+      "gain": 1.0
+    },
+    {
+      "id": "sfx_03",
+      "name": "silence_cut",
+      "timeSec": 6.5,
+      "frame": 195,
+      "gain": 0.85
+    },
+    {
+      "id": "sfx_04",
+      "name": "shockwave_boom",
+      "timeSec": 11.5,
+      "frame": 345,
+      "gain": 1.0
+    }
+  ],
+  "rankCards": [
+    {
+      "id": "rank_01",
+      "startSec": 12.2,
+      "endSec": 15.2,
+      "startFrame": 366,
+      "endFrame": 456,
+      "label": "AURA RANK",
+      "value": "S+",
+      "subtitle": "Unregistered Anomaly",
+      "accentColor": "#6ec8ff",
+      "enabled": false
+    }
+  ]
+}

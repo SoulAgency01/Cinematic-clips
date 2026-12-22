@@ -1,0 +1,104 @@
+{
+  "projectId": "aura_v_20s",
+  "engine": "chatterbox_tts",
+  "sampleRate": 48000,
+  "totalDurationSec": 20.3,
+  "beats": {
+    "bassDrop1Sec": 4.3,
+    "deadSilence1StartSec": 6.8,
+    "deadSilence1EndSec": 11.6,
+    "bassDrop2Sec": 11.6
+  },
+  "lines": [
+    {
+      "id": "line_01",
+      "filename": "line_01.wav",
+      "characterId": "narrator",
+      "actingTag": "[narrator_calm_gritty]",
+      "startSec": 0.0,
+      "endSec": 4.2,
+      "maxDurationSec": 4.2,
+      "text": "In this town, if you stand beside a traitor, you're one too.",
+      "chatterbox": {
+        "exaggeration": 0.42,
+        "cfg_weight": 0.58,
+        "temperature": 0.72
+      }
+    },
+    {
+      "id": "line_02",
+      "filename": "line_02.wav",
+      "characterId": "pip",
+      "actingTag": "[pip_nervous_fast]",
+      "startSec": 6.8,
+      "endSec": 7.8,
+      "maxDurationSec": 1.0,
+      "text": "Bro, keep walking.",
+      "chatterbox": {
+        "exaggeration": 0.78,
+        "cfg_weight": 0.36,
+        "temperature": 0.80
+      }
+    },
+    {
+      "id": "line_03",
+      "filename": "line_03.wav",
+      "characterId": "king",
+      "actingTag": "[king_booming_fury]",
+      "startSec": 7.8,
+      "endSec": 9.8,
+      "maxDurationSec": 2.0,
+      "text": "You don't even know what he DID.",
+      "chatterbox": {
+        "exaggeration": 0.88,
+        "cfg_weight": 0.38,
+        "temperature": 0.82
+      }
+    },
+    {
+      "id": "line_04",
+      "filename": "line_04.wav",
+      "characterId": "renn",
+      "actingTag": "[renn_ice_cold_deadpan]",
+      "startSec": 9.8,
+      "endSec": 11.6,
+      "maxDurationSec": 1.8,
+      "text": "What'd WE do?",
+      "chatterbox": {
+        "exaggeration": 0.25,
+        "cfg_weight": 0.68,
+        "temperature": 0.65
+      }
+    },
+    {
+      "id": "line_05",
+      "filename": "line_05.wav",
+      "characterId": "pip",
+      "actingTag": "[pip_casual_banter]",
+      "startSec": 15.5,
+      "endSec": 18.5,
+      "maxDurationSec": 3.0,
+      "text": "He told me to bring you in for waking that dragon.",
+      "chatterbox": {
+        "exaggeration": 0.56,
+        "cfg_weight": 0.50,
+        "temperature": 0.76
+      }
+    },
+    {
+      "id": "line_06",
+      "filename": "line_06.wav",
+      "characterId": "renn",
+      "actingTag": "[renn_amused_smirk]",
+      "startSec": 18.5,
+      "endSec": 20.3,
+      "maxDurationSec": 1.8,
+      "text": "And?",
+      "chatterbox": {
+        "exaggeration": 0.62,
+        "cfg_weight": 0.52,
+        "temperature": 0.75
+      }
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "projectId": "aura_v_20s",
+  "title": "In This Town — AURA V (20.3s Forensic Remake)",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 20.3,
+  "durationFrames": 609,
+  "referenceVideo": "ref/aura_v_ref.mp4",
+  "bgmTrack": "assets/bgm/mortalume_slowwalk.wav",
+  "audioMaster": "aura_cinema/projects/aura_v_20s/audio/master_20s.wav",
+  "titleCard": {
+    "startFrame": 0,
+    "endFrame": 30,
+    "label": "— AURA V —",
+    "leadText": "In this",
+    "heroWord": "TOWN..."
+  },
+  "bassDrops": [
+    {
+      "id": "drop_1",
+      "timeSec": 4.3,
+      "frame": 129,
+      "shakeIntensity": 0.9,
+      "flashFrames": 2,
+      "groundGlowPulse": true
+    },
+    {
+      "id": "drop_2",
+      "timeSec": 11.6,
+      "frame": 348,
+      "shakeIntensity": 1.2,
+      "flashFrames": 2,
+      "hitStopFrames": 4
+    }
+  ],
+  "muteWindows": [
+    {
+      "id": "silence_1",
+      "startSec": 6.8,
+      "endSec": 11.6,
+      "startFrame": 204,
+      "endFrame": 348
+    }
+  ],
+  "clips": [
+    {
+      "id": "C01",
+      "kind": "video",
+      "file": "shots_video/C01.mp4",
+      "genDurationSec": 4,
+      "shots": ["S01", "S02"],
+      "category": "wide_camera_arc",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Dreamina (Seedance 2.5)",
+      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "description": "High OTS behind colossal King pointing into twilight-indigo cobblestone square (#131b3a), craning down along pointing hand to crowd surrounding Pip and Renn."
+    },
+    {
+      "id": "C02",
+      "kind": "video",
+      "file": "shots_video/C02.mp4",
+      "genDurationSec": 4,
+      "shots": ["S03", "S04", "S05"],
+      "category": "action_vfx",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Dreamina (Seedance 2.5)",
+      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "description": "Low push-in on Pip behind pre-rendered crimson TRAITOR cobblestone etchings, pull-back/pan-left revealing Renn stepping beside Pip, second TRAITOR mark flashes white-hot as dual aura erupts."
+    },
+    {
+      "id": "C03",
+      "kind": "video",
+      "file": "shots_video/C03.mp4",
+      "genDurationSec": 4,
+      "shots": ["S06"],
+      "category": "action_vfx",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Dreamina (Seedance 2.5)",
+      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "description": "High-angle wide pullback as giant translucent white-blue shockwave dome blasts villagers back across the cobblestone square."
+    },
+    {
+      "id": "C04",
+      "kind": "video",
+      "file": "shots_video/C04.mp4",
+      "genDurationSec": 4,
+      "shots": ["S07"],
+      "category": "facial_acting",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Kling (Kling 4.0 / 3.0)",
+      "fallback2": "Dreamina (Seedance 2.5)",
+      "description": "Tight side-profile close-up of Renn calmly chewing wheat straw amidst flying debris and horizontal gold spark streaks."
+    },
+    {
+      "id": "C05",
+      "kind": "video",
+      "file": "shots_video/C05.mp4",
+      "genDurationSec": 4,
+      "shots": ["S08"],
+      "category": "facial_acting",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Kling (Kling 4.0 / 3.0)",
+      "fallback2": "Dreamina (Seedance 2.5)",
+      "description": "Tight front close-up of Pip darting eyes nervously during Dead Silence #1."
+    },
+    {
+      "id": "C06",
+      "kind": "video",
+      "file": "shots_video/C06.mp4",
+      "genDurationSec": 4,
+      "shots": ["S09"],
+      "category": "facial_acting",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Kling (Kling 4.0 / 3.0)",
+      "fallback2": "Dreamina (Seedance 2.5)",
+      "description": "Continuous low-angle push-in on towering King culminating in a snarling close-up with blazing amber eyes."
+    },
+    {
+      "id": "C07",
+      "kind": "video",
+      "file": "shots_video/C07.mp4",
+      "genDurationSec": 5,
+      "shots": ["S10", "S14"],
+      "category": "facial_acting",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Kling (Kling 4.0 / 3.0)",
+      "fallback2": "Dreamina (Seedance 2.5)",
+      "description": "Tight front slow push-in on Renn with deadpan raised brows and wheat straw angled down-right; tail (2.8-3.8s) reused for calm listening beat S14 with pale-gold vertical sparks."
+    },
+    {
+      "id": "M01",
+      "kind": "image",
+      "file": "shots_keyframes/M01.png",
+      "genDurationSec": 0,
+      "shots": ["S11"],
+      "category": "manga_impact_frame",
+      "primaryTool": "Nano Banana / Flux Keyframe",
+      "fallback1": "Midjourney",
+      "fallback2": "SDXL Lineart ControlNet",
+      "description": "Full-frame black-and-white cross-hatched plus electric-blue hand-inked Manga Impact Frame for Bass Drop #2."
+    },
+    {
+      "id": "C08",
+      "kind": "video",
+      "file": "shots_video/C08.mp4",
+      "genDurationSec": 4,
+      "shots": ["S12", "S13"],
+      "category": "wide_camera_arc",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Dreamina (Seedance 2.5)",
+      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "description": "High diagonal OTS behind Pip and Renn overlooking 15-20 navy/gold Royal Guards, transitioning to centered symmetrical low-angle view up at colossal King between warm amber windows."
+    },
+    {
+      "id": "C09",
+      "kind": "video",
+      "file": "shots_video/C09.mp4",
+      "genDurationSec": 4,
+      "shots": ["S15"],
+      "category": "facial_acting",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Kling (Kling 4.0 / 3.0)",
+      "fallback2": "Dreamina (Seedance 2.5)",
+      "description": "Medium-tight front shot of Pip angled left toward Renn with animated banter acting."
+    },
+    {
+      "id": "C10",
+      "kind": "video",
+      "file": "shots_video/C10.mp4",
+      "genDurationSec": 4,
+      "shots": ["S16"],
+      "category": "wide_camera_arc",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Dreamina (Seedance 2.5)",
+      "fallback2": "Kling (Kling 4.0 / 3.0)",
+      "description": "Dedicated steep top-down two-shot of Renn (left) and Pip (right) standing on purple-blue cobblestones."
+    },
+    {
+      "id": "C11",
+      "kind": "video",
+      "file": "shots_video/C11.mp4",
+      "genDurationSec": 4,
+      "shots": ["S17"],
+      "category": "facial_acting",
+      "primaryTool": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+      "fallback1": "Kling (Kling 4.0 / 3.0)",
+      "fallback2": "Dreamina (Seedance 2.5)",
+      "description": "Dedicated tight front close-up of Renn delivering a cool amused half-smirk on 'And?'."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "clipId": "C01",
+      "kind": "video",
+      "startSec": 0.0,
+      "endSec": 1.0,
+      "startFrame": 0,
+      "endFrame": 30,
+      "clipInSec": 0.0,
+      "clipOutSec": 1.0,
+      "hideCaption": true,
+      "camera": "high_ots_push",
+      "description": "High OTS behind colossal King pointing into twilight-indigo cobblestone square (#131b3a)."
+    },
+    {
+      "id": "S02",
+      "clipId": "C01",
+      "kind": "video",
+      "startSec": 1.0,
+      "endSec": 2.0,
+      "startFrame": 30,
+      "endFrame": 60,
+      "clipInSec": 1.0,
+      "clipOutSec": 2.0,
+      "hideCaption": false,
+      "camera": "crane_down",
+      "description": "Crane-down along pointing hand to crowd surrounding Pip and Renn."
+    },
+    {
+      "id": "S03",
+      "clipId": "C02",
+      "kind": "video",
+      "startSec": 2.0,
+      "endSec": 2.8,
+      "startFrame": 60,
+      "endFrame": 84,
+      "clipInSec": 0.0,
+      "clipOutSec": 0.8,
+      "hideCaption": true,
+      "camera": "low_push_in",
+      "description": "Low push-in on Pip behind pre-rendered crimson TRAITOR cobblestone etchings."
+    },
+    {
+      "id": "S04",
+      "clipId": "C02",
+      "kind": "video",
+      "startSec": 2.8,
+      "endSec": 3.7,
+      "startFrame": 84,
+      "endFrame": 111,
+      "clipInSec": 0.8,
+      "clipOutSec": 1.7,
+      "hideCaption": false,
+      "camera": "pull_back_pan_left",
+      "description": "Pull-back/pan-left revealing Renn stepping beside Pip."
+    },
+    {
+      "id": "S05",
+      "clipId": "C02",
+      "kind": "video",
+      "startSec": 3.7,
+      "endSec": 4.5,
+      "startFrame": 111,
+      "endFrame": 135,
+      "clipInSec": 1.7,
+      "clipOutSec": 2.5,
+      "hideCaption": false,
+      "groundGlowPulse": true,
+      "shake": true,
+      "flash": true,
+      "camera": "low_hold_impact",
+      "description": "Second TRAITOR mark flashes white-hot under Renn's boot; dual aura erupts (Bass Drop #1 @ 4.3s)."
+    },
+    {
+      "id": "S06",
+      "clipId": "C03",
+      "kind": "video",
+      "startSec": 4.5,
+      "endSec": 5.8,
+      "startFrame": 135,
+      "endFrame": 174,
+      "clipInSec": 0.0,
+      "clipOutSec": 1.3,
+      "hideCaption": true,
+      "shake": true,
+      "camera": "high_wide_pullback",
+      "description": "High-angle wide pullback, giant translucent white-blue shockwave dome blasts villagers back."
+    },
+    {
+      "id": "S07",
+      "clipId": "C04",
+      "kind": "video",
+      "startSec": 5.8,
+      "endSec": 6.8,
+      "startFrame": 174,
+      "endFrame": 204,
+      "clipInSec": 0.0,
+      "clipOutSec": 1.0,
+      "hideCaption": true,
+      "camera": "tight_side_profile",
+      "description": "Tight side-profile Renn chewing wheat straw, flying debris plus horizontal gold spark streaks."
+    },
+    {
+      "id": "S08",
+      "clipId": "C05",
+      "kind": "video",
+      "startSec": 6.8,
+      "endSec": 7.8,
+      "startFrame": 204,
+      "endFrame": 234,
+      "clipInSec": 0.0,
+      "clipOutSec": 1.0,
+      "hideCaption": false,
+      "camera": "tight_front_closeup",
+      "description": "Dead Silence #1 starts; tight front close-up Pip darting eyes nervously."
+    },
+    {
+      "id": "S09",
+      "clipId": "C06",
+      "kind": "video",
+      "startSec": 7.8,
+      "endSec": 9.8,
+      "startFrame": 234,
+      "endFrame": 294,
+      "clipInSec": 0.0,
+      "clipOutSec": 2.0,
+      "hideCaption": false,
+      "camera": "low_continuous_push_in",
+      "description": "Continuous low-angle push-in on towering King into snarling blazing amber eyes close-up."
+    },
+    {
+      "id": "S10",
+      "clipId": "C07",
+      "kind": "video",
+      "startSec": 9.8,
+      "endSec": 11.6,
+      "startFrame": 294,
+      "endFrame": 348,
+      "clipInSec": 0.0,
+      "clipOutSec": 1.8,
+      "hideCaption": false,
+      "camera": "tight_front_slow_push",
+      "description": "Tight front slow push-in Renn deadpan raised brows, wheat straw angled down-right."
+    },
+    {
+      "id": "S11",
+      "clipId": "M01",
+      "kind": "image",
+      "startSec": 11.6,
+      "endSec": 12.2,
+      "startFrame": 348,
+      "endFrame": 366,
+      "clipInSec": 0.0,
+      "clipOutSec": 0.6,
+      "hideCaption": true,
+      "hitStopFrames": 4,
+      "shake": true,
+      "flash": true,
+      "camera": "static_impact_hold",
+      "description": "Full-frame B&W cross-hatched plus electric-blue hand-inked Manga Impact Frame (Bass Drop #2)."
+    },
+    {
+      "id": "S12",
+      "clipId": "C08",
+      "kind": "video",
+      "startSec": 12.2,
+      "endSec": 13.4,
+      "startFrame": 366,
+      "endFrame": 402,
+      "clipInSec": 0.0,
+      "clipOutSec": 1.2,
+      "hideCaption": true,
+      "camera": "high_diagonal_ots",
+      "description": "High diagonal OTS behind Pip and Renn over ~15-20 navy/gold Royal Guards."
+    },
+    {
+      "id": "S13",
+      "clipId": "C08",
+      "kind": "video",
+      "startSec": 13.4,
+      "endSec": 14.5,
+      "startFrame": 402,
+      "endFrame": 435,
+      "clipInSec": 1.2,
+      "clipOutSec": 2.3,
+      "hideCaption": true,
+      "camera": "symmetrical_low_angle",
+      "description": "Centered symmetrical low-angle view up at colossal King between warm amber windows."
+    },
+    {
+      "id": "S14",
+      "clipId": "C07",
+      "kind": "video",
+      "startSec": 14.5,
+      "endSec": 15.5,
+      "startFrame": 435,
+      "endFrame": 465,
+      "clipInSec": 2.8,
+      "clipOutSec": 3.8,
+      "hideCaption": true,
+      "camera": "tight_front_hold",
+      "description": "Reused C07 tail — calm listening Renn with pale-gold vertical sparks."
+    },
+    {
+      "id": "S15",
+      "clipId": "C09",
+      "kind": "video",
+      "startSec": 15.5,
+      "endSec": 17.5,
+      "startFrame": 465,
+      "endFrame": 525,
+      "clipInSec": 0.0,
+      "clipOutSec": 2.0,
+      "hideCaption": false,
+      "camera": "medium_tight_front",
+      "description": "Medium-tight front Pip angled left toward Renn, animated banter acting."
+    },
+    {
+      "id": "S16",
+      "clipId": "C10",
+      "kind": "video",
+      "startSec": 17.5,
+      "endSec": 18.5,
+      "startFrame": 525,
+      "endFrame": 555,
+      "clipInSec": 0.0,
+      "clipOutSec": 1.0,
+      "hideCaption": false,
+      "camera": "steep_top_down_two_shot",
+      "description": "Dedicated steep top-down two-shot Renn (left) and Pip (right) on purple-blue cobblestones."
+    },
+    {
+      "id": "S17",
+      "clipId": "C11",
+      "kind": "video",
+      "startSec": 18.5,
+      "endSec": 20.3,
+      "startFrame": 555,
+      "endFrame": 609,
+      "clipInSec": 0.0,
+      "clipOutSec": 1.8,
+      "hideCaption": false,
+      "camera": "tight_front_closeup",
+      "description": "Dedicated tight front close-up Renn, cool amused half-smirk 'And?'."
+    }
+  ],
+  "captions": [
+    {
+      "id": "cap_01",
+      "startSec": 1.0,
+      "endSec": 2.0,
+      "startFrame": 30,
+      "endFrame": 60,
+      "text": "If you",
+      "style": "normal"
+    },
+    {
+      "id": "cap_02",
+      "startSec": 2.8,
+      "endSec": 3.7,
+      "startFrame": 84,
+      "endFrame": 111,
+      "text": "you're",
+      "style": "normal"
+    },
+    {
+      "id": "cap_03",
+      "startSec": 6.8,
+      "endSec": 7.8,
+      "startFrame": 204,
+      "endFrame": 234,
+      "text": "Keep walking.",
+      "style": "normal"
+    },
+    {
+      "id": "cap_04",
+      "startSec": 7.8,
+      "endSec": 8.7,
+      "startFrame": 234,
+      "endFrame": 261,
+      "text": "You don't",
+      "style": "normal"
+    },
+    {
+      "id": "cap_05",
+      "startSec": 8.7,
+      "endSec": 9.8,
+      "startFrame": 261,
+      "endFrame": 294,
+      "text": "what he [UPPER]DID.[/UPPER]",
+      "style": "normal"
+    },
+    {
+      "id": "cap_06",
+      "startSec": 9.8,
+      "endSec": 10.4,
+      "startFrame": 294,
+      "endFrame": 312,
+      "text": "What'd",
+      "style": "normal"
+    },
+    {
+      "id": "cap_07",
+      "startSec": 10.4,
+      "endSec": 11.6,
+      "startFrame": 312,
+      "endFrame": 348,
+      "text": "What'd [UPPER]WE[/UPPER] do?",
+      "style": "normal"
+    },
+    {
+      "id": "cap_08",
+      "startSec": 15.5,
+      "endSec": 16.2,
+      "startFrame": 465,
+      "endFrame": 486,
+      "text": "He told me",
+      "style": "normal"
+    },
+    {
+      "id": "cap_09",
+      "startSec": 16.2,
+      "endSec": 17.5,
+      "startFrame": 486,
+      "endFrame": 525,
+      "text": "to bring [UPPER]YOU IN[/UPPER]",
+      "style": "normal"
+    },
+    {
+      "id": "cap_10",
+      "startSec": 17.5,
+      "endSec": 18.5,
+      "startFrame": 525,
+      "endFrame": 555,
+      "text": "for waking that dragon.",
+      "style": "normal"
+    },
+    {
+      "id": "cap_11",
+      "startSec": 18.5,
+      "endSec": 20.3,
+      "startFrame": 555,
+      "endFrame": 609,
+      "text": "And?",
+      "style": "italic"
+    }
+  ],
+  "voiceLines": [
+    {
+      "id": "line_01",
+      "startSec": 0.0,
+      "endSec": 4.2,
+      "startFrame": 0,
+      "endFrame": 126,
+      "speaker": "narrator",
+      "actingTag": "[narrator_calm_gritty]",
+      "text": "In this town, if you stand beside a traitor, you're one too."
+    },
+    {
+      "id": "line_02",
+      "startSec": 6.8,
+      "endSec": 7.8,
+      "startFrame": 204,
+      "endFrame": 234,
+      "speaker": "pip",
+      "actingTag": "[pip_nervous_fast]",
+      "text": "Bro, keep walking."
+    },
+    {
+      "id": "line_03",
+      "startSec": 7.8,
+      "endSec": 9.8,
+      "startFrame": 234,
+      "endFrame": 294,
+      "speaker": "king",
+      "actingTag": "[king_booming_fury]",
+      "text": "You don't even know what he DID."
+    },
+    {
+      "id": "line_04",
+      "startSec": 9.8,
+      "endSec": 11.6,
+      "startFrame": 294,
+      "endFrame": 348,
+      "speaker": "renn",
+      "actingTag": "[renn_ice_cold_deadpan]",
+      "text": "What'd WE do?"
+    },
+    {
+      "id": "line_05",
+      "startSec": 15.5,
+      "endSec": 18.5,
+      "startFrame": 465,
+      "endFrame": 555,
+      "speaker": "pip",
+      "actingTag": "[pip_casual_banter]",
+      "text": "He told me to bring you in for waking that dragon."
+    },
+    {
+      "id": "line_06",
+      "startSec": 18.5,
+      "endSec": 20.3,
+      "startFrame": 555,
+      "endFrame": 609,
+      "speaker": "renn",
+      "actingTag": "[renn_amused_smirk]",
+      "text": "And?"
+    }
+  ],
+  "sfxCues": [
+    {
+      "id": "sfx_01",
+      "name": "crowd_gasp",
+      "timeSec": 2.2,
+      "frame": 66,
+      "gain": 0.75
+    },
+    {
+      "id": "sfx_02",
+      "name": "aura_ignite",
+      "timeSec": 4.15,
+      "frame": 125,
+      "gain": 0.9
+    },
+    {
+      "id": "sfx_03",
+      "name": "shockwave_boom",
+      "timeSec": 4.3,
+      "frame": 129,
+      "gain": 1.0
+    },
+    {
+      "id": "sfx_04",
+      "name": "silence_cut",
+      "timeSec": 6.8,
+      "frame": 204,
+      "gain": 0.85
+    },
+    {
+      "id": "sfx_05",
+      "name": "silence_cut",
+      "timeSec": 11.55,
+      "frame": 347,
+      "gain": 0.85
+    },
+    {
+      "id": "sfx_06",
+      "name": "shockwave_boom",
+      "timeSec": 11.6,
+      "frame": 348,
+      "gain": 1.0
+    },
+    {
+      "id": "sfx_07",
+      "name": "armor_march",
+      "timeSec": 12.25,
+      "frame": 368,
+      "gain": 0.8
+    }
+  ],
+  "rankCards": []
+}
