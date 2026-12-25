@@ -14,7 +14,14 @@ import {
 } from './engine/FaceDecalSystem';
 import {MotionClip, shouldAutoBlink, solveActorPose} from './engine/MotionEngine';
 import {Stage25D} from './engine/Stage25D';
-import {CameraPreset, CameraRig, MangaImpactOverlay, MobileSerifCaption, ShockwaveRing3D} from './engine/CameraAndFx';
+import {MotionArcRibbon, PlasmaShockwaveDome} from './engine/GlslVfx';
+import {
+  CameraDirector,
+  CameraPreset,
+  CinemaPostOverlay,
+  MangaImpactOverlay,
+  MobileSerifCaption,
+} from './engine/CameraDirector';
 import {CharacterDNA, HandPose} from './engine/types/characterDNA';
 import {SetPresetId} from './sets/setPresets';
 
@@ -22,6 +29,7 @@ import rennDNA from './characters/renn.json';
 import pipDNA from './characters/pip.json';
 import kingDNA from './characters/king.json';
 import sceneScript from './projects/aura_v_13s/scene_script.json';
+import audioEnvelope from './projects/aura_v_13s/audio_envelope.json';
 import ls02 from './projects/aura_v_13s/lipsync/line_02.lipsync.json';
 import ls03 from './projects/aura_v_13s/lipsync/line_03.lipsync.json';
 import ls04 from './projects/aura_v_13s/lipsync/line_04.lipsync.json';
@@ -46,6 +54,8 @@ interface BeatActorSpec {
   pos: [number, number, number];
   rotY: number;
   clip: MotionClip;
+  secondaryClip?: MotionClip;
+  secondaryStartSec?: number;
   eye: EyeMode;
   brow: BrowMode;
   handPose?: HandPose;
@@ -54,20 +64,43 @@ interface BeatActorSpec {
   forceSmirkAfterSec?: number;
 }
 
+interface MotionArcSpec {
+  startFrame: number;
+  endFrame: number;
+  position: [number, number, number];
+  rotation: [number, number, number];
+  scale: number;
+  color: string;
+}
+
 interface BeatSpec {
   id: string;
   startFrame: number;
   endFrame: number;
   setPreset: SetPresetId;
   camera: CameraPreset;
-  actors: Partial<Record<ActorId, BeatActorSpec>>;
-  caption?: {text: string; emphasis?: string};
+  moodTint?: string;
   rimPulseColor?: string;
+  auraHaloColor?: string;
+  auraHaloPos?: [number, number, number];
+  motionArc?: MotionArcSpec;
+  actors: Partial<Record<ActorId, BeatActorSpec>>;
+  caption?: {
+    text: string;
+    emphasis?: string;
+    visibleStartFrame?: number;
+    visibleEndFrame?: number;
+    emphasisColor?: string;
+  };
 }
 
 const BEATS = sceneScript.beats as unknown as BeatSpec[];
 
-export const Aura3DTestComp: React.FC = () => {
+export interface Aura3DTestCompProps {
+  debugKingHandZoom?: boolean;
+}
+
+export const Aura3DTestComp: React.FC<Aura3DTestCompProps> = ({debugKingHandZoom = false}) => {
   const frame = useCurrentFrame();
   const {width, height, fps} = useVideoConfig();
 
@@ -81,6 +114,24 @@ export const Aura3DTestComp: React.FC = () => {
   const localFrame = Math.max(0, effectiveFrame - beat.startFrame);
   const beatDur = Math.max(1, beat.endFrame - beat.startFrame);
   const localTimeSec = localFrame / fps;
+
+  // Deterministic audio-reactive envelope values for this frame
+  const envIdx = Math.min(audioEnvelope.subBass.length - 1, Math.max(0, effectiveFrame));
+  const subBass = effectiveFrame >= (sceneScript.bassReactiveFromFrame ?? 144) ? audioEnvelope.subBass[envIdx] : 0;
+  const voiceRms = audioEnvelope.voiceRms[envIdx] ?? 0;
+
+  // Optional debug camera zoom directly in front of King's pointing hand for mandatory chirality QA!
+  const activeCamera: CameraPreset = debugKingHandZoom
+    ? {
+        fromPos: [0.36, 2.38, 2.65],
+        toPos: [0.36, 2.38, 2.65],
+        fromLook: [0.46, 2.18, 0.85],
+        toLook: [0.46, 2.18, 0.85],
+        fov: 32,
+        dutchDeg: 0,
+        sway: 0,
+      }
+    : beat.camera;
 
   // Punchline clean cut-to-black on final 3 frames
   const endFade = frame >= sceneScript.durationFrames - 3 ? 0.0 : 1.0;
@@ -101,15 +152,24 @@ export const Aura3DTestComp: React.FC = () => {
             toneMappingExposure: 1.18,
             preserveDrawingBuffer: true,
           }}
-          camera={{fov: beat.camera.fov, near: 0.1, far: 45, position: beat.camera.fromPos}}
+          camera={{fov: activeCamera.fov, near: 0.1, far: 45, position: activeCamera.fromPos}}
         >
-          <Stage25D setPresetId={beat.setPreset} frame={effectiveFrame} rimPulseColor={beat.rimPulseColor} />
+          <Stage25D
+            setPresetId={beat.setPreset}
+            frame={effectiveFrame}
+            rimPulseColor={beat.rimPulseColor}
+            subBass={subBass}
+            auraHaloColor={beat.auraHaloColor}
+            auraHaloPos={beat.auraHaloPos}
+          />
 
-          <CameraRig
-            preset={beat.camera}
+          <CameraDirector
+            preset={activeCamera}
             localFrame={localFrame}
             durationFrames={beatDur}
             globalFrame={effectiveFrame}
+            subBass={subBass}
+            bassReactive={effectiveFrame >= (sceneScript.bassReactiveFromFrame ?? 144)}
           />
 
           {Object.entries(beat.actors).map(([actorId, spec], idx) => {
@@ -129,15 +189,26 @@ export const Aura3DTestComp: React.FC = () => {
               speechAmp = 0;
             }
 
-            // Head-turn-synced natural 4-frame blink right at start of close-up smirk beat
-            const beatTurnBlink = beat.id === 'beat_06_smirk_end' && localFrame >= 10 && localFrame <= 13;
+            // Head-turn-synced natural blinks (also blinks when Pip reacts post-dialogue!)
+            const beatTurnBlink =
+              (beat.id === 'beat_06_smirk_end' && localFrame >= 10 && localFrame <= 13) ||
+              (beat.id === 'beat_05_pip_banter' && localFrame >= 76 && localFrame <= 79);
             const eye: EyeMode =
               actorId !== 'king' && (beatTurnBlink || shouldAutoBlink(effectiveFrame, idx * 31 + 17))
                 ? 'blink'
                 : spec.eye;
 
             const gaze = computeEyeGaze(actorId, beat.id, localFrame);
-            const pose = solveActorPose(spec.clip, localFrame, fps, idx * 1.9, speechAmp);
+            const pose = solveActorPose(
+              spec.clip,
+              localFrame,
+              fps,
+              idx * 1.9,
+              speechAmp,
+              voiceRms,
+              spec.secondaryClip,
+              spec.secondaryStartSec,
+            );
 
             return (
               <ActorRig
@@ -155,26 +226,45 @@ export const Aura3DTestComp: React.FC = () => {
             );
           })}
 
-          <ShockwaveRing3D
+          {beat.motionArc && (
+            <MotionArcRibbon
+              frame={effectiveFrame}
+              startFrame={beat.motionArc.startFrame}
+              endFrame={beat.motionArc.endFrame}
+              position={beat.motionArc.position}
+              rotation={beat.motionArc.rotation}
+              scale={beat.motionArc.scale}
+              color={beat.motionArc.color}
+            />
+          )}
+
+          <PlasmaShockwaveDome
             frame={effectiveFrame}
             startFrame={sceneScript.shockwaveFrameStart}
             endFrame={sceneScript.shockwaveFrameEnd}
+            bassEnergy={subBass}
           />
         </ThreeCanvas>
 
-        {/* Full-screen hand-inked Manga Impact Flash (Beat 4) */}
+        {/* Full-screen 1-frame silhouette flash + 4-frame clean M01.png manga impact cut */}
         <MangaImpactOverlay
           frame={frame}
           startFrame={sceneScript.mangaFlashFrameStart}
           endFrame={sceneScript.mangaFlashFrameEnd}
         />
 
-        {/* Bold mobile-scale serif captions */}
-        {beat.caption && (
+        {/* Cinema vignette, subtle mood wash & organic grain */}
+        {!debugKingHandZoom && <CinemaPostOverlay frame={frame} tintHex={beat.moodTint} />}
+
+        {/* Word-tight mobile serif captions (disappear cleanly right after speech!) */}
+        {!debugKingHandZoom && beat.caption && (
           <MobileSerifCaption
             text={beat.caption.text}
             emphasis={beat.caption.emphasis}
             localFrame={localFrame}
+            visibleStartFrame={beat.caption.visibleStartFrame}
+            visibleEndFrame={beat.caption.visibleEndFrame}
+            emphasisColor={beat.caption.emphasisColor}
           />
         )}
       </AbsoluteFill>

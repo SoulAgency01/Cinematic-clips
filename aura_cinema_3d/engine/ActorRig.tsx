@@ -24,7 +24,9 @@ interface ActorRigProps {
   gaze?: [number, number];
   handPose?: HandPose;
   headSocketChild?: React.ReactNode;
+  leftHandSocketChild?: React.ReactNode;
   rightHandSocketChild?: React.ReactNode;
+  backSocketChild?: React.ReactNode;
 }
 
 /**
@@ -71,7 +73,11 @@ function buildCurvedWrapGeometry(
 }
 
 /**
- * Proportionate sculpted stylized hand (replaces oversized v1 C-claws).
+ * Anatomically chiral sculpted stylized hand:
+ *   For RIGHT hand (side='right'): medial direction m = -1 (thumb & index sit on -X, facing body!)
+ *   For LEFT  hand (side='left'):  medial direction m = +1 (thumb & index sit on +X, facing body!)
+ * Finger order strictly runs MEDIAL -> LATERAL:
+ *   Index (m * 0.068) -> Middle (m * 0.022) -> Ring (-m * 0.024) -> Pinky (-m * 0.068)
  */
 const SculptedHand: React.FC<{
   side: 'left' | 'right';
@@ -79,63 +85,134 @@ const SculptedHand: React.FC<{
   skinMat: THREE.Material;
   scale: number;
 }> = ({side, pose, skinMat, scale}) => {
-  const s = side === 'left' ? -1 : 1;
+  // Medial unit vector (toward body midline in local palm-facing-forward space)
+  const m = side === 'right' ? -1 : 1;
+
+  // Ordered strictly medial (index, adjacent to thumb) -> lateral (pinky)
+  const xIndex = m * 0.068;
+  const xMiddle = m * 0.022;
+  const xRing = -m * 0.024;
+  const xPinky = -m * 0.068;
+
+  const fingers: Array<{x: number; len: number; r: number}> = [
+    {x: xIndex, len: 0.115, r: 0.032},
+    {x: xMiddle, len: 0.125, r: 0.032},
+    {x: xRing, len: 0.112, r: 0.030},
+    {x: xPinky, len: 0.090, r: 0.027},
+  ];
+
   return (
     <group scale={[scale, scale, scale]}>
-      {/* Rounded palm core */}
+      {/* Sculpted rounded palm core */}
       <mesh material={skinMat} castShadow>
-        <sphereGeometry args={[0.14, 16, 12]} />
+        <sphereGeometry args={[0.135, 16, 12]} />
       </mesh>
-      <mesh position={[0, -0.04, 0.02]} material={skinMat} scale={[1.05, 1.1, 0.72]} castShadow>
-        <sphereGeometry args={[0.125, 14, 10]} />
-      </mesh>
-
-      {/* Thumb */}
-      <mesh
-        position={[-s * 0.12, -0.02, 0.055]}
-        rotation={[pose === 'open_palm' ? -0.2 : 0.25, 0, s * (pose === 'open_palm' ? 0.85 : 0.55)]}
-        material={skinMat}
-        castShadow
-      >
-        <capsuleGeometry args={[0.046, 0.095, 6, 10]} />
+      <mesh position={[0, -0.045, 0.015]} material={skinMat} scale={[1.05, 1.08, 0.72]} castShadow>
+        <sphereGeometry args={[0.122, 14, 10]} />
       </mesh>
 
-      {pose === 'point' && side === 'right' ? (
+      {pose === 'point_accuse' ? (
         <>
-          {/* Extended index finger pointing forward */}
-          <mesh position={[0.04, -0.02, 0.17]} rotation={[Math.PI / 2 - 0.1, 0, 0]} material={skinMat} castShadow>
-            <capsuleGeometry args={[0.042, 0.15, 6, 10]} />
-          </mesh>
-          {/* Curled remaining finger cluster */}
-          <mesh position={[-0.035, -0.10, 0.05]} rotation={[0.95, 0, 0]} material={skinMat} castShadow>
-            <capsuleGeometry args={[0.068, 0.09, 6, 10]} />
-          </mesh>
-        </>
-      ) : pose === 'open_palm' ? (
-        /* Relaxed gently splayed fingers for banter & shrug */
-        [-0.075, -0.025, 0.025, 0.075].map((fx, idx) => (
+          {/* Thumb tucked lightly over the curled middle finger (medial side) */}
           <mesh
-            key={idx}
-            position={[fx, -0.135, 0.035]}
-            rotation={[0.28 + idx * 0.04, 0, -fx * 1.4]}
+            position={[m * 0.088, -0.062, 0.092]}
+            rotation={[0.25, 0, -m * 1.15]}
             material={skinMat}
             castShadow
           >
-            <capsuleGeometry args={[0.03, 0.095 - Math.abs(fx) * 0.25, 6, 8]} />
+            <capsuleGeometry args={[0.040, 0.088, 6, 10]} />
           </mesh>
-        ))
-      ) : (
-        /* Sculpted curled finger cluster (natural vinyl hand) */
-        <>
-          {[-0.065, -0.02, 0.025, 0.068].map((fx, idx) => (
+          {/* INDEX finger ONLY (adjacent to thumb at xIndex = m * 0.068!) extended straight forward */}
+          <mesh
+            position={[xIndex, -0.022, 0.185]}
+            rotation={[Math.PI / 2 - 0.08, 0, 0]}
+            material={skinMat}
+            castShadow
+          >
+            <capsuleGeometry args={[0.038, 0.175, 8, 12]} />
+          </mesh>
+          {/* Middle, Ring, and Pinky curled cleanly into palm */}
+          {[
+            {x: xMiddle, len: 0.072},
+            {x: xRing, len: 0.068},
+            {x: xPinky, len: 0.056},
+          ].map((f, idx) => (
             <mesh
               key={idx}
-              position={[fx, -0.115, 0.05]}
-              rotation={[0.78, 0, 0]}
+              position={[f.x, -0.105, 0.068]}
+              rotation={[1.38, 0, 0]}
               material={skinMat}
               castShadow
             >
-              <capsuleGeometry args={[0.031, 0.072, 6, 8]} />
+              <capsuleGeometry args={[0.032, f.len, 6, 8]} />
+            </mesh>
+          ))}
+        </>
+      ) : pose === 'fist_brace' || pose === 'sword_grip' ? (
+        <>
+          <mesh
+            position={[m * 0.095, -0.055, 0.098]}
+            rotation={[0.18, 0, -m * 1.05]}
+            material={skinMat}
+            castShadow
+          >
+            <capsuleGeometry args={[0.042, 0.088, 6, 10]} />
+          </mesh>
+          {fingers.map((f, idx) => (
+            <mesh
+              key={idx}
+              position={[f.x, -0.105, 0.066]}
+              rotation={[1.45, 0, 0]}
+              material={skinMat}
+              castShadow
+            >
+              <capsuleGeometry args={[f.r + 0.002, f.len * 0.62, 6, 8]} />
+            </mesh>
+          ))}
+        </>
+      ) : pose === 'open_gesture' || pose === 'shrug_palm' ? (
+        <>
+          {/* Thumb abducted outward on medial side */}
+          <mesh
+            position={[m * 0.132, -0.02, 0.045]}
+            rotation={[-0.18, 0, -m * 0.88]}
+            material={skinMat}
+            castShadow
+          >
+            <capsuleGeometry args={[0.040, 0.092, 6, 10]} />
+          </mesh>
+          {fingers.map((f, idx) => (
+            <mesh
+              key={idx}
+              position={[f.x * 1.12, -0.135, 0.032]}
+              rotation={[pose === 'shrug_palm' ? 0.12 : 0.28, 0, f.x * 1.65]}
+              material={skinMat}
+              castShadow
+            >
+              <capsuleGeometry args={[f.r * 0.94, f.len * 0.85, 6, 8]} />
+            </mesh>
+          ))}
+        </>
+      ) : (
+        /* Relaxed natural curl */
+        <>
+          <mesh
+            position={[m * 0.122, -0.024, 0.056]}
+            rotation={[0.24, 0, -m * 0.56]}
+            material={skinMat}
+            castShadow
+          >
+            <capsuleGeometry args={[0.040, 0.088, 6, 10]} />
+          </mesh>
+          {fingers.map((f, idx) => (
+            <mesh
+              key={idx}
+              position={[f.x, -0.115, 0.052]}
+              rotation={[0.82, 0, 0]}
+              material={skinMat}
+              castShadow
+            >
+              <capsuleGeometry args={[f.r * 0.95, f.len * 0.62, 6, 8]} />
             </mesh>
           ))}
         </>
@@ -248,7 +325,9 @@ export const ActorRig: React.FC<ActorRigProps> = ({
   gaze = [0, 0],
   handPose = 'relaxed',
   headSocketChild,
+  leftHandSocketChild,
   rightHandSocketChild,
+  backSocketChild,
 }) => {
   const {proportions: pr, palette: pal, materialProfile: mp} = dna;
 
@@ -420,8 +499,9 @@ export const ActorRig: React.FC<ActorRigProps> = ({
           </group>
         </group>
 
-        {/* Spine -> Chest / Torso */}
-        <group position={[0, 0.12, 0]} rotation={[pose.torsoRot.x, pose.torsoRot.y, pose.torsoRot.z]}>
+        {/* Spine -> Chest / Torso (true counter-twist 2-segment upper body) */}
+        <group position={[0, 0.12, 0]} rotation={[pose.spineRot.x, pose.spineRot.y, pose.spineRot.z]}>
+          <group rotation={[pose.chestRot.x, pose.chestRot.y, pose.chestRot.z]}>
           <mesh
             position={[0, pr.torsoHeight * 0.5, 0]}
             geometry={geos.torso}
@@ -429,6 +509,7 @@ export const ActorRig: React.FC<ActorRigProps> = ({
             castShadow
             receiveShadow
           />
+          {backSocketChild}
 
           {/* === RENN: Chunky Layered Crimson Scarf + Embossed Gold Brooch === */}
           {dna.outfitPreset === 'knit_scarf_casual' && (
@@ -474,10 +555,10 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 castShadow
                 receiveShadow
               />
-              {/* Neck-loop straps connecting neatly into top corners of curved apron */}
+              {/* Neck-loop straps connecting flush into top corners of curved apron */}
               {[-0.20, 0.20].map((sx, idx) => (
-                <mesh key={idx} position={[sx, 0.79, 0.19]} rotation={[0.18, 0, 0]} material={mats.accent} castShadow>
-                  <capsuleGeometry args={[0.022, 0.20, 6, 8]} />
+                <mesh key={idx} position={[sx, 0.72, 0.23]} rotation={[0.14, 0, 0]} material={mats.accent} castShadow>
+                  <capsuleGeometry args={[0.022, 0.24, 6, 8]} />
                 </mesh>
               ))}
               {/* Snug oval-wrapped waist belt hugging torso tightly (zero wide hoop bulge!) */}
@@ -582,7 +663,7 @@ export const ActorRig: React.FC<ActorRigProps> = ({
             </>
           )}
 
-          {/* Left Arm -> Forearm -> Wrist -> Sculpted Hand */}
+          {/* Left Arm -> Forearm -> Wrist -> Sculpted Chiral Hand + Socket */}
           <group
             position={[-pr.shoulderWidth, 0.72, 0]}
             rotation={[pose.leftShoulderRot.x, pose.leftShoulderRot.y, pose.leftShoulderRot.z]}
@@ -596,13 +677,14 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 castShadow
                 receiveShadow
               />
-              <group position={[0, -0.33, 0.02]}>
-                <SculptedHand side="left" pose={handPose} skinMat={mats.skin} scale={pr.handScale} />
+              <group position={[0, -0.33, 0.02]} rotation={[pose.leftWristRot.x, pose.leftWristRot.y, pose.leftWristRot.z]}>
+                <SculptedHand side="left" pose={pose.leftHandPose ?? handPose} skinMat={mats.skin} scale={pr.handScale} />
+                {leftHandSocketChild}
               </group>
             </group>
           </group>
 
-          {/* Right Arm -> Forearm -> Wrist -> Sculpted Hand + Hand Socket */}
+          {/* Right Arm -> Forearm -> Wrist -> Sculpted Chiral Hand + Socket */}
           <group
             position={[pr.shoulderWidth, 0.72, 0]}
             rotation={[pose.rightShoulderRot.x, pose.rightShoulderRot.y, pose.rightShoulderRot.z]}
@@ -616,8 +698,8 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 castShadow
                 receiveShadow
               />
-              <group position={[0, -0.33, 0.02]}>
-                <SculptedHand side="right" pose={handPose} skinMat={mats.skin} scale={pr.handScale} />
+              <group position={[0, -0.33, 0.02]} rotation={[pose.rightWristRot.x, pose.rightWristRot.y, pose.rightWristRot.z]}>
+                <SculptedHand side="right" pose={pose.rightHandPose ?? handPose} skinMat={mats.skin} scale={pr.handScale} />
                 {rightHandSocketChild}
               </group>
             </group>
@@ -722,28 +804,28 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 </group>
               )}
 
-              {/* King's sculpted beveled dark beard contoured cleanly BELOW mouth line */}
+              {/* King's sculpted beveled dark beard contoured cleanly BELOW mouth line (sealed center) */}
               {dna.accessories.royalBeard && (
-                <group position={[0, -0.27, 0.14]}>
-                  <mesh scale={[0.76, 0.14, 0.44]} material={mats.hair} castShadow>
+                <group position={[0, -0.275, 0.14]}>
+                  <mesh scale={[0.78, 0.16, 0.44]} material={mats.hair} castShadow>
                     <boxGeometry />
                   </mesh>
                   {[-0.24, -0.08, 0.08, 0.24].map((bx, i) => (
                     <mesh
                       key={i}
-                      position={[bx, -0.03, 0.17]}
-                      rotation={[0.16, bx * 0.35, 0]}
+                      position={[bx, -0.03, 0.165]}
+                      rotation={[0.14, bx * 0.28, 0]}
                       material={mats.hair}
                       castShadow
                     >
-                      <boxGeometry args={[0.15, 0.16, 0.10]} />
+                      <boxGeometry args={[0.18, 0.16, 0.11]} />
                     </mesh>
                   ))}
                   {/* Side jaw beard connectors */}
-                  <mesh position={[-0.31, 0.06, 0.04]} rotation={[0, 0, -0.18]} material={mats.hair} castShadow>
+                  <mesh position={[-0.31, 0.06, 0.04]} rotation={[0, 0, -0.16]} material={mats.hair} castShadow>
                     <boxGeometry args={[0.14, 0.22, 0.34]} />
                   </mesh>
-                  <mesh position={[0.31, 0.06, 0.04]} rotation={[0, 0, 0.18]} material={mats.hair} castShadow>
+                  <mesh position={[0.31, 0.06, 0.04]} rotation={[0, 0, 0.16]} material={mats.hair} castShadow>
                     <boxGeometry args={[0.14, 0.22, 0.34]} />
                   </mesh>
                 </group>
@@ -773,6 +855,7 @@ export const ActorRig: React.FC<ActorRigProps> = ({
 
               {headSocketChild}
             </group>
+          </group>
           </group>
         </group>
       </group>

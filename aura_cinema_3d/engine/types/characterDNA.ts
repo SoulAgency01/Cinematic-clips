@@ -2,7 +2,13 @@ export type HairPreset = 'swept_wavy' | 'short_side_locks' | 'royal_short';
 export type HatPreset = 'none' | 'bakers_toque' | 'royal_crown';
 export type OutfitPreset = 'knit_scarf_casual' | 'baker_apron_satchel' | 'royal_velvet_robe';
 export type FaceStyle = 'anime_cool' | 'vinyl_friendly' | 'stern_glow';
-export type HandPose = 'relaxed' | 'open_palm' | 'point';
+export type HandPose =
+  | 'relaxed'
+  | 'open_gesture'
+  | 'point_accuse'
+  | 'fist_brace'
+  | 'shrug_palm'
+  | 'sword_grip';
 export type FabricType = 'knitRib' | 'wovenLinen' | 'royalVelvet' | 'matteVinylSkin';
 
 export interface CharacterMaterialProfile {

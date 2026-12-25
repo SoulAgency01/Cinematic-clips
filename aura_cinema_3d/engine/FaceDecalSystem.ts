@@ -90,8 +90,9 @@ export function computeEyeGaze(
     return [localFrame < 24 ? -0.45 + microX : -0.15 + microX, -0.05 + microY];
   }
   if (beatId === 'beat_05_pip_banter' && actorId === 'pip') {
-    // Conversational glance toward Renn off-camera left
-    return [-0.28 + Math.sin(localFrame * 0.07) * 0.16, 0.04 + microY];
+    // Conversational glance toward Renn off-camera left, sharpening nervously post-dialogue!
+    if (localFrame >= 76) return [-0.55 + microX * 0.4, 0.08 + microY];
+    return [-0.26 + Math.sin(localFrame * 0.07) * 0.16, 0.04 + microY];
   }
   if (beatId === 'beat_06_smirk_end' && actorId === 'renn') {
     // Subtle glance off-axis then snap dead-on lens right before "And?"

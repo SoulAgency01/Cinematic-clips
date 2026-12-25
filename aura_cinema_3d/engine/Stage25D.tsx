@@ -6,6 +6,9 @@ interface Stage25DProps {
   setPresetId: SetPresetId;
   frame: number;
   rimPulseColor?: string;
+  subBass?: number;
+  auraHaloColor?: string;
+  auraHaloPos?: [number, number, number];
 }
 
 function makeSkyGradientTexture(top: string, mid: string, horizon: string): THREE.CanvasTexture {
@@ -104,7 +107,14 @@ function makeCobblestoneTextures(): {
  * 100% character-free procedural 2.5D twilight medieval town set.
  * Zero cropped character frames — permanently eliminates ghost crowns/arms in backdrops.
  */
-export const Stage25D: React.FC<Stage25DProps> = ({setPresetId, frame, rimPulseColor}) => {
+export const Stage25D: React.FC<Stage25DProps> = ({
+  setPresetId,
+  frame,
+  rimPulseColor,
+  subBass = 0,
+  auraHaloColor,
+  auraHaloPos = [0, 2.1, -0.9],
+}) => {
   const preset = SET_PRESETS[setPresetId] ?? SET_PRESETS.twilight_square_wide;
 
   const skyTex = useMemo(
@@ -146,8 +156,13 @@ export const Stage25D: React.FC<Stage25DProps> = ({setPresetId, frame, rimPulseC
     }));
   }, []);
 
+  const haloTex = useMemo(() => makeBokehWindowTexture(auraHaloColor || '#5bc0ff'), [auraHaloColor]);
+  useEffect(() => () => haloTex.dispose(), [haloTex]);
+
   const rimColor = rimPulseColor || '#5bc0ff';
-  const rimIntensity = rimPulseColor ? preset.rimIntensity + 0.7 + Math.sin(frame * 0.35) * 0.35 : preset.rimIntensity;
+  const rimIntensity = rimPulseColor
+    ? preset.rimIntensity + 0.75 + subBass * 1.15 + Math.sin(frame * 0.32) * 0.3
+    : preset.rimIntensity + subBass * 0.65;
 
   return (
     <group>
@@ -267,13 +282,27 @@ export const Stage25D: React.FC<Stage25DProps> = ({setPresetId, frame, rimPulseC
         />
       </mesh>
 
-      {/* Subtle drifting amber & cyan embers strictly behind actors */}
+      {/* Soft emotional aura halo behind active focal character (e.g. King gold / Renn cyan) */}
+      {auraHaloColor && (
+        <mesh position={auraHaloPos}>
+          <planeGeometry args={[4.4, 4.4]} />
+          <meshBasicMaterial
+            map={haloTex}
+            transparent
+            opacity={0.22 + subBass * 0.18}
+            blending={THREE.AdditiveBlending}
+            depthWrite={false}
+          />
+        </mesh>
+      )}
+
+      {/* Subtle drifting amber & cyan embers strictly behind actors (audio-reactive drift!) */}
       {embers.map((e, idx) => {
-        const y = ((e.yBase + frame * e.speed) % 4.6) + 0.3;
+        const y = ((e.yBase + frame * (e.speed + subBass * 0.016)) % 4.6) + 0.3;
         const x = e.x + Math.sin(frame * 0.045 + e.phase) * 0.12;
         return (
           <mesh key={idx} position={[x, y, e.z]}>
-            <sphereGeometry args={[e.size, 6, 6]} />
+            <sphereGeometry args={[e.size * (1 + subBass * 0.45), 6, 6]} />
             <meshBasicMaterial color={e.color} />
           </mesh>
         );
