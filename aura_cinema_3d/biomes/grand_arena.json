@@ -1,0 +1,134 @@
+{
+  "id": "grand_arena",
+  "name": "Grand Crimson Arena",
+  "archetype": "arena",
+  "seed": 1001,
+  "mood": "crimson_eclipse",
+  "combatClearRadius": 3.5,
+  "ground": {
+    "surfaceType": "arena_slabs",
+    "baseHex": "#262328",
+    "accentHex": "#49373a",
+    "fbmScale": 1.65,
+    "puddleCoverage": 0.42,
+    "reflectionStrength": 0.62,
+    "crackIntensity": 0.72,
+    "rippleStrength": 0.12,
+    "size": 46
+  },
+  "architecture": {
+    "layout": "ring",
+    "radius": 7.4,
+    "scale": 1.0,
+    "windowGlowHex": "#ff6e26",
+    "bannerHex": "#8f1620",
+    "stoneHex": "#3a353b",
+    "trimHex": "#b88f46",
+    "structures": [
+      { "id": "arena_col_0", "kind": "pillar", "position": [2.29, 0, -7.04], "rotationY": -0.31, "width": 1.02, "height": 7.6, "variant": 0 },
+      { "id": "arena_col_1", "kind": "pillar_chipped", "position": [5.99, 0, -4.35], "rotationY": -0.94, "width": 0.98, "height": 6.8, "variant": 1 },
+      { "id": "arena_col_2", "kind": "pillar", "position": [7.4, 0, 0.0], "rotationY": -1.57, "width": 1.04, "height": 7.4, "variant": 2 },
+      { "id": "arena_col_3", "kind": "pillar_chipped", "position": [5.99, 0, 4.35], "rotationY": -2.2, "width": 0.98, "height": 6.5, "variant": 0 },
+      { "id": "arena_col_4", "kind": "pillar", "position": [2.29, 0, 7.04], "rotationY": -2.83, "width": 1.0, "height": 7.2, "variant": 1 },
+      { "id": "arena_col_5", "kind": "pillar_chipped", "position": [-2.29, 0, 7.04], "rotationY": 2.83, "width": 0.98, "height": 6.6, "variant": 2 },
+      { "id": "arena_col_6", "kind": "pillar", "position": [-5.99, 0, 4.35], "rotationY": 2.2, "width": 1.02, "height": 7.5, "variant": 0 },
+      { "id": "arena_col_7", "kind": "pillar_chipped", "position": [-7.4, 0, 0.0], "rotationY": 1.57, "width": 1.0, "height": 6.7, "variant": 1 },
+      { "id": "arena_col_8", "kind": "pillar", "position": [-5.99, 0, -4.35], "rotationY": 0.94, "width": 1.04, "height": 7.3, "variant": 2 },
+      { "id": "arena_col_9", "kind": "pillar_chipped", "position": [-2.29, 0, -7.04], "rotationY": 0.31, "width": 1.02, "height": 7.8, "variant": 0 },
+
+      { "id": "arena_banner_0", "kind": "banner", "position": [2.12, 3.5, -6.51], "rotationY": -0.31, "width": 0.82, "height": 3.15, "colorHex": "#8f1620", "glowHex": "#d6a449", "variant": 0 },
+      { "id": "arena_banner_1", "kind": "banner", "position": [5.54, 3.3, -4.03], "rotationY": -0.94, "width": 0.78, "height": 2.95, "colorHex": "#8f1620", "glowHex": "#d6a449", "variant": 1 },
+      { "id": "arena_banner_2", "kind": "banner", "position": [6.85, 3.4, 0.0], "rotationY": -1.57, "width": 0.8, "height": 3.0, "colorHex": "#8f1620", "glowHex": "#d6a449", "variant": 0 },
+      { "id": "arena_banner_6", "kind": "banner", "position": [-5.54, 3.4, 4.03], "rotationY": 2.2, "width": 0.8, "height": 3.0, "colorHex": "#8f1620", "glowHex": "#d6a449", "variant": 1 },
+      { "id": "arena_banner_7", "kind": "banner", "position": [-6.85, 3.35, 0.0], "rotationY": 1.57, "width": 0.8, "height": 2.95, "colorHex": "#8f1620", "glowHex": "#d6a449", "variant": 0 },
+      { "id": "arena_banner_8", "kind": "banner", "position": [-5.54, 3.3, -4.03], "rotationY": 0.94, "width": 0.78, "height": 3.05, "colorHex": "#8f1620", "glowHex": "#d6a449", "variant": 1 },
+      { "id": "arena_banner_9", "kind": "banner", "position": [-2.12, 3.55, -6.51], "rotationY": 0.31, "width": 0.82, "height": 3.15, "colorHex": "#8f1620", "glowHex": "#d6a449", "variant": 0 },
+
+      { "id": "arena_brazier_0", "kind": "brazier", "position": [2.7, 0, -4.68], "rotationY": -0.52, "height": 1.52, "glowHex": "#ff7722", "variant": 0 },
+      { "id": "arena_brazier_1", "kind": "brazier", "position": [5.4, 0, 0.0], "rotationY": -1.57, "height": 1.48, "glowHex": "#ff7722", "variant": 1 },
+      { "id": "arena_brazier_2", "kind": "brazier", "position": [2.7, 0, 4.68], "rotationY": -2.62, "height": 1.45, "glowHex": "#ff7722", "variant": 2 },
+      { "id": "arena_brazier_3", "kind": "brazier", "position": [-2.7, 0, 4.68], "rotationY": 2.62, "height": 1.45, "glowHex": "#ff7722", "variant": 0 },
+      { "id": "arena_brazier_4", "kind": "brazier", "position": [-5.4, 0, 0.0], "rotationY": 1.57, "height": 1.5, "glowHex": "#ff7722", "variant": 1 },
+      { "id": "arena_brazier_5", "kind": "brazier", "position": [-2.7, 0, -4.68], "rotationY": 0.52, "height": 1.56, "glowHex": "#ff7722", "variant": 2 },
+
+      { "id": "arena_tier_0", "kind": "arena_tier", "position": [4.06, 0, -9.8], "rotationY": -0.39, "width": 8.0, "height": 5.0, "depth": 3.1, "variant": 0 },
+      { "id": "arena_tier_1", "kind": "arena_tier", "position": [9.8, 0, -4.06], "rotationY": -1.18, "width": 8.0, "height": 4.8, "depth": 3.0, "variant": 1 },
+      { "id": "arena_tier_2", "kind": "arena_tier", "position": [9.8, 0, 4.06], "rotationY": -1.96, "width": 8.0, "height": 4.6, "depth": 3.0, "variant": 0 },
+      { "id": "arena_tier_3", "kind": "arena_tier", "position": [4.06, 0, 9.8], "rotationY": -2.75, "width": 8.0, "height": 4.5, "depth": 3.0, "variant": 1 },
+      { "id": "arena_tier_4", "kind": "arena_tier", "position": [-4.06, 0, 9.8], "rotationY": 2.75, "width": 8.0, "height": 4.5, "depth": 3.0, "variant": 0 },
+      { "id": "arena_tier_5", "kind": "arena_tier", "position": [-9.8, 0, 4.06], "rotationY": 1.96, "width": 8.0, "height": 4.7, "depth": 3.0, "variant": 1 },
+      { "id": "arena_tier_6", "kind": "arena_tier", "position": [-9.8, 0, -4.06], "rotationY": 1.18, "width": 8.0, "height": 4.9, "depth": 3.0, "variant": 0 },
+      { "id": "arena_tier_7", "kind": "arena_tier", "position": [-4.06, 0, -9.8], "rotationY": 0.39, "width": 8.0, "height": 5.2, "depth": 3.1, "variant": 1 },
+
+      { "id": "arena_north_steps", "kind": "steps", "position": [0, 0, -8.8], "rotationY": 0, "width": 4.8, "height": 1.0, "depth": 2.0 },
+      { "id": "arena_north_dais", "kind": "dais", "position": [0, 0, -10.8], "rotationY": 0, "width": 5.8, "height": 1.35, "depth": 2.8 },
+      { "id": "arena_north_arch", "kind": "gothic_arch", "position": [0, 0, -11.4], "rotationY": 0, "width": 5.0, "height": 8.4, "depth": 1.4, "variant": 0 },
+      { "id": "arena_spire_nw", "kind": "spire", "position": [-6.4, 0, -12.6], "rotationY": 0.22, "width": 2.3, "height": 15.0, "variant": 0 },
+      { "id": "arena_spire_ne", "kind": "spire", "position": [6.4, 0, -12.6], "rotationY": -0.22, "width": 2.3, "height": 15.8, "variant": 1 }
+    ]
+  },
+  "microScatter": {
+    "density": 280,
+    "items": ["chipped_stone", "rubble_cluster", "ash_drift", "sword_rack_edge"],
+    "edgeMargin": 0.45,
+    "maxRadius": 11.5
+  },
+  "atmosphere": {
+    "fogDensity": 0.036,
+    "fogHeightFalloff": 0.14,
+    "fogHex": "#241319",
+    "skyTopHex": "#120911",
+    "skyHorizonHex": "#5d1d22",
+    "celestialBody": "crimson_eclipse",
+    "stormLightning": true,
+    "godRays": {
+      "enabled": true,
+      "count": 5,
+      "colorHex": "#ff8c55",
+      "intensity": 0.42,
+      "angleDeg": -24
+    },
+    "weather": "ash_embers"
+  },
+  "horizon": {
+    "silhouetteType": "stadium_tiers",
+    "layers": 3,
+    "hazeHex": "#2b1218"
+  },
+  "foregroundFraming": {
+    "enabled": true,
+    "elements": ["pillar_edge", "hanging_chain"]
+  },
+  "cameraPresets": {
+    "establishing": {
+      "fromPos": [-0.95, 1.48, 8.2],
+      "toPos": [0.75, 1.85, 6.4],
+      "fromLook": [0.0, 2.3, -4.8],
+      "toLook": [0.0, 2.75, -5.8],
+      "fov": 49,
+      "dutchDeg": -0.9
+    },
+    "low_reflection": {
+      "fromPos": [0.38, 0.44, 5.75],
+      "toPos": [-0.24, 0.52, 4.45],
+      "fromLook": [0.0, 1.85, -5.8],
+      "toLook": [0.0, 2.2, -6.5],
+      "fov": 44,
+      "dutchDeg": 0.7
+    },
+    "fog_silhouette": {
+      "fromPos": [0.0, 1.68, 8.6],
+      "toPos": [0.0, 1.58, 7.5],
+      "fromLook": [0.0, 2.4, -3.5],
+      "toLook": [0.0, 2.55, -4.2],
+      "fov": 38
+    },
+    "combat_overhead": {
+      "fromPos": [3.2, 7.9, 5.8],
+      "toPos": [-2.8, 7.3, 5.4],
+      "fromLook": [0.0, 0.45, -0.5],
+      "toLook": [0.0, 0.45, -0.2],
+      "fov": 47
+    }
+  }
+}

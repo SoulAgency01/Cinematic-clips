@@ -8,7 +8,8 @@
     "render:still": "npx remotion still",
     "render": "npx remotion render",
     "qa:ep00": "python scripts/qa_contact_sheet.py episodes/ep00_test",
-    "typecheck": "npx tsc --noEmit"
+    "typecheck": "npx tsc --noEmit",
+    "forge-biome": "npx tsx aura_cinema_3d/scripts/forge_biome.ts"
   },
   "dependencies": {
     "@react-three/drei": "^9.120.4",
@@ -29,6 +30,7 @@
   "devDependencies": {
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.2"
   }
 }

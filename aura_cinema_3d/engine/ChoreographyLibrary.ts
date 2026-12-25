@@ -182,12 +182,12 @@ export function evaluateChoreographyAt(
       p.chestRot.x = -0.06 * antic + 0.11 * snap;
       p.headRot.y = 0.20 * snap;
       p.headRot.x = 0.08 * snap + nod * 0.7;
-      // Right arm elevates & snaps straight forward pointing index finger
-      p.rightShoulderRot.x = 0.28 * antic - 1.38 * snap + emphasisPulse;
-      p.rightShoulderRot.z = -0.14 * snap;
-      p.rightShoulderRot.y = -0.08 * snap;
-      p.rightForearmRot.x = -0.55 * antic - 0.08 * snap;
-      p.rightWristRot.x = -0.12 * snap + emphasisPulse * 1.4;
+      // Right arm elevates & snaps straight forward pointing index finger FORWARD & slightly DOWNWARD
+      p.rightShoulderRot.x = 0.28 * antic - 1.28 * snap + emphasisPulse;
+      p.rightShoulderRot.z = -0.10 * snap;
+      p.rightShoulderRot.y = 0.20 * snap;
+      p.rightForearmRot.x = -0.55 * antic - 0.05 * snap;
+      p.rightWristRot.x = 1.52 * snap + emphasisPulse * 1.1;
       p.rightHandPose = 'point_accuse';
       // Left arm fist braced back for silhouette power
       p.leftShoulderRot.x = 0.24 * snap;

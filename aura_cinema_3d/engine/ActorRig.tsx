@@ -13,6 +13,12 @@ import {
 } from './FaceDecalSystem';
 import {ActorPose} from './MotionEngine';
 
+interface EmissiveEyesSpec {
+  enabled: boolean;
+  colorHex: string;
+  intensity: number;
+}
+
 interface ActorRigProps {
   dna: CharacterDNA;
   position: [number, number, number];
@@ -23,11 +29,230 @@ interface ActorRigProps {
   mouth: MouthCue;
   gaze?: [number, number];
   handPose?: HandPose;
+  emissiveEyes?: EmissiveEyesSpec;
   headSocketChild?: React.ReactNode;
   leftHandSocketChild?: React.ReactNode;
   rightHandSocketChild?: React.ReactNode;
   backSocketChild?: React.ReactNode;
 }
+
+/**
+ * Generates a soft radial alpha glow texture for additive emissive eye halos.
+ */
+function createEyeHaloTexture(): THREE.CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const half = size * 0.5;
+  const g = ctx.createRadialGradient(half, half, 2, half, half, half);
+  g.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+  g.addColorStop(0.28, 'rgba(255, 255, 255, 0.72)');
+  g.addColorStop(0.62, 'rgba(255, 255, 255, 0.20)');
+  g.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/**
+ * Crisp emissive eye meshes + soft outer additive halo planes seated ~2mm in front
+ * of the head face decal so blazing eyes slice straight through thick indigo fog
+ * and reflect crisply in planar marble/puddle floors.
+ */
+const BlazingEmissiveEyes: React.FC<{
+  dna: CharacterDNA;
+  spec: EmissiveEyesSpec;
+}> = ({dna, spec}) => {
+  const {proportions: pr, faceStyle} = dna;
+  const planeW = pr.headWidth * 0.90;
+  const planeH = pr.headHeight * 0.90;
+  const eyeYCanvas = faceStyle === 'stern_glow' ? 468 : 458;
+  const eyeLocalY = -0.01 + (0.5 - eyeYCanvas / 1024) * planeH;
+  const leftLocalX = ((352 - 512) / 1024) * planeW;
+  const rightLocalX = ((672 - 512) / 1024) * planeW;
+  // Face decal sits at headDepth * 0.5 + 0.004; seat glowing eyes ~2mm ahead with halo directly behind core
+  const haloZ = pr.headDepth * 0.5 + 0.0055;
+  const coreZ = pr.headDepth * 0.5 + 0.0068;
+  const innerZ = pr.headDepth * 0.5 + 0.0074;
+
+  const assets = useMemo(() => {
+    const buildEyeShape = (isRight: boolean, scale = 1.0): THREE.Shape => {
+      const s = new THREE.Shape();
+      const hw = (faceStyle === 'stern_glow' ? 0.088 : 0.092) * planeW * scale;
+      const hhTop = (faceStyle === 'stern_glow' ? 0.022 : 0.018) * planeH * scale;
+      const hhBot = (faceStyle === 'stern_glow' ? 0.036 : 0.030) * planeH * scale;
+      const innerDip = (faceStyle === 'stern_glow' ? -0.009 : -0.007) * planeH * scale;
+      const outerRaise = (faceStyle === 'stern_glow' ? 0.026 : 0.020) * planeH * scale;
+
+      if (isRight) {
+        // Inner left corner angled downward, outer right corner sharp & swept up
+        s.moveTo(-hw * 0.88, innerDip);
+        s.lineTo(hw * 1.02, outerRaise);
+        s.lineTo(hw * 0.80, -hhBot);
+        s.lineTo(-hw * 0.82, -hhBot * 0.86);
+      } else {
+        // Outer left corner sharp & swept up, inner right corner angled downward
+        s.moveTo(-hw * 1.02, outerRaise);
+        s.lineTo(hw * 0.88, innerDip);
+        s.lineTo(hw * 0.82, -hhBot * 0.86);
+        s.lineTo(-hw * 0.80, -hhBot);
+      }
+      s.closePath();
+      void hhTop;
+      return s;
+    };
+
+    const leftCoreGeo = new THREE.ShapeGeometry(buildEyeShape(false, 1.0));
+    const rightCoreGeo = new THREE.ShapeGeometry(buildEyeShape(true, 1.0));
+    const leftInnerGeo = new THREE.ShapeGeometry(buildEyeShape(false, 0.58));
+    const rightInnerGeo = new THREE.ShapeGeometry(buildEyeShape(true, 0.58));
+    const haloTex = createEyeHaloTexture();
+
+    return {leftCoreGeo, rightCoreGeo, leftInnerGeo, rightInnerGeo, haloTex};
+  }, [faceStyle, planeW, planeH]);
+
+  useEffect(() => {
+    return () => {
+      assets.leftCoreGeo.dispose();
+      assets.rightCoreGeo.dispose();
+      assets.leftInnerGeo.dispose();
+      assets.rightInnerGeo.dispose();
+      assets.haloTex.dispose();
+    };
+  }, [assets]);
+
+  const gain = Math.max(0.6, spec.intensity);
+  const coreColor = useMemo(() => {
+    const c = new THREE.Color(spec.colorHex);
+    c.multiplyScalar(Math.min(3.5, Math.max(1.0, gain)));
+    return c;
+  }, [spec.colorHex, gain]);
+
+  const hotCoreColor = useMemo(() => {
+    const c = new THREE.Color(spec.colorHex).lerp(new THREE.Color('#ffffff'), 0.72);
+    c.multiplyScalar(Math.min(3.8, Math.max(1.15, gain * 1.15)));
+    return c;
+  }, [spec.colorHex, gain]);
+
+  const haloW = planeW * 0.34;
+  const haloH = planeH * 0.21;
+  const haloOpacity = Math.min(0.95, 0.42 + gain * 0.24);
+
+  return (
+    <group>
+      {[
+        {x: leftLocalX, coreGeo: assets.leftCoreGeo, innerGeo: assets.leftInnerGeo, rotZ: 0.04},
+        {x: rightLocalX, coreGeo: assets.rightCoreGeo, innerGeo: assets.rightInnerGeo, rotZ: -0.04},
+      ].map((item, idx) => (
+        <group key={idx} position={[item.x, eyeLocalY, 0]}>
+          {/* Soft outer additive glow halo slicing through fog */}
+          <mesh position={[0, 0.004, haloZ]} rotation={[0, 0, item.rotZ]} renderOrder={18}>
+            <planeGeometry args={[haloW, haloH]} />
+            <meshBasicMaterial
+              map={assets.haloTex}
+              color={spec.colorHex}
+              transparent
+              opacity={haloOpacity}
+              blending={THREE.AdditiveBlending}
+              depthWrite={false}
+              fog={false}
+              toneMapped={false}
+            />
+          </mesh>
+          {/* Crisp emissive colored iris/eye silhouette */}
+          <mesh geometry={item.coreGeo} position={[0, 0, coreZ]} renderOrder={19}>
+            <meshBasicMaterial
+              color={coreColor}
+              fog={false}
+              toneMapped={false}
+            />
+          </mesh>
+          {/* White-hot inner core for @bromadeitworse anime punch */}
+          <mesh geometry={item.innerGeo} position={[0, 0.001, innerZ]} renderOrder={20}>
+            <meshBasicMaterial
+              color={hotCoreColor}
+              fog={false}
+              toneMapped={false}
+            />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
+/**
+ * Contour-hugging curved leather satchel strap wrapping snugly up the back,
+ * over Pip's left shoulder, diagonally down across the curved apron front,
+ * and directly onto the right-hip leather satchel pouch (ZERO floating gap!).
+ */
+const PipSatchelStrap: React.FC<{
+  torsoWidth: number;
+  torsoHeight: number;
+  torsoDepth: number;
+  leatherHex: string;
+}> = ({torsoWidth, torsoHeight, torsoDepth, leatherHex}) => {
+  const strapGeo = useMemo(() => {
+    const sx = torsoWidth / 0.82;
+    const sy = torsoHeight / 0.84;
+    const sz = torsoDepth / 0.48;
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.42 * sx, 0.19 * sy, -0.06 * sz),
+      new THREE.Vector3(0.38 * sx, 0.30 * sy, -0.178 * sz),
+      new THREE.Vector3(0.22 * sx, 0.44 * sy, -0.242 * sz),
+      new THREE.Vector3(0.00 * sx, 0.60 * sy, -0.248 * sz),
+      new THREE.Vector3(-0.22 * sx, 0.76 * sy, -0.225 * sz),
+      new THREE.Vector3(-0.29 * sx, 0.845 * sy, -0.12 * sz),
+      new THREE.Vector3(-0.30 * sx, 0.850 * sy, 0.00 * sz),
+      new THREE.Vector3(-0.29 * sx, 0.822 * sy, 0.145 * sz),
+      new THREE.Vector3(-0.24 * sx, 0.71 * sy, 0.272 * sz),
+      new THREE.Vector3(-0.12 * sx, 0.59 * sy, 0.308 * sz),
+      new THREE.Vector3(0.02 * sx, 0.47 * sy, 0.316 * sz),
+      new THREE.Vector3(0.16 * sx, 0.35 * sy, 0.304 * sz),
+      new THREE.Vector3(0.30 * sx, 0.255 * sy, 0.258 * sz),
+      new THREE.Vector3(0.405 * sx, 0.195 * sy, 0.145 * sz),
+      new THREE.Vector3(0.425 * sx, 0.145 * sy, 0.04 * sz),
+    ]);
+    return new THREE.TubeGeometry(curve, 52, 0.024, 10, false);
+  }, [torsoWidth, torsoHeight, torsoDepth]);
+
+  useEffect(() => {
+    return () => strapGeo.dispose();
+  }, [strapGeo]);
+
+  return (
+    <>
+      <mesh geometry={strapGeo} castShadow receiveShadow>
+        <meshStandardMaterial color={leatherHex} roughness={0.58} metalness={0.06} />
+      </mesh>
+      {/* Brass strap adjuster buckle seated flush on front diagonal strap */}
+      <mesh position={[0.09, 0.415, 0.316]} rotation={[-0.08, 0.22, 0.76]} castShadow>
+        <boxGeometry args={[0.064, 0.044, 0.024]} />
+        <meshStandardMaterial color="#c99c42" metalness={0.76} roughness={0.32} />
+      </mesh>
+      {/* Right-hip leather satchel pouch with subtle flap & brass clasp */}
+      <group position={[0.42, 0.10, 0.03]} rotation={[0, 0.08, -0.06]}>
+        <mesh castShadow receiveShadow>
+          <boxGeometry args={[0.15, 0.28, 0.30]} />
+          <meshStandardMaterial color={leatherHex} roughness={0.54} />
+        </mesh>
+        <mesh position={[0.012, 0.075, 0]} castShadow>
+          <boxGeometry args={[0.148, 0.14, 0.312]} />
+          <meshStandardMaterial color={leatherHex} roughness={0.58} />
+        </mesh>
+        <mesh position={[0.082, 0.015, 0]}>
+          <boxGeometry args={[0.018, 0.042, 0.056]} />
+          <meshStandardMaterial color="#c99c42" metalness={0.78} roughness={0.30} />
+        </mesh>
+      </group>
+    </>
+  );
+};
 
 /**
  * Generates a curved cylindrical apron/wrap shell hugging the torso cleanly with zero floating gap.
@@ -324,6 +549,7 @@ export const ActorRig: React.FC<ActorRigProps> = ({
   mouth,
   gaze = [0, 0],
   handPose = 'relaxed',
+  emissiveEyes,
   headSocketChild,
   leftHandSocketChild,
   rightHandSocketChild,
@@ -413,13 +639,13 @@ export const ActorRig: React.FC<ActorRigProps> = ({
     const hair = applyFresnelRim(
       new THREE.MeshStandardMaterial({
         color: pal.hair,
-        roughness: 0.44,
-        metalness: 0.05,
+        roughness: 0.62,
+        metalness: 0.03,
       }),
       mp.rimColor,
-      mp.rimStrength * 0.95,
-      mp.warmBounceStrength * 0.7,
-      `${dna.id}_hair`,
+      mp.rimStrength * 0.62,
+      mp.warmBounceStrength * 0.48,
+      `${dna.id}_hair_satin`,
     );
 
     const gold = new THREE.MeshStandardMaterial({
@@ -595,18 +821,14 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                   </mesh>
                 </group>
               )}
-              {/* Flush contoured leather satchel strap */}
+              {/* Flush contour-hugging curved leather satchel strap + pouch */}
               {dna.accessories.satchel && (
-                <>
-                  <mesh position={[-0.02, 0.44, 0.278]} rotation={[0.02, 0.04, 0.72]} castShadow>
-                    <boxGeometry args={[0.072, 0.94, 0.032]} />
-                    <meshStandardMaterial color={pal.gold} roughness={0.55} />
-                  </mesh>
-                  <mesh position={[0.42, 0.10, 0.03]} rotation={[0, 0.08, -0.06]} castShadow>
-                    <boxGeometry args={[0.15, 0.28, 0.30]} />
-                    <meshStandardMaterial color={pal.gold} roughness={0.52} />
-                  </mesh>
-                </>
+                <PipSatchelStrap
+                  torsoWidth={pr.torsoWidth}
+                  torsoHeight={pr.torsoHeight}
+                  torsoDepth={pr.torsoDepth}
+                  leatherHex={pal.gold}
+                />
               )}
             </>
           )}
@@ -719,6 +941,9 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 <meshBasicMaterial map={faceObj.texture} transparent depthWrite={false} />
               </mesh>
 
+              {/* Optional blazing emissive eyes slicing cleanly through fog */}
+              {emissiveEyes?.enabled && <BlazingEmissiveEyes dna={dna} spec={emissiveEyes} />}
+
               {/* Hair Presets */}
               {dna.hairPreset === 'swept_wavy' && <SweptWavyHair material={mats.hair} />}
 
@@ -771,6 +996,13 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                   {/* Chunky faceted imperial gold band enclosing entire forehead cleanly */}
                   <mesh material={mats.gold} castShadow>
                     <cylinderGeometry args={[0.445, 0.425, 0.24, 16]} />
+                  </mesh>
+                  {/* Closed royal crimson velvet inner crown cap (zero hollow hole on overhead drone shots!) */}
+                  <mesh position={[0, 0.08, 0]} scale={[1.0, 0.55, 1.0]} material={mats.torso} castShadow>
+                    <sphereGeometry args={[0.405, 18, 12]} />
+                  </mesh>
+                  <mesh position={[0, 0.05, 0]} material={mats.gold}>
+                    <cylinderGeometry args={[0.415, 0.415, 0.04, 16]} />
                   </mesh>
                   {/* Beveled gold rim molding */}
                   <mesh position={[0, -0.11, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.gold}>

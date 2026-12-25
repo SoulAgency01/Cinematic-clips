@@ -1,0 +1,129 @@
+{
+  "id": "arcane_academy",
+  "name": "Arcane Academy Courtyard",
+  "archetype": "courtyard",
+  "seed": 2042,
+  "mood": "moonlit_mist",
+  "combatClearRadius": 3.1,
+  "ground": {
+    "surfaceType": "veined_marble",
+    "baseHex": "#232a3b",
+    "accentHex": "#6f86a8",
+    "fbmScale": 2.1,
+    "puddleCoverage": 0.68,
+    "reflectionStrength": 0.78,
+    "crackIntensity": 0.24,
+    "rippleStrength": 0.05,
+    "size": 44
+  },
+  "architecture": {
+    "layout": "courtyard",
+    "radius": 6.8,
+    "scale": 1.0,
+    "windowGlowHex": "#ff9c28",
+    "bannerHex": "#274178",
+    "stoneHex": "#313a4f",
+    "trimHex": "#c9a868",
+    "structures": [
+      { "id": "acad_colspan_w_0", "kind": "colonnade_span", "position": [-6.2, 0, -4.6], "rotationY": 1.57, "width": 3.6, "height": 6.8, "depth": 1.15, "variant": 0 },
+      { "id": "acad_colspan_e_0", "kind": "colonnade_span", "position": [6.2, 0, -4.6], "rotationY": -1.57, "width": 3.6, "height": 6.8, "depth": 1.15, "variant": 1 },
+      { "id": "acad_arch_w_1", "kind": "gothic_arch", "position": [-6.2, 0, -1.2], "rotationY": 1.57, "width": 3.6, "height": 6.6, "depth": 1.15, "variant": 1 },
+      { "id": "acad_arch_e_1", "kind": "gothic_arch", "position": [6.2, 0, -1.2], "rotationY": -1.57, "width": 3.6, "height": 6.6, "depth": 1.15, "variant": 0 },
+      { "id": "acad_colspan_w_2", "kind": "colonnade_span", "position": [-6.2, 0, 2.2], "rotationY": 1.57, "width": 3.6, "height": 6.5, "depth": 1.15, "variant": 0 },
+      { "id": "acad_colspan_e_2", "kind": "colonnade_span", "position": [6.2, 0, 2.2], "rotationY": -1.57, "width": 3.6, "height": 6.5, "depth": 1.15, "variant": 1 },
+
+      { "id": "acad_lancet_w_0", "kind": "stained_lancet", "position": [-7.1, 1.65, -4.6], "rotationY": 1.57, "width": 1.5, "height": 4.6, "glowHex": "#ff9c28", "variant": 0 },
+      { "id": "acad_lancet_e_0", "kind": "stained_lancet", "position": [7.1, 1.65, -4.6], "rotationY": -1.57, "width": 1.5, "height": 4.6, "glowHex": "#ff9c28", "variant": 1 },
+      { "id": "acad_lancet_w_1", "kind": "stained_lancet", "position": [-7.1, 1.65, -1.2], "rotationY": 1.57, "width": 1.5, "height": 4.5, "glowHex": "#ff9c28", "variant": 2 },
+      { "id": "acad_lancet_e_1", "kind": "stained_lancet", "position": [7.1, 1.65, -1.2], "rotationY": -1.57, "width": 1.5, "height": 4.5, "glowHex": "#ff9c28", "variant": 0 },
+      { "id": "acad_lancet_w_2", "kind": "stained_lancet", "position": [-7.1, 1.65, 2.2], "rotationY": 1.57, "width": 1.5, "height": 4.4, "glowHex": "#ff9c28", "variant": 1 },
+      { "id": "acad_lancet_e_2", "kind": "stained_lancet", "position": [7.1, 1.65, 2.2], "rotationY": -1.57, "width": 1.5, "height": 4.4, "glowHex": "#ff9c28", "variant": 2 },
+
+      { "id": "acad_north_arch", "kind": "gothic_arch", "position": [0, 0, -8.2], "rotationY": 0, "width": 4.8, "height": 8.6, "depth": 1.45, "variant": 0 },
+      { "id": "acad_north_lancet_l", "kind": "stained_lancet", "position": [-3.6, 1.85, -7.8], "rotationY": 0.16, "width": 1.6, "height": 5.2, "glowHex": "#ff9c28", "variant": 1 },
+      { "id": "acad_north_lancet_r", "kind": "stained_lancet", "position": [3.6, 1.85, -7.8], "rotationY": -0.16, "width": 1.6, "height": 5.2, "glowHex": "#ff9c28", "variant": 2 },
+
+      { "id": "acad_steps", "kind": "steps", "position": [0, 0, -5.4], "rotationY": 0, "width": 4.4, "height": 0.72, "depth": 1.8 },
+      { "id": "acad_dais", "kind": "dais", "position": [0, 0, -6.9], "rotationY": 0, "width": 5.0, "height": 0.9, "depth": 2.3 },
+
+      { "id": "acad_banner_l", "kind": "banner", "position": [-2.75, 3.85, -7.35], "rotationY": 0, "width": 0.76, "height": 3.2, "colorHex": "#274178", "glowHex": "#d4b26a", "variant": 0 },
+      { "id": "acad_banner_r", "kind": "banner", "position": [2.75, 3.85, -7.35], "rotationY": 0, "width": 0.76, "height": 3.2, "colorHex": "#274178", "glowHex": "#d4b26a", "variant": 1 },
+
+      { "id": "acad_lantern_0", "kind": "lantern", "position": [-3.7, 0, -3.6], "rotationY": 0.8, "height": 3.25, "glowHex": "#ff9c28", "variant": 0 },
+      { "id": "acad_lantern_1", "kind": "lantern", "position": [3.7, 0, -3.6], "rotationY": -0.8, "height": 3.25, "glowHex": "#ff9c28", "variant": 1 },
+      { "id": "acad_lantern_2", "kind": "lantern", "position": [-4.15, 0, 0.45], "rotationY": 1.65, "height": 3.15, "glowHex": "#ff9c28", "variant": 1 },
+      { "id": "acad_lantern_3", "kind": "lantern", "position": [4.15, 0, 0.45], "rotationY": -1.65, "height": 3.15, "glowHex": "#ff9c28", "variant": 0 },
+      { "id": "acad_lantern_4", "kind": "lantern", "position": [-3.6, 0, 3.7], "rotationY": 2.35, "height": 3.2, "glowHex": "#ff9c28", "variant": 0 },
+      { "id": "acad_lantern_5", "kind": "lantern", "position": [3.6, 0, 3.7], "rotationY": -2.35, "height": 3.2, "glowHex": "#ff9c28", "variant": 1 },
+
+      { "id": "acad_spire_nw", "kind": "spire", "position": [-6.8, 0, -10.8], "rotationY": 0.14, "width": 2.2, "height": 15.8, "variant": 0 },
+      { "id": "acad_spire_ne", "kind": "spire", "position": [6.8, 0, -10.8], "rotationY": -0.14, "width": 2.2, "height": 16.5, "variant": 1 },
+      { "id": "acad_spire_far_l", "kind": "spire", "position": [-3.1, 0, -14.6], "rotationY": 0.08, "width": 2.4, "height": 18.2, "variant": 2 },
+      { "id": "acad_spire_far_r", "kind": "spire", "position": [3.4, 0, -13.9], "rotationY": -0.08, "width": 2.0, "height": 14.4, "variant": 0 }
+    ]
+  },
+  "microScatter": {
+    "density": 220,
+    "items": ["moss_tuft", "chipped_stone", "fallen_leaves", "cobble_relief"],
+    "edgeMargin": 0.4,
+    "maxRadius": 10.5
+  },
+  "atmosphere": {
+    "fogDensity": 0.038,
+    "fogHeightFalloff": 0.16,
+    "fogHex": "#19253f",
+    "skyTopHex": "#0b1228",
+    "skyHorizonHex": "#2a3e6b",
+    "celestialBody": "moon",
+    "stormLightning": false,
+    "godRays": {
+      "enabled": true,
+      "count": 5,
+      "colorHex": "#ffd699",
+      "intensity": 0.36,
+      "angleDeg": 26
+    },
+    "weather": "arcane_motes"
+  },
+  "horizon": {
+    "silhouetteType": "academy_spires",
+    "layers": 3,
+    "hazeHex": "#1b2847"
+  },
+  "foregroundFraming": {
+    "enabled": true,
+    "elements": ["arch_corner", "pillar_edge"]
+  },
+  "cameraPresets": {
+    "establishing": {
+      "fromPos": [-0.72, 1.56, 7.6],
+      "toPos": [0.58, 1.88, 6.0],
+      "fromLook": [0.0, 2.55, -5.2],
+      "toLook": [0.0, 3.05, -6.2],
+      "fov": 48,
+      "dutchDeg": -0.6
+    },
+    "low_reflection": {
+      "fromPos": [0.3, 0.42, 5.25],
+      "toPos": [-0.22, 0.5, 4.1],
+      "fromLook": [0.0, 2.1, -6.2],
+      "toLook": [0.0, 2.45, -7.2],
+      "fov": 43,
+      "dutchDeg": 0.4
+    },
+    "fog_silhouette": {
+      "fromPos": [0.0, 1.7, 7.9],
+      "toPos": [0.0, 1.62, 6.8],
+      "fromLook": [0.0, 2.5, -4.0],
+      "toLook": [0.0, 2.7, -4.6],
+      "fov": 37
+    },
+    "combat_overhead": {
+      "fromPos": [2.9, 7.4, 5.2],
+      "toPos": [-2.6, 6.9, 4.9],
+      "fromLook": [0.0, 0.4, -0.8],
+      "toLook": [0.0, 0.4, -0.5],
+      "fov": 46
+    }
+  }
+}

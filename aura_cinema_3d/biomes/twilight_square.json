@@ -1,0 +1,124 @@
+{
+  "id": "twilight_square",
+  "name": "Twilight Rain Square",
+  "archetype": "street",
+  "seed": 3077,
+  "mood": "twilight_rain",
+  "combatClearRadius": 2.9,
+  "ground": {
+    "surfaceType": "cobblestone",
+    "baseHex": "#1d2433",
+    "accentHex": "#44536f",
+    "fbmScale": 2.6,
+    "puddleCoverage": 0.6,
+    "reflectionStrength": 0.85,
+    "crackIntensity": 0.48,
+    "rippleStrength": 0.85,
+    "size": 42
+  },
+  "architecture": {
+    "layout": "corridor_plaza",
+    "radius": 6.2,
+    "scale": 1.0,
+    "windowGlowHex": "#ff9824",
+    "bannerHex": "#31496e",
+    "stoneHex": "#2d3342",
+    "trimHex": "#5c4a38",
+    "structures": [
+      { "id": "sq_house_w_0", "kind": "townhouse", "position": [-5.75, 0, 2.8], "rotationY": 1.57, "width": 3.5, "height": 8.4, "depth": 3.2, "glowHex": "#ff9824", "variant": 0 },
+      { "id": "sq_house_e_0", "kind": "townhouse", "position": [5.85, 0, 2.8], "rotationY": -1.57, "width": 3.6, "height": 9.1, "depth": 3.2, "glowHex": "#ff9824", "variant": 1 },
+      { "id": "sq_house_w_1", "kind": "townhouse", "position": [-5.55, 0, -0.8], "rotationY": 1.57, "width": 3.8, "height": 10.2, "depth": 3.4, "glowHex": "#ff9824", "variant": 2 },
+      { "id": "sq_house_e_1", "kind": "townhouse", "position": [5.65, 0, -0.8], "rotationY": -1.57, "width": 3.7, "height": 8.6, "depth": 3.3, "glowHex": "#ff9824", "variant": 3 },
+      { "id": "sq_house_w_2", "kind": "townhouse", "position": [-5.7, 0, -4.4], "rotationY": 1.57, "width": 3.4, "height": 9.5, "depth": 3.2, "glowHex": "#ff9824", "variant": 1 },
+      { "id": "sq_house_e_2", "kind": "townhouse", "position": [5.75, 0, -4.4], "rotationY": -1.57, "width": 3.8, "height": 10.5, "depth": 3.4, "glowHex": "#ff9824", "variant": 0 },
+      { "id": "sq_house_w_3", "kind": "townhouse", "position": [-5.8, 0, -8.0], "rotationY": 1.57, "width": 3.7, "height": 8.2, "depth": 3.1, "glowHex": "#ff9824", "variant": 3 },
+      { "id": "sq_house_e_3", "kind": "townhouse", "position": [5.6, 0, -8.0], "rotationY": -1.57, "width": 3.6, "height": 9.4, "depth": 3.2, "glowHex": "#ff9824", "variant": 2 },
+
+      { "id": "sq_sconce_w_0", "kind": "wall_sconce", "position": [-4.15, 2.75, 2.2], "rotationY": 1.57, "glowHex": "#ff9824", "variant": 0 },
+      { "id": "sq_sconce_e_0", "kind": "wall_sconce", "position": [4.2, 2.8, 2.2], "rotationY": -1.57, "glowHex": "#ff9824", "variant": 1 },
+      { "id": "sq_sconce_w_1", "kind": "wall_sconce", "position": [-3.95, 2.9, -1.4], "rotationY": 1.57, "glowHex": "#ff9824", "variant": 1 },
+      { "id": "sq_sconce_e_1", "kind": "wall_sconce", "position": [4.05, 2.85, -1.4], "rotationY": -1.57, "glowHex": "#ff9824", "variant": 0 },
+      { "id": "sq_sconce_w_2", "kind": "wall_sconce", "position": [-4.1, 2.78, -5.0], "rotationY": 1.57, "glowHex": "#ff9824", "variant": 0 },
+      { "id": "sq_sconce_e_2", "kind": "wall_sconce", "position": [4.1, 2.82, -5.0], "rotationY": -1.57, "glowHex": "#ff9824", "variant": 1 },
+
+      { "id": "sq_lantern_w_0", "kind": "lantern", "position": [-3.75, 0, 2.4], "rotationY": 1.57, "height": 3.3, "glowHex": "#ff9824", "variant": 0 },
+      { "id": "sq_lantern_e_0", "kind": "lantern", "position": [3.75, 0, 2.4], "rotationY": -1.57, "height": 3.35, "glowHex": "#ff9824", "variant": 1 },
+      { "id": "sq_lantern_w_1", "kind": "lantern", "position": [-3.8, 0, -1.6], "rotationY": 1.57, "height": 3.25, "glowHex": "#ff9824", "variant": 1 },
+      { "id": "sq_lantern_e_1", "kind": "lantern", "position": [3.8, 0, -1.6], "rotationY": -1.57, "height": 3.4, "glowHex": "#ff9824", "variant": 0 },
+      { "id": "sq_lantern_w_2", "kind": "lantern", "position": [-3.75, 0, -5.8], "rotationY": 1.57, "height": 3.3, "glowHex": "#ff9824", "variant": 0 },
+      { "id": "sq_lantern_e_2", "kind": "lantern", "position": [3.75, 0, -5.8], "rotationY": -1.57, "height": 3.28, "glowHex": "#ff9824", "variant": 1 },
+
+      { "id": "sq_north_arch", "kind": "gothic_arch", "position": [0, 0, -10.4], "rotationY": 0, "width": 4.9, "height": 7.6, "depth": 1.55, "variant": 1 },
+      { "id": "sq_rear_house_w", "kind": "townhouse", "position": [-4.8, 0, -11.4], "rotationY": 0.16, "width": 4.0, "height": 9.4, "depth": 3.2, "glowHex": "#ff9824", "variant": 2 },
+      { "id": "sq_rear_house_e", "kind": "townhouse", "position": [4.8, 0, -11.4], "rotationY": -0.16, "width": 4.0, "height": 8.9, "depth": 3.2, "glowHex": "#ff9824", "variant": 3 },
+      { "id": "sq_bell_spire", "kind": "spire", "position": [1.5, 0, -16.8], "rotationY": 0.09, "width": 2.6, "height": 17.8, "variant": 0 },
+
+      { "id": "sq_banner_w", "kind": "banner", "position": [-4.2, 4.15, -2.5], "rotationY": 1.57, "width": 0.68, "height": 2.55, "colorHex": "#31496e", "glowHex": "#d4a652", "variant": 0 },
+      { "id": "sq_banner_e", "kind": "banner", "position": [4.2, 4.1, -2.5], "rotationY": -1.57, "width": 0.68, "height": 2.55, "colorHex": "#31496e", "glowHex": "#d4a652", "variant": 1 }
+    ]
+  },
+  "microScatter": {
+    "density": 260,
+    "items": ["crate", "barrel", "cobble_relief", "rubble_cluster", "chipped_stone"],
+    "edgeMargin": 0.45,
+    "maxRadius": 9.8
+  },
+  "atmosphere": {
+    "fogDensity": 0.044,
+    "fogHeightFalloff": 0.18,
+    "fogHex": "#162038",
+    "skyTopHex": "#0a1020",
+    "skyHorizonHex": "#28395e",
+    "celestialBody": "moon",
+    "stormLightning": true,
+    "godRays": {
+      "enabled": true,
+      "count": 4,
+      "colorHex": "#8fb8ff",
+      "intensity": 0.3,
+      "angleDeg": -20
+    },
+    "weather": "rain_streaks"
+  },
+  "horizon": {
+    "silhouetteType": "gothic_rooftops",
+    "layers": 3,
+    "hazeHex": "#18233d"
+  },
+  "foregroundFraming": {
+    "enabled": true,
+    "elements": ["arch_corner", "pillar_edge"]
+  },
+  "cameraPresets": {
+    "establishing": {
+      "fromPos": [-0.55, 1.52, 6.95],
+      "toPos": [0.42, 1.82, 5.4],
+      "fromLook": [0.0, 2.35, -5.8],
+      "toLook": [0.0, 2.75, -6.9],
+      "fov": 49,
+      "dutchDeg": -0.7
+    },
+    "low_reflection": {
+      "fromPos": [0.32, 0.4, 4.95],
+      "toPos": [-0.18, 0.48, 3.8],
+      "fromLook": [0.0, 2.0, -5.6],
+      "toLook": [0.0, 2.3, -6.6],
+      "fov": 45,
+      "dutchDeg": 0.6
+    },
+    "fog_silhouette": {
+      "fromPos": [0.0, 1.65, 7.25],
+      "toPos": [0.0, 1.55, 6.15],
+      "fromLook": [0.0, 2.4, -4.6],
+      "toLook": [0.0, 2.55, -5.4],
+      "fov": 38
+    },
+    "combat_overhead": {
+      "fromPos": [2.2, 7.2, 5.2],
+      "toPos": [-2.0, 6.8, 4.8],
+      "fromLook": [0.0, 0.45, -1.4],
+      "toLook": [0.0, 0.45, -1.1],
+      "fov": 47
+    }
+  }
+}

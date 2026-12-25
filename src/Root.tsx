@@ -13,6 +13,8 @@ import {
   FALLBACK_AURA_CINEMA_BLUEPRINT,
 } from './AuraCinema';
 import {Aura3DTestComp} from '../aura_cinema_3d/Aura3DTestComp';
+import {Wave2AWorldShowcase} from '../aura_cinema_3d/projects/wave2a_showcase/Wave2AWorldShowcase';
+import {BiomeTurntablePreview} from '../aura_cinema_3d/world/BiomeStudio';
 
 const defaultEpisode = ep01EpisodeJson as EpisodeData;
 const defaultAuraEpisode = defaultAuraJson as unknown as AuraEpisodeData;
@@ -166,6 +168,26 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{debugKingHandZoom: false}}
+      />
+
+      <Composition
+        id="Wave2AWorldShowcase"
+        component={Wave2AWorldShowcase}
+        durationInFrames={360}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{quality: 'studio_laptop' as const, debugKingHandZoom: false}}
+      />
+
+      <Composition
+        id="BiomeTurntablePreview"
+        component={BiomeTurntablePreview}
+        durationInFrames={120}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{biomeId: 'grand_arena', quality: 'studio_laptop' as const}}
       />
     </>
   );
