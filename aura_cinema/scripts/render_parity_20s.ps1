@@ -1,6 +1,7 @@
 param(
   [string]$ProjectDir = "aura_cinema/projects/aura_v_20s",
-  [double]$CropWatermark = 1.0
+  [double]$CropWatermark = 1.0,
+  [switch]$SkipNormalize
 )
 
 $ErrorActionPreference = "Stop"
@@ -28,15 +29,21 @@ try {
 
   Write-Host "=== AuraCinema Parity Render: $ProjectId ===" -ForegroundColor Cyan
 
-  # 1. Run check_drops.py
+  # 1. Run check_drops.py (skip re-normalizing if already done by caller)
+  $PythonExe = Join-Path $RepoRoot "venv\Scripts\python.exe"
+  if (-not (Test-Path $PythonExe)) { $PythonExe = "python" }
   $CheckDropsScript = Join-Path $RepoRoot "aura_cinema\scripts\check_drops.py"
   if (-not (Test-Path $CheckDropsScript)) {
     throw "Missing check_drops.py at: $CheckDropsScript"
   }
-  Write-Host "[1/6] Running check_drops.py..." -ForegroundColor Yellow
-  python $CheckDropsScript --project $ProjectDir --crop-watermark $CropStr
-  if ($LASTEXITCODE -ne 0) {
-    throw "check_drops.py failed with exit code $LASTEXITCODE"
+  if (-not $SkipNormalize) {
+    Write-Host "[1/6] Running check_drops.py..." -ForegroundColor Yellow
+    & $PythonExe $CheckDropsScript --project $ProjectDir --crop-watermark $CropStr --skip-ref-decode
+    if ($LASTEXITCODE -ne 0) {
+      throw "check_drops.py failed with exit code $LASTEXITCODE"
+    }
+  } else {
+    Write-Host "[1/6] Skipping check_drops.py (already normalized & delogoed)..." -ForegroundColor DarkGray
   }
 
   # 2. Verify all required media drops exist (C01-C11.mp4, M01.png, line_01-line_06.wav)
@@ -54,11 +61,12 @@ try {
 
   for ($i = 1; $i -le 6; $i++) {
     $id = ("line_{0:D2}" -f $i)
-    $p = Join-Path $ProjPath "voice\$id.wav"
+    $p = Join-Path $ProjPath "voice_studio\$id.wav"
     if (-not (Test-Path $p)) {
-      $alt = Join-Path $ProjPath "audio\voice\$id.wav"
-      if (-not (Test-Path $alt)) {
-        $Missing.Add("voice\$id.wav (or audio\voice\$id.wav)")
+      $alt1 = Join-Path $ProjPath "voice\$id.wav"
+      $alt2 = Join-Path $ProjPath "audio\voice\$id.wav"
+      if (-not (Test-Path $alt1) -and -not (Test-Path $alt2)) {
+        $Missing.Add("voice_studio\$id.wav")
       }
     }
   }
@@ -77,7 +85,7 @@ try {
     throw "Missing master_audio_20s.py at: $MasterAudioScript"
   }
   Write-Host "[3/6] Running master_audio_20s.py..." -ForegroundColor Yellow
-  python $MasterAudioScript --project $ProjectDir
+  & $PythonExe $MasterAudioScript --project $ProjectDir
   if ($LASTEXITCODE -ne 0) {
     throw "master_audio_20s.py failed with exit code $LASTEXITCODE"
   }

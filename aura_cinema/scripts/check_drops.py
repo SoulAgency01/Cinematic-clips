@@ -45,12 +45,18 @@ DEFAULT_WATERFALL: dict[str, dict[str, Any]] = {
     f"C{i:02d}": {
         "lane": "action_wide" if i in (1, 2, 3, 8, 10) else "facial_acting",
         "durationSec": 5 if i == 7 else 4,
-        "primary": "Dreamina (Seedance 2.5)",
-        "fallback1": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
-        "fallback2": "Kling (Kling Video 3.0 Omni / 4.0)",
+        "primary": "Google Flow (Veo 3.1 Lite / Omni Flash 1.2)",
+        "fallback1": "Kling AI (kling.ai)",
+        "fallback2": "Hailuo AI (hailuoai.video)",
+        "generator": None,
     }
     for i in range(1, 12)
 }
+
+WATERMARKED_GENERATORS = {"kling", "hailuo"}
+# Google Flow India region-locked sparkle watermark on 720x1280 native output
+# (sits at ~x=80%..87%, y=88%..92%, so delogo keeps full framing & TRAITOR text intact).
+FLOW_DELOGO_720P = (574, 1128, 54, 58)
 
 
 def load_json_if_exists(path: Path) -> dict[str, Any] | None:
@@ -227,20 +233,32 @@ def normalize_video(
     crop_watermark: float,
     match_grade: bool,
     force: bool,
+    delogo_flow: bool = False,
 ) -> str:
     info = probe_video(ffprobe_bin, video_path) if ffprobe_bin else None
-    if crop_watermark <= 1.0 and not match_grade and not force and is_already_normalized(info):
+    if crop_watermark <= 1.0 and not delogo_flow and not match_grade and not force and is_already_normalized(info):
         return "ok (1080x1920@30fps)"
 
     zoom = max(1.0, crop_watermark)
     scaled_w = int(math.ceil((TARGET_W * zoom) / 2.0) * 2)
     scaled_h = int(math.ceil((TARGET_H * zoom) / 2.0) * 2)
-    vf_parts = [
+    vf_parts: list[str] = []
+    if delogo_flow and info:
+        iw = int(info.get("width") or 0)
+        ih = int(info.get("height") or 0)
+        if iw == 720 and ih == 1280:
+            x, y, w, h = FLOW_DELOGO_720P
+            vf_parts.append(f"delogo=x={x}:y={y}:w={w}:h={h}")
+        elif iw > 0 and ih > 0 and abs((iw / ih) - (720 / 1280)) < 0.03:
+            sx, sy = iw / 720.0, ih / 1280.0
+            x, y, w, h = FLOW_DELOGO_720P
+            vf_parts.append(f"delogo=x={int(round(x*sx))}:y={int(round(y*sy))}:w={int(round(w*sx))}:h={int(round(h*sy))}")
+    vf_parts.extend([
         f"scale={scaled_w}:{scaled_h}:force_original_aspect_ratio=increase",
         f"crop={TARGET_W}:{TARGET_H}",
         f"fps={TARGET_FPS}",
         "setsar=1",
-    ]
+    ])
     if match_grade:
         # Gentle unifying contrast/saturation/cool-indigo toe curve across Seedance/Flow/Kling
         vf_parts.append("eq=contrast=1.04:brightness=-0.01:saturation=1.03:gamma=0.98")
@@ -250,7 +268,7 @@ def normalize_video(
     cmd = [
         ffmpeg_bin, "-y", "-i", str(video_path),
         "-vf", ",".join(vf_parts),
-        "-vsync", "cfr", "-r", str(TARGET_FPS),
+        "-fps_mode", "cfr", "-r", str(TARGET_FPS),
         "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an",
         str(tmp_path),
@@ -264,6 +282,8 @@ def normalize_video(
 
     os.replace(tmp_path, video_path)
     tags = []
+    if delogo_flow:
+        tags.append("flow-delogo")
     if zoom > 1.0:
         tags.append(f"crop={zoom:.2f}x")
     if match_grade:
@@ -342,11 +362,24 @@ def main() -> int:
             continue
         vid_done += 1
         if ffmpeg_bin:
+            gen_key = str(waterfall.get(cid, {}).get("generator") or "").strip().lower()
+            delogo_flow = gen_key == "flow"
+            if args.crop_watermark > 1.0:
+                clip_crop = args.crop_watermark
+            elif gen_key in WATERMARKED_GENERATORS:
+                clip_crop = 1.06
+            else:
+                clip_crop = 1.0
             try:
-                st = normalize_video(ffmpeg_bin, ffprobe_bin, vp, args.crop_watermark, args.match_grade, args.force_normalize)
+                st = normalize_video(
+                    ffmpeg_bin, ffprobe_bin, vp, clip_crop, args.match_grade, args.force_normalize,
+                    delogo_flow=delogo_flow,
+                )
             except Exception as exc:
                 print(f"[FAIL] {vp.name} — {exc}")
                 return 1
+            if gen_key:
+                st = f"gen={gen_key} | {st}"
         else:
             st = "present (ffmpeg missing)"
         vid_logs.append(f"  [DONE] {vp.name} ({st})")
@@ -373,9 +406,9 @@ def main() -> int:
         meta = waterfall.get(nxt, {})
         dur = meta.get("durationSec", 4)
         print(f"  Next Video : {nxt}.mp4 ({dur}s, lane={meta.get('lane', 'action_wide')})")
-        print(f"    Tier 1   : {meta.get('primary', 'Dreamina (Seedance 2.5)')}")
-        print(f"    Tier 2   : {meta.get('fallback1', 'Google Flow (Veo 3.1 Lite / Omni Flash 1.2)')}")
-        print(f"    Tier 3   : {meta.get('fallback2', 'Kling (Kling Video 3.0 Omni / 4.0)')}")
+        print(f"    Tier 1   : {meta.get('primary', 'Google Flow (Veo 3.1 Lite / Omni Flash 1.2)')}")
+        print(f"    Tier 2   : {meta.get('fallback1', 'Kling AI (kling.ai)')}")
+        print(f"    Tier 3   : {meta.get('fallback2', 'Hailuo AI (hailuoai.video)')}")
         print("    Prompts  : aura_cinema/projects/aura_v_20s/02_I2V_WATERFALL_PROMPTS.md")
 
     if missing_voice:

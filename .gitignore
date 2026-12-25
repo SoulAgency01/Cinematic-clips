@@ -49,6 +49,8 @@ renders/
 
 # Never commit raw copyrighted/user BGM drops or large Blender .blend master caches
 assets/bgm/raw_*
+assets/bgm/*.mp3
+assets/bgm/mortalume_slowwalk.wav
 blender_factory/sources/
 *.blend
 *.blend1
@@ -60,6 +62,7 @@ aura_cinema/projects/*/colab_drops/
 aura_cinema/projects/*/shots_keyframes/
 aura_cinema/projects/*/shots_video/
 aura_cinema/projects/*/voice_studio/
+public/aura_cinema/
 aura_cinema/projects/*/audio/
 
 # --- Generated episode runtime artifacts (regenerated in CI/local) ---
