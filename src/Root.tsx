@@ -12,6 +12,7 @@ import {
   AuraCinemaCompositionProps,
   FALLBACK_AURA_CINEMA_BLUEPRINT,
 } from './AuraCinema';
+import {Aura3DTestComp} from '../aura_cinema_3d/Aura3DTestComp';
 
 const defaultEpisode = ep01EpisodeJson as EpisodeData;
 const defaultAuraEpisode = defaultAuraJson as unknown as AuraEpisodeData;
@@ -155,6 +156,15 @@ export const RemotionRoot: React.FC = () => {
             },
           };
         }}
+      />
+
+      <Composition
+        id="Aura3DTestComp"
+        component={Aura3DTestComp}
+        durationInFrames={405}
+        fps={30}
+        width={1080}
+        height={1920}
       />
     </>
   );

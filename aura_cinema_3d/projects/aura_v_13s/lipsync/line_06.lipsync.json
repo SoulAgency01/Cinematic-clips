@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "soundFile": "C:\\cinematic_clips\\aura_cinema\\projects\\aura_v_20s\\voice_studio\\line_06.wav",
+    "duration": 0.74
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.06, "value": "X" },
+    { "start": 0.06, "end": 0.33, "value": "C" },
+    { "start": 0.33, "end": 0.61, "value": "B" },
+    { "start": 0.61, "end": 0.74, "value": "X" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "soundFile": "C:\\cinematic_clips\\aura_cinema\\projects\\aura_v_20s\\voice_studio\\line_04.wav",
+    "duration": 1.10
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.11, "value": "B" },
+    { "start": 0.11, "end": 0.18, "value": "F" },
+    { "start": 0.18, "end": 0.39, "value": "B" },
+    { "start": 0.39, "end": 0.46, "value": "F" },
+    { "start": 0.46, "end": 0.53, "value": "B" },
+    { "start": 0.53, "end": 0.88, "value": "F" },
+    { "start": 0.88, "end": 1.02, "value": "B" },
+    { "start": 1.02, "end": 1.10, "value": "X" }
+  ]
+}

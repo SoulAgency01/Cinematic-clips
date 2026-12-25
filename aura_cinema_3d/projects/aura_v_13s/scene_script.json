@@ -1,0 +1,202 @@
+{
+  "projectId": "aura_v_13s",
+  "title": "AURA V — 13.5s Coded 3D + 2.5D Hybrid Benchmark",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 405,
+  "durationSec": 13.5,
+  "audioSrc": "aura_3d_test/master_13s.wav",
+  "mangaFlashFrameStart": 144,
+  "mangaFlashFrameEnd": 149,
+  "shockwaveFrameStart": 148,
+  "shockwaveFrameEnd": 180,
+  "hitstopFrames": [144, 145, 146],
+  "beats": [
+    {
+      "id": "beat_01_nudge",
+      "startFrame": 0,
+      "endFrame": 48,
+      "plate": "aura_3d_test/plate_C03.jpg",
+      "camera": {
+        "fromPos": [0.05, 1.9, 6.2],
+        "toPos": [-0.05, 1.95, 5.55],
+        "fromLook": [0.0, 1.55, 0.0],
+        "toLook": [0.0, 1.62, 0.0],
+        "fov": 40,
+        "sway": 0.025
+      },
+      "actors": {
+        "renn": {
+          "pos": [-0.72, 0, -0.1],
+          "rotY": 0.22,
+          "clip": "walk_brisk",
+          "eye": "half_lidded",
+          "brow": "neutral"
+        },
+        "pip": {
+          "pos": [0.68, 0, 0.12],
+          "rotY": -0.28,
+          "clip": "lean_nudge",
+          "eye": "wide_nervous",
+          "brow": "worried",
+          "lipsyncId": "line_02",
+          "speechStartSec": 0.12
+        }
+      },
+      "caption": {
+        "text": "Bro, keep walking.",
+        "emphasis": ""
+      }
+    },
+    {
+      "id": "beat_02_king_accuses",
+      "startFrame": 48,
+      "endFrame": 102,
+      "plate": "aura_3d_test/plate_C08.jpg",
+      "camera": {
+        "fromPos": [0.08, 1.95, 5.9],
+        "toPos": [0.0, 2.35, 4.75],
+        "fromLook": [0.0, 2.25, 0.0],
+        "toLook": [0.0, 2.45, 0.0],
+        "fov": 42,
+        "sway": 0.02
+      },
+      "actors": {
+        "king": {
+          "pos": [0.0, 0, 0.0],
+          "rotY": 0.06,
+          "clip": "accuse_point",
+          "eye": "angry_glow",
+          "brow": "furrowed",
+          "lipsyncId": "line_03",
+          "speechStartSec": 0.05
+        }
+      },
+      "caption": {
+        "text": "You don't even know",
+        "emphasis": "what he DID."
+      }
+    },
+    {
+      "id": "beat_03_deadpan_shrug",
+      "startFrame": 102,
+      "endFrame": 144,
+      "plate": "aura_3d_test/plate_C08.jpg",
+      "camera": {
+        "fromPos": [0.0, 2.02, 2.85],
+        "toPos": [0.0, 2.05, 2.48],
+        "fromLook": [0.0, 1.92, 0.0],
+        "toLook": [0.0, 1.96, 0.0],
+        "fov": 36,
+        "sway": 0.015
+      },
+      "actors": {
+        "renn": {
+          "pos": [0.0, 0, 0.0],
+          "rotY": 0.0,
+          "clip": "deadpan_shrug",
+          "eye": "half_lidded",
+          "brow": "skeptical",
+          "lipsyncId": "line_04",
+          "speechStartSec": 0.1
+        }
+      },
+      "caption": {
+        "text": "What'd",
+        "emphasis": "WE do?"
+      }
+    },
+    {
+      "id": "beat_04_drop_impact",
+      "startFrame": 144,
+      "endFrame": 180,
+      "plate": "aura_3d_test/plate_C03.jpg",
+      "camera": {
+        "fromPos": [0.0, 1.8, 5.6],
+        "toPos": [0.0, 2.15, 6.7],
+        "fromLook": [0.0, 1.4, 0.0],
+        "toLook": [0.0, 1.45, 0.0],
+        "fov": 44,
+        "sway": 0.08,
+        "shakeAt": 144
+      },
+      "actors": {
+        "renn": {
+          "pos": [-0.55, 0, 0.0],
+          "rotY": 0.14,
+          "clip": "idle",
+          "eye": "half_lidded",
+          "brow": "neutral"
+        },
+        "pip": {
+          "pos": [0.58, 0, 0.06],
+          "rotY": -0.18,
+          "clip": "idle",
+          "eye": "wide_nervous",
+          "brow": "worried"
+        }
+      }
+    },
+    {
+      "id": "beat_05_pip_banter",
+      "startFrame": 180,
+      "endFrame": 336,
+      "plate": "aura_3d_test/plate_C01.jpg",
+      "camera": {
+        "fromPos": [-0.18, 1.98, 3.2],
+        "toPos": [-0.04, 2.02, 2.75],
+        "fromLook": [0.02, 1.8, 0.0],
+        "toLook": [0.0, 1.84, 0.0],
+        "fov": 38,
+        "sway": 0.02
+      },
+      "actors": {
+        "pip": {
+          "pos": [0.0, 0, 0.0],
+          "rotY": -0.22,
+          "clip": "banter_gesture",
+          "eye": "neutral",
+          "brow": "worried",
+          "lipsyncId": "line_05",
+          "speechStartSec": 0.25
+        }
+      },
+      "caption": {
+        "text": "He told me to bring you in",
+        "emphasis": "for waking that dragon."
+      }
+    },
+    {
+      "id": "beat_06_smirk_end",
+      "startFrame": 336,
+      "endFrame": 405,
+      "plate": "aura_3d_test/plate_C03.jpg",
+      "camera": {
+        "fromPos": [0.05, 2.08, 3.0],
+        "toPos": [0.0, 2.1, 2.58],
+        "fromLook": [0.0, 2.02, 0.0],
+        "toLook": [0.0, 2.05, 0.0],
+        "fov": 36,
+        "sway": 0.012
+      },
+      "actors": {
+        "renn": {
+          "pos": [0.0, 0, 0.0],
+          "rotY": 0.04,
+          "clip": "smirk_turn",
+          "eye": "half_lidded",
+          "brow": "neutral",
+          "lipsyncId": "line_06",
+          "speechStartSec": 0.42,
+          "forceSmirkAfterSec": 1.15
+        }
+      },
+      "caption": {
+        "text": "",
+        "emphasis": "And?"
+      },
+      "rimPulseColor": "#5bc0ff"
+    }
+  ]
+}

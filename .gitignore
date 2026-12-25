@@ -56,6 +56,9 @@ blender_factory/sources/
 *.blend1
 
 # --- Aura Cinema $0 Mode-B / Mode-B+ Web-Drop Media (NEVER COMMIT) ---
+.tools/
+renders/aura_v_3d_test/
+public/aura_3d_test/
 ref/
 aura_cinema/projects/*/*.zip
 aura_cinema/projects/*/colab_drops/
