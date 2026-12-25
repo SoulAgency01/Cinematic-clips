@@ -1,0 +1,53 @@
+{
+  "id": "king",
+  "displayName": "The King",
+  "scale": 1.28,
+  "proportions": {
+    "headWidth": 0.70,
+    "headHeight": 0.65,
+    "headDepth": 0.62,
+    "torsoWidth": 0.92,
+    "torsoHeight": 0.92,
+    "torsoDepth": 0.54,
+    "handScale": 0.72,
+    "shoulderWidth": 0.62
+  },
+  "palette": {
+    "skin": "#e8c2a4",
+    "torso": "#6d101b",
+    "pants": "#251418",
+    "boot": "#1f1514",
+    "accent": "#8c1724",
+    "accentDark": "#4b0912",
+    "gold": "#dbb04a",
+    "gem": "#d81728",
+    "hair": "#241d19",
+    "eyePrimary": "#ff9e18",
+    "eyeSecondary": "#fff0a6",
+    "brow": "#1f1713",
+    "forearmSkin": false
+  },
+  "hairPreset": "royal_short",
+  "hatPreset": "royal_crown",
+  "outfitPreset": "royal_velvet_robe",
+  "accessories": {
+    "royalBeard": true,
+    "royalPendant": true
+  },
+  "faceStyle": "stern_glow",
+  "materialProfile": {
+    "torsoFabric": "royalVelvet",
+    "torsoRoughness": 0.80,
+    "torsoBumpScale": 0.022,
+    "skinRoughness": 0.58,
+    "rimColor": "#ff9a3d",
+    "rimStrength": 0.44,
+    "warmBounceStrength": 0.25
+  },
+  "sockets": {
+    "headSocketOffset": [0, 0.42, 0],
+    "leftHandSocketOffset": [0, -0.34, 0.04],
+    "rightHandSocketOffset": [0, -0.34, 0.04],
+    "mouthAnchorLocal": [0.0, -0.115, 0.318]
+  }
+}

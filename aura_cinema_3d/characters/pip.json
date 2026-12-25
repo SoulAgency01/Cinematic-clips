@@ -1,0 +1,55 @@
+{
+  "id": "pip",
+  "displayName": "Pip",
+  "scale": 0.97,
+  "proportions": {
+    "headWidth": 0.67,
+    "headHeight": 0.62,
+    "headDepth": 0.60,
+    "torsoWidth": 0.82,
+    "torsoHeight": 0.84,
+    "torsoDepth": 0.48,
+    "handScale": 0.68,
+    "shoulderWidth": 0.55
+  },
+  "palette": {
+    "skin": "#9c6642",
+    "torso": "#e6dcc8",
+    "pants": "#3b3026",
+    "boot": "#352216",
+    "accent": "#c8b694",
+    "accentDark": "#a99674",
+    "gold": "#6d4225",
+    "hair": "#3a2214",
+    "eyePrimary": "#22150f",
+    "eyeSecondary": "#523727",
+    "brow": "#291810",
+    "hat": "#f1eee6",
+    "forearmSkin": true
+  },
+  "hairPreset": "short_side_locks",
+  "hatPreset": "bakers_toque",
+  "outfitPreset": "baker_apron_satchel",
+  "accessories": {
+    "flourDust": true,
+    "apronTools": true,
+    "satchel": true
+  },
+  "faceStyle": "vinyl_friendly",
+  "materialProfile": {
+    "torsoFabric": "wovenLinen",
+    "torsoRoughness": 0.92,
+    "torsoBumpScale": 0.024,
+    "skinRoughness": 0.60,
+    "accentFabric": "wovenLinen",
+    "rimColor": "#7ecbff",
+    "rimStrength": 0.36,
+    "warmBounceStrength": 0.22
+  },
+  "sockets": {
+    "headSocketOffset": [0, 0.36, 0],
+    "leftHandSocketOffset": [0, -0.32, 0.04],
+    "rightHandSocketOffset": [0, -0.32, 0.04],
+    "mouthAnchorLocal": [0.0, -0.145, 0.308]
+  }
+}

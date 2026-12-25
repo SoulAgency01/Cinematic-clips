@@ -3,17 +3,36 @@ import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from '
 import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';
 import {ActorRig} from './engine/ActorRig';
-import {ActorId, BrowMode, EyeMode, getMouthCueAtTime, LipsyncData, MouthCue} from './engine/FaceDecalSystem';
+import {
+  ActorId,
+  BrowMode,
+  computeEyeGaze,
+  EyeMode,
+  getMouthCueAtTime,
+  LipsyncData,
+  MouthCue,
+} from './engine/FaceDecalSystem';
 import {MotionClip, shouldAutoBlink, solveActorPose} from './engine/MotionEngine';
 import {Stage25D} from './engine/Stage25D';
 import {CameraPreset, CameraRig, MangaImpactOverlay, MobileSerifCaption, ShockwaveRing3D} from './engine/CameraAndFx';
+import {CharacterDNA, HandPose} from './engine/types/characterDNA';
+import {SetPresetId} from './sets/setPresets';
 
+import rennDNA from './characters/renn.json';
+import pipDNA from './characters/pip.json';
+import kingDNA from './characters/king.json';
 import sceneScript from './projects/aura_v_13s/scene_script.json';
 import ls02 from './projects/aura_v_13s/lipsync/line_02.lipsync.json';
 import ls03 from './projects/aura_v_13s/lipsync/line_03.lipsync.json';
 import ls04 from './projects/aura_v_13s/lipsync/line_04.lipsync.json';
 import ls05 from './projects/aura_v_13s/lipsync/line_05.lipsync.json';
 import ls06 from './projects/aura_v_13s/lipsync/line_06.lipsync.json';
+
+const CHARACTER_DNA: Record<string, CharacterDNA> = {
+  renn: rennDNA as CharacterDNA,
+  pip: pipDNA as CharacterDNA,
+  king: kingDNA as CharacterDNA,
+};
 
 const LIPSYNC_MAP: Record<string, LipsyncData> = {
   line_02: ls02 as LipsyncData,
@@ -29,6 +48,7 @@ interface BeatActorSpec {
   clip: MotionClip;
   eye: EyeMode;
   brow: BrowMode;
+  handPose?: HandPose;
   lipsyncId?: string;
   speechStartSec?: number;
   forceSmirkAfterSec?: number;
@@ -38,14 +58,14 @@ interface BeatSpec {
   id: string;
   startFrame: number;
   endFrame: number;
-  plate: string;
+  setPreset: SetPresetId;
   camera: CameraPreset;
   actors: Partial<Record<ActorId, BeatActorSpec>>;
   caption?: {text: string; emphasis?: string};
   rimPulseColor?: string;
 }
 
-const BEATS = sceneScript.beats as BeatSpec[];
+const BEATS = sceneScript.beats as unknown as BeatSpec[];
 
 export const Aura3DTestComp: React.FC = () => {
   const frame = useCurrentFrame();
@@ -78,12 +98,12 @@ export const Aura3DTestComp: React.FC = () => {
           gl={{
             antialias: true,
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.15,
+            toneMappingExposure: 1.18,
             preserveDrawingBuffer: true,
           }}
           camera={{fov: beat.camera.fov, near: 0.1, far: 45, position: beat.camera.fromPos}}
         >
-          <Stage25D plateRelPath={beat.plate} frame={effectiveFrame} rimPulseColor={beat.rimPulseColor} />
+          <Stage25D setPresetId={beat.setPreset} frame={effectiveFrame} rimPulseColor={beat.rimPulseColor} />
 
           <CameraRig
             preset={beat.camera}
@@ -92,9 +112,10 @@ export const Aura3DTestComp: React.FC = () => {
             globalFrame={effectiveFrame}
           />
 
-          {(['renn', 'pip', 'king'] as ActorId[]).map((actorId, idx) => {
-            const spec = beat.actors[actorId];
+          {Object.entries(beat.actors).map(([actorId, spec], idx) => {
             if (!spec) return null;
+            const dna = CHARACTER_DNA[actorId];
+            if (!dna) return null;
 
             let mouth: MouthCue = 'X';
             let speechAmp = 0;
@@ -108,21 +129,28 @@ export const Aura3DTestComp: React.FC = () => {
               speechAmp = 0;
             }
 
+            // Head-turn-synced natural 4-frame blink right at start of close-up smirk beat
+            const beatTurnBlink = beat.id === 'beat_06_smirk_end' && localFrame >= 10 && localFrame <= 13;
             const eye: EyeMode =
-              actorId !== 'king' && shouldAutoBlink(effectiveFrame, idx * 31 + 17) ? 'blink' : spec.eye;
+              actorId !== 'king' && (beatTurnBlink || shouldAutoBlink(effectiveFrame, idx * 31 + 17))
+                ? 'blink'
+                : spec.eye;
 
+            const gaze = computeEyeGaze(actorId, beat.id, localFrame);
             const pose = solveActorPose(spec.clip, localFrame, fps, idx * 1.9, speechAmp);
 
             return (
               <ActorRig
                 key={actorId}
-                actorId={actorId}
+                dna={dna}
                 position={spec.pos}
                 rotationY={spec.rotY}
                 pose={pose}
                 eye={eye}
                 brow={spec.brow}
                 mouth={mouth}
+                gaze={gaze}
+                handPose={spec.handPose ?? 'relaxed'}
               />
             );
           })}

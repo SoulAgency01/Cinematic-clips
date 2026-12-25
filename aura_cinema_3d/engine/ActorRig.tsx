@@ -1,504 +1,777 @@
 import React, {useEffect, useMemo, useRef} from 'react';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {CharacterDNA, HandPose} from './types/characterDNA';
+import {applyFresnelRim, createBrushedGoldBump, createFabricMapSet} from './MaterialFactory';
 import {
-  ActorId,
   BrowMode,
-  createFaceCanvasTexture,
-  drawFaceToCanvas,
+  createFaceCanvasTextureV2,
+  drawFaceToCanvasV2,
   EyeMode,
+  getWheatStrawAnchor,
   MouthCue,
 } from './FaceDecalSystem';
 import {ActorPose} from './MotionEngine';
 
 interface ActorRigProps {
-  actorId: ActorId;
+  dna: CharacterDNA;
   position: [number, number, number];
   rotationY: number;
   pose: ActorPose;
   eye: EyeMode;
   brow: BrowMode;
   mouth: MouthCue;
+  gaze?: [number, number];
+  handPose?: HandPose;
+  headSocketChild?: React.ReactNode;
+  rightHandSocketChild?: React.ReactNode;
 }
 
-function makeFabricBumpTexture(pattern: 'knit' | 'linen' | 'velvet'): THREE.CanvasTexture {
-  const c = document.createElement('canvas');
-  c.width = 128;
-  c.height = 128;
-  const ctx = c.getContext('2d')!;
-  ctx.fillStyle = '#808080';
-  ctx.fillRect(0, 0, 128, 128);
-
-  if (pattern === 'knit') {
-    for (let x = 0; x < 128; x += 8) {
-      for (let y = 0; y < 128; y += 8) {
-        ctx.fillStyle = (x + y) % 16 === 0 ? '#a8a8a8' : '#585858';
-        ctx.fillRect(x, y, 4, 6);
-        ctx.fillStyle = '#c8c8c8';
-        ctx.fillRect(x + 2, y + 1, 2, 3);
-      }
-    }
-  } else if (pattern === 'linen') {
-    for (let i = 0; i < 128; i += 4) {
-      ctx.fillStyle = i % 8 === 0 ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.18)';
-      ctx.fillRect(0, i, 128, 2);
-      ctx.fillRect(i, 0, 2, 128);
-    }
-  } else {
-    for (let i = 0; i < 650; i++) {
-      const x = (i * 37) % 128;
-      const y = (i * 73) % 128;
-      const v = 110 + ((i * 29) % 42);
-      ctx.fillStyle = `rgb(${v},${v},${v})`;
-      ctx.fillRect(x, y, 2, 2);
-    }
+/**
+ * Generates a curved cylindrical apron/wrap shell hugging the torso cleanly with zero floating gap.
+ */
+function buildCurvedWrapGeometry(
+  radiusX: number,
+  radiusZ: number,
+  height: number,
+  arcHalfRad: number,
+  thickness: number,
+): THREE.BufferGeometry {
+  const shape = new THREE.Shape();
+  const segs = 24;
+  // Outer curve
+  for (let i = 0; i <= segs; i++) {
+    const a = -arcHalfRad + (i / segs) * (arcHalfRad * 2);
+    const x = Math.sin(a) * (radiusX + thickness);
+    const y = Math.cos(a) * (radiusZ + thickness);
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
   }
+  // Inner curve return
+  for (let i = segs; i >= 0; i--) {
+    const a = -arcHalfRad + (i / segs) * (arcHalfRad * 2);
+    const x = Math.sin(a) * radiusX;
+    const y = Math.cos(a) * radiusZ;
+    shape.lineTo(x, y);
+  }
+  shape.closePath();
 
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(3, 3);
-  return tex;
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: height,
+    bevelEnabled: true,
+    bevelThickness: 0.012,
+    bevelSize: 0.01,
+    bevelSegments: 2,
+    curveSegments: 16,
+  });
+  // Rotate +90° around X so extrusion runs vertically along Y AND curved front stays on +Z!
+  geo.rotateX(Math.PI / 2);
+  geo.translate(0, height / 2, 0);
+  return geo;
 }
 
-const COLORS: Record<
-  ActorId,
-  {
-    skin: string;
-    torso: string;
-    pants: string;
-    boot: string;
-    accent: string;
-    gold: string;
-    hair: string;
-    scale: number;
-    fabric: 'knit' | 'linen' | 'velvet';
-  }
-> = {
-  renn: {
-    skin: '#f0cdb0',
-    torso: '#535e36', // olive chunky knit sweater
-    pants: '#3b2e26',
-    boot: '#32221a',
-    accent: '#822026', // crimson scarf
-    gold: '#d9aa46',
-    hair: '#3b271c',
-    scale: 1.0,
-    fabric: 'knit',
-  },
-  pip: {
-    skin: '#9c6844',
-    torso: '#e3d8c2', // cream laced tunic
-    pants: '#3c3128',
-    boot: '#3a2518',
-    accent: '#c9b898', // beige canvas apron
-    gold: '#6e4326', // leather satchel
-    hair: '#3a2215',
-    scale: 0.98,
-    fabric: 'linen',
-  },
-  king: {
-    skin: '#e8c4a6',
-    torso: '#6e111b', // crimson velvet robe
-    pants: '#281519',
-    boot: '#231715',
-    accent: '#8e1925',
-    gold: '#d8aa43',
-    hair: '#241e1a',
-    scale: 1.28,
-    fabric: 'velvet',
-  },
+/**
+ * Proportionate sculpted stylized hand (replaces oversized v1 C-claws).
+ */
+const SculptedHand: React.FC<{
+  side: 'left' | 'right';
+  pose: HandPose;
+  skinMat: THREE.Material;
+  scale: number;
+}> = ({side, pose, skinMat, scale}) => {
+  const s = side === 'left' ? -1 : 1;
+  return (
+    <group scale={[scale, scale, scale]}>
+      {/* Rounded palm core */}
+      <mesh material={skinMat} castShadow>
+        <sphereGeometry args={[0.14, 16, 12]} />
+      </mesh>
+      <mesh position={[0, -0.04, 0.02]} material={skinMat} scale={[1.05, 1.1, 0.72]} castShadow>
+        <sphereGeometry args={[0.125, 14, 10]} />
+      </mesh>
+
+      {/* Thumb */}
+      <mesh
+        position={[-s * 0.12, -0.02, 0.055]}
+        rotation={[pose === 'open_palm' ? -0.2 : 0.25, 0, s * (pose === 'open_palm' ? 0.85 : 0.55)]}
+        material={skinMat}
+        castShadow
+      >
+        <capsuleGeometry args={[0.046, 0.095, 6, 10]} />
+      </mesh>
+
+      {pose === 'point' && side === 'right' ? (
+        <>
+          {/* Extended index finger pointing forward */}
+          <mesh position={[0.04, -0.02, 0.17]} rotation={[Math.PI / 2 - 0.1, 0, 0]} material={skinMat} castShadow>
+            <capsuleGeometry args={[0.042, 0.15, 6, 10]} />
+          </mesh>
+          {/* Curled remaining finger cluster */}
+          <mesh position={[-0.035, -0.10, 0.05]} rotation={[0.95, 0, 0]} material={skinMat} castShadow>
+            <capsuleGeometry args={[0.068, 0.09, 6, 10]} />
+          </mesh>
+        </>
+      ) : pose === 'open_palm' ? (
+        /* Relaxed gently splayed fingers for banter & shrug */
+        [-0.075, -0.025, 0.025, 0.075].map((fx, idx) => (
+          <mesh
+            key={idx}
+            position={[fx, -0.135, 0.035]}
+            rotation={[0.28 + idx * 0.04, 0, -fx * 1.4]}
+            material={skinMat}
+            castShadow
+          >
+            <capsuleGeometry args={[0.03, 0.095 - Math.abs(fx) * 0.25, 6, 8]} />
+          </mesh>
+        ))
+      ) : (
+        /* Sculpted curled finger cluster (natural vinyl hand) */
+        <>
+          {[-0.065, -0.02, 0.025, 0.068].map((fx, idx) => (
+            <mesh
+              key={idx}
+              position={[fx, -0.115, 0.05]}
+              rotation={[0.78, 0, 0]}
+              material={skinMat}
+              castShadow
+            >
+              <capsuleGeometry args={[0.031, 0.072, 6, 8]} />
+            </mesh>
+          ))}
+        </>
+      )}
+    </group>
+  );
+};
+
+/**
+ * Multi-layered swept wavy hair sculpture (TubeGeometry Bezier ribbons matching cast_renn.png).
+ */
+const SweptWavyHair: React.FC<{material: THREE.Material}> = ({material}) => {
+  const locks = useMemo(() => {
+    const curves = [
+      // Crown dome volume sweeping left-to-right
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.22, 0.28, -0.24),
+        new THREE.Vector3(-0.08, 0.40, -0.02),
+        new THREE.Vector3(0.18, 0.37, 0.18),
+        new THREE.Vector3(0.30, 0.24, 0.22),
+      ]),
+      // Left swept fringe wave
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.02, 0.38, 0.04),
+        new THREE.Vector3(-0.18, 0.34, 0.22),
+        new THREE.Vector3(-0.33, 0.26, 0.24),
+        new THREE.Vector3(-0.38, 0.20, 0.14),
+      ]),
+      // Signature front center comma-bang curl (tapered tip end cap)
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.06, 0.38, 0.12),
+        new THREE.Vector3(-0.01, 0.33, 0.25),
+        new THREE.Vector3(-0.05, 0.24, 0.27),
+      ]),
+      // Upper-right flared wave crest
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.05, 0.41, -0.08),
+        new THREE.Vector3(0.16, 0.42, 0.08),
+        new THREE.Vector3(0.34, 0.33, 0.13),
+        new THREE.Vector3(0.41, 0.23, 0.03),
+      ]),
+      // Left temple sweep
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.26, 0.26, 0.08),
+        new THREE.Vector3(-0.34, 0.15, 0.14),
+        new THREE.Vector3(-0.33, -0.02, 0.08),
+      ]),
+      // Right temple sweep
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.26, 0.26, 0.08),
+        new THREE.Vector3(0.34, 0.15, 0.14),
+        new THREE.Vector3(0.33, -0.02, 0.08),
+      ]),
+      // Back nape volume lock
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.0, 0.32, -0.22),
+        new THREE.Vector3(0.0, 0.12, -0.32),
+        new THREE.Vector3(0.0, -0.08, -0.27),
+      ]),
+    ];
+    const radii = [0.135, 0.105, 0.044, 0.11, 0.072, 0.072, 0.16];
+    return curves.map((c, idx) => ({
+      geo: new THREE.TubeGeometry(c, 18, radii[idx], 12, false),
+      r: radii[idx],
+      start: c.getPoint(0),
+      end: c.getPoint(1),
+    }));
+  }, []);
+
+  useEffect(() => {
+    return () => locks.forEach((l) => l.geo.dispose());
+  }, [locks]);
+
+  return (
+    <group>
+      {/* Solid inner hair cap closing all scalp gaps */}
+      <mesh position={[0, 0.22, -0.03]} scale={[1.12, 0.65, 1.06]} material={material} castShadow>
+        <sphereGeometry args={[0.345, 24, 16]} />
+      </mesh>
+      <mesh position={[0, 0.08, -0.17]} scale={[1.02, 0.92, 0.70]} material={material} castShadow>
+        <sphereGeometry args={[0.33, 18, 12]} />
+      </mesh>
+      {/* Forehead hairline base rim */}
+      <mesh position={[0, 0.28, 0.11]} scale={[1.16, 0.32, 0.85]} material={material} castShadow>
+        <sphereGeometry args={[0.31, 20, 12]} />
+      </mesh>
+      {locks.map((l, i) => (
+        <group key={i}>
+          <mesh geometry={l.geo} material={material} castShadow />
+          <mesh position={[l.start.x, l.start.y, l.start.z]} material={material} castShadow>
+            <sphereGeometry args={[l.r, 12, 10]} />
+          </mesh>
+          <mesh position={[l.end.x, l.end.y, l.end.z]} material={material} castShadow>
+            <sphereGeometry args={[l.r * 0.96, 12, 10]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
 };
 
 export const ActorRig: React.FC<ActorRigProps> = ({
-  actorId,
+  dna,
   position,
   rotationY,
   pose,
   eye,
   brow,
   mouth,
+  gaze = [0, 0],
+  handPose = 'relaxed',
+  headSocketChild,
+  rightHandSocketChild,
 }) => {
-  const cfg = COLORS[actorId];
+  const {proportions: pr, palette: pal, materialProfile: mp} = dna;
 
-  // Shared rounded geometries (clean beveled vinyl/Roblox proportions)
+  // Shared smooth beveled geometries
   const geos = useMemo(() => {
     return {
-      head: new RoundedBoxGeometry(0.68, 0.64, 0.62, 4, 0.11),
-      torso: new RoundedBoxGeometry(0.84, 0.88, 0.48, 4, 0.08),
-      hips: new RoundedBoxGeometry(0.80, 0.24, 0.46, 3, 0.06),
-      upperArm: new RoundedBoxGeometry(0.30, 0.42, 0.30, 3, 0.08),
-      forearm: new RoundedBoxGeometry(0.28, 0.38, 0.28, 3, 0.07),
-      thigh: new RoundedBoxGeometry(0.36, 0.44, 0.36, 3, 0.07),
-      shin: new RoundedBoxGeometry(0.35, 0.38, 0.35, 3, 0.06),
-      boot: new RoundedBoxGeometry(0.38, 0.24, 0.50, 3, 0.07),
-      hairChunk: new RoundedBoxGeometry(0.26, 0.18, 0.28, 3, 0.06),
+      head: new RoundedBoxGeometry(pr.headWidth, pr.headHeight, pr.headDepth, 5, 0.12),
+      torso: new RoundedBoxGeometry(pr.torsoWidth, pr.torsoHeight, pr.torsoDepth, 5, 0.095),
+      hips: new RoundedBoxGeometry(pr.torsoWidth * 0.95, 0.24, pr.torsoDepth * 0.95, 4, 0.07),
+      upperArm: new RoundedBoxGeometry(0.28, 0.40, 0.28, 4, 0.09),
+      forearm: new RoundedBoxGeometry(0.25, 0.35, 0.25, 4, 0.08),
+      thigh: new RoundedBoxGeometry(0.35, 0.44, 0.35, 4, 0.085),
+      shin: new RoundedBoxGeometry(0.33, 0.38, 0.33, 4, 0.075),
+      boot: new RoundedBoxGeometry(0.36, 0.23, 0.48, 4, 0.08),
+      apronWrap: buildCurvedWrapGeometry(pr.torsoWidth * 0.44, pr.torsoDepth * 0.47, pr.torsoHeight * 0.86, 0.96, 0.036),
+      scarfTail: new RoundedBoxGeometry(0.17, 0.46, 0.048, 3, 0.02),
     };
-  }, []);
+  }, [pr]);
+
+  useEffect(() => {
+    return () => Object.values(geos).forEach((g) => g.dispose());
+  }, [geos]);
+
+  // Procedural 512x512 PBR Fabric & Skin maps + dual-tone Fresnel rim boost
+  const maps = useMemo(() => {
+    const torso = createFabricMapSet(mp.torsoFabric, 3, 3);
+    const skin = createFabricMapSet('matteVinylSkin', 2, 2);
+    const goldBump = createBrushedGoldBump();
+    return {torso, skin, goldBump};
+  }, [mp.torsoFabric]);
 
   useEffect(() => {
     return () => {
-      Object.values(geos).forEach((g) => g.dispose());
+      maps.torso.dispose();
+      maps.skin.dispose();
+      maps.goldBump.dispose();
     };
-  }, [geos]);
+  }, [maps]);
 
-  const bumpTex = useMemo(() => makeFabricBumpTexture(cfg.fabric), [cfg.fabric]);
+  const mats = useMemo(() => {
+    const torso = applyFresnelRim(
+      new THREE.MeshStandardMaterial({
+        color: pal.torso,
+        roughness: mp.torsoRoughness,
+        bumpMap: maps.torso.bumpMap,
+        bumpScale: mp.torsoBumpScale,
+        roughnessMap: maps.torso.roughnessMap,
+      }),
+      mp.rimColor,
+      mp.rimStrength,
+      mp.warmBounceStrength,
+      `${dna.id}_torso`,
+    );
+
+    const accent = applyFresnelRim(
+      new THREE.MeshStandardMaterial({
+        color: pal.accent,
+        roughness: 0.90,
+        bumpMap: maps.torso.bumpMap,
+        bumpScale: mp.torsoBumpScale * 0.8,
+        roughnessMap: maps.torso.roughnessMap,
+      }),
+      mp.rimColor,
+      mp.rimStrength * 0.9,
+      mp.warmBounceStrength,
+      `${dna.id}_accent`,
+    );
+
+    const skin = applyFresnelRim(
+      new THREE.MeshStandardMaterial({
+        color: pal.skin,
+        roughness: mp.skinRoughness,
+        bumpMap: maps.skin.bumpMap,
+        bumpScale: 0.004,
+        roughnessMap: maps.skin.roughnessMap,
+      }),
+      mp.rimColor,
+      mp.rimStrength * 0.55,
+      mp.warmBounceStrength * 0.8,
+      `${dna.id}_skin`,
+    );
+
+    const hair = applyFresnelRim(
+      new THREE.MeshStandardMaterial({
+        color: pal.hair,
+        roughness: 0.44,
+        metalness: 0.05,
+      }),
+      mp.rimColor,
+      mp.rimStrength * 0.95,
+      mp.warmBounceStrength * 0.7,
+      `${dna.id}_hair`,
+    );
+
+    const gold = new THREE.MeshStandardMaterial({
+      color: pal.gold,
+      metalness: 0.72,
+      roughness: 0.30,
+      bumpMap: maps.goldBump,
+      bumpScale: 0.012,
+    });
+
+    const pants = new THREE.MeshStandardMaterial({color: pal.pants, roughness: 0.84});
+    const boot = new THREE.MeshStandardMaterial({color: pal.boot, roughness: 0.52, metalness: 0.08});
+    const hat = new THREE.MeshStandardMaterial({
+      color: pal.hat || '#f2efe8',
+      roughness: 0.88,
+      bumpMap: maps.torso.bumpMap,
+      bumpScale: 0.015,
+    });
+    const gem = new THREE.MeshStandardMaterial({
+      color: pal.gem || '#d41826',
+      emissive: '#58070d',
+      emissiveIntensity: 0.65,
+      roughness: 0.14,
+      metalness: 0.18,
+    });
+
+    return {torso, accent, skin, hair, gold, pants, boot, hat, gem};
+  }, [dna.id, pal, mp, maps]);
+
   useEffect(() => {
-    return () => bumpTex.dispose();
-  }, [bumpTex]);
+    return () => Object.values(mats).forEach((m) => m.dispose());
+  }, [mats]);
 
-  const faceObj = useMemo(() => createFaceCanvasTexture(), []);
+  // 1024x1024 Sentient Face Decal CanvasTexture
+  const faceObj = useMemo(() => createFaceCanvasTextureV2(), []);
   const lastFaceKey = useRef<string>('');
   useEffect(() => {
     return () => faceObj.texture.dispose();
   }, [faceObj]);
 
-  const faceKey = `${actorId}|${eye}|${brow}|${mouth}`;
+  const gqX = Math.round(gaze[0] * 20) / 20;
+  const gqY = Math.round(gaze[1] * 20) / 20;
+  const faceKey = `${dna.id}|${eye}|${brow}|${mouth}|${gqX}|${gqY}`;
   if (lastFaceKey.current !== faceKey) {
-    drawFaceToCanvas(faceObj.ctx, actorId, eye, brow, mouth);
+    drawFaceToCanvasV2(faceObj.ctx, dna, eye, brow, mouth, [gqX, gqY]);
     faceObj.texture.needsUpdate = true;
     lastFaceKey.current = faceKey;
   }
 
-  // Slight wheat straw bobbing when Renn speaks/smirks
-  const strawRotZ = mouth === 'smirk_half' ? -0.44 : mouth === 'X' ? -0.58 : -0.66;
+  // Exact mouth-locked wheat straw anchor for Renn
+  const straw = getWheatStrawAnchor(mouth);
 
   return (
-    <group position={position} rotation={[0, rotationY, 0]} scale={[cfg.scale, cfg.scale, cfg.scale]}>
-      {/* Hips anchor (boots rest cleanly at y = 0) */}
+    <group position={position} rotation={[0, rotationY, 0]} scale={[dna.scale, dna.scale, dna.scale]}>
+      {/* Hips anchor (boots grounded cleanly at y = 0) */}
       <group
         position={[pose.hipsPos.x, 0.94 + pose.hipsPos.y, pose.hipsPos.z]}
         rotation={[pose.hipsRot.x, pose.hipsRot.y, pose.hipsRot.z]}
       >
-        <mesh geometry={geos.hips} castShadow receiveShadow>
-          <meshStandardMaterial color={cfg.pants} roughness={0.78} />
-        </mesh>
+        <mesh geometry={geos.hips} material={mats.pants} castShadow receiveShadow />
 
         {/* Left Leg */}
-        <group position={[-0.21, -0.06, 0]} rotation={[pose.leftHipRot.x, pose.leftHipRot.y, pose.leftHipRot.z]}>
-          <mesh position={[0, -0.22, 0]} geometry={geos.thigh} castShadow receiveShadow>
-            <meshStandardMaterial color={cfg.pants} roughness={0.82} />
-          </mesh>
+        <group position={[-0.20, -0.06, 0]} rotation={[pose.leftHipRot.x, pose.leftHipRot.y, pose.leftHipRot.z]}>
+          <mesh position={[0, -0.22, 0]} geometry={geos.thigh} material={mats.pants} castShadow receiveShadow />
           <group position={[0, -0.44, 0]} rotation={[pose.leftShinRot.x, 0, 0]}>
-            <mesh position={[0, -0.18, 0]} geometry={geos.shin} castShadow receiveShadow>
-              <meshStandardMaterial color={cfg.pants} roughness={0.82} />
-            </mesh>
-            <mesh position={[0, -0.34, 0.06]} geometry={geos.boot} castShadow receiveShadow>
-              <meshStandardMaterial color={cfg.boot} roughness={0.55} metalness={0.08} />
-            </mesh>
+            <mesh position={[0, -0.18, 0]} geometry={geos.shin} material={mats.pants} castShadow receiveShadow />
+            <mesh position={[0, -0.34, 0.055]} geometry={geos.boot} material={mats.boot} castShadow receiveShadow />
           </group>
         </group>
 
         {/* Right Leg */}
-        <group position={[0.21, -0.06, 0]} rotation={[pose.rightHipRot.x, pose.rightHipRot.y, pose.rightHipRot.z]}>
-          <mesh position={[0, -0.22, 0]} geometry={geos.thigh} castShadow receiveShadow>
-            <meshStandardMaterial color={cfg.pants} roughness={0.82} />
-          </mesh>
+        <group position={[0.20, -0.06, 0]} rotation={[pose.rightHipRot.x, pose.rightHipRot.y, pose.rightHipRot.z]}>
+          <mesh position={[0, -0.22, 0]} geometry={geos.thigh} material={mats.pants} castShadow receiveShadow />
           <group position={[0, -0.44, 0]} rotation={[pose.rightShinRot.x, 0, 0]}>
-            <mesh position={[0, -0.18, 0]} geometry={geos.shin} castShadow receiveShadow>
-              <meshStandardMaterial color={cfg.pants} roughness={0.82} />
-            </mesh>
-            <mesh position={[0, -0.34, 0.06]} geometry={geos.boot} castShadow receiveShadow>
-              <meshStandardMaterial color={cfg.boot} roughness={0.55} metalness={0.08} />
-            </mesh>
+            <mesh position={[0, -0.18, 0]} geometry={geos.shin} material={mats.pants} castShadow receiveShadow />
+            <mesh position={[0, -0.34, 0.055]} geometry={geos.boot} material={mats.boot} castShadow receiveShadow />
           </group>
         </group>
 
-        {/* Torso */}
+        {/* Spine -> Chest / Torso */}
         <group position={[0, 0.12, 0]} rotation={[pose.torsoRot.x, pose.torsoRot.y, pose.torsoRot.z]}>
-          <mesh position={[0, 0.44, 0]} geometry={geos.torso} castShadow receiveShadow>
-            <meshStandardMaterial
-              color={cfg.torso}
-              roughness={cfg.fabric === 'velvet' ? 0.72 : 0.86}
-              bumpMap={bumpTex}
-              bumpScale={cfg.fabric === 'knit' ? 0.025 : 0.015}
-            />
-          </mesh>
+          <mesh
+            position={[0, pr.torsoHeight * 0.5, 0]}
+            geometry={geos.torso}
+            material={mats.torso}
+            castShadow
+            receiveShadow
+          />
 
-          {/* Character-specific torso details */}
-          {actorId === 'renn' && (
+          {/* === RENN: Chunky Layered Crimson Scarf + Embossed Gold Brooch === */}
+          {dna.outfitPreset === 'knit_scarf_casual' && (
             <>
-              {/* Layered Crimson Scarf + Gold Brooch + Swaying Tail */}
-              <mesh position={[0, 0.86, 0.02]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-                <torusGeometry args={[0.31, 0.11, 14, 28]} />
-                <meshStandardMaterial color={cfg.accent} roughness={0.85} bumpMap={bumpTex} bumpScale={0.02} />
+              <mesh position={[0, 0.85, 0.02]} rotation={[Math.PI / 2, 0, 0]} material={mats.accent} castShadow>
+                <torusGeometry args={[0.32, 0.108, 16, 32]} />
               </mesh>
-              <mesh position={[0, 0.77, 0.06]} rotation={[Math.PI / 2.2, 0, 0]} castShadow>
-                <torusGeometry args={[0.33, 0.09, 12, 24]} />
-                <meshStandardMaterial color="#6e1a20" roughness={0.85} />
+              <mesh position={[0, 0.76, 0.05]} rotation={[Math.PI / 2.15, 0, 0]} castShadow>
+                <torusGeometry args={[0.345, 0.088, 14, 28]} />
+                <meshStandardMaterial color={pal.accentDark} roughness={0.92} bumpMap={maps.torso.bumpMap} bumpScale={0.025} />
               </mesh>
-              {/* Gold brooch button */}
-              <mesh position={[0.16, 0.76, 0.34]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-                <cylinderGeometry args={[0.065, 0.065, 0.03, 20]} />
-                <meshStandardMaterial color={cfg.gold} metalness={0.82} roughness={0.28} />
+              {/* Ribbed hem cuff at waist */}
+              <mesh position={[0, 0.06, 0]} material={mats.torso}>
+                <boxGeometry args={[pr.torsoWidth + 0.02, 0.11, pr.torsoDepth + 0.02]} />
               </mesh>
-              {/* Trailing scarf end with secondary sway */}
-              <group position={[0.1, 0.73, 0.27]} rotation={[pose.scarfSway.x, pose.scarfSway.y, pose.scarfSway.z]}>
-                <mesh position={[0, -0.22, 0]} castShadow>
-                  <boxGeometry args={[0.17, 0.44, 0.05]} />
-                  <meshStandardMaterial color={cfg.accent} roughness={0.85} />
-                </mesh>
-                <mesh position={[0, -0.44, 0]}>
-                  <boxGeometry args={[0.175, 0.03, 0.055]} />
-                  <meshStandardMaterial color={cfg.gold} metalness={0.5} roughness={0.45} />
+              {dna.accessories.scarfBrooch && (
+                <group position={[0.16, 0.75, 0.365]} rotation={[Math.PI / 2, 0, 0]}>
+                  <mesh material={mats.gold} castShadow>
+                    <cylinderGeometry args={[0.066, 0.066, 0.028, 24]} />
+                  </mesh>
+                  <mesh position={[0, 0.015, 0]} material={mats.gold}>
+                    <torusGeometry args={[0.048, 0.008, 8, 20]} />
+                  </mesh>
+                </group>
+              )}
+              <group position={[0.09, 0.72, 0.285]} rotation={[pose.scarfSway.x, pose.scarfSway.y, pose.scarfSway.z]}>
+                <mesh position={[0, -0.22, 0]} geometry={geos.scarfTail} material={mats.accent} castShadow />
+                <mesh position={[0, -0.43, 0]} material={mats.gold}>
+                  <boxGeometry args={[0.175, 0.028, 0.054]} />
                 </mesh>
               </group>
             </>
           )}
 
-          {actorId === 'pip' && (
+          {/* === PIP: Contour-Wrapped Curved Apron + Snug Belt + Flush Satchel Strap === */}
+          {dna.outfitPreset === 'baker_apron_satchel' && (
             <>
-              {/* Beige Canvas Apron + Pocket + Tools */}
-              <mesh position={[0, 0.28, 0.245]} castShadow receiveShadow>
-                <boxGeometry args={[0.64, 0.72, 0.04]} />
-                <meshStandardMaterial color={cfg.accent} roughness={0.9} bumpMap={bumpTex} bumpScale={0.015} />
+              {/* Curved wrap apron hugging torso radius tightly (zero flat paper card!) */}
+              <mesh
+                position={[0, 0.36, 0.015]}
+                geometry={geos.apronWrap}
+                material={mats.accent}
+                castShadow
+                receiveShadow
+              />
+              {/* Neck-loop straps connecting neatly into top corners of curved apron */}
+              {[-0.20, 0.20].map((sx, idx) => (
+                <mesh key={idx} position={[sx, 0.79, 0.19]} rotation={[0.18, 0, 0]} material={mats.accent} castShadow>
+                  <capsuleGeometry args={[0.022, 0.20, 6, 8]} />
+                </mesh>
+              ))}
+              {/* Snug oval-wrapped waist belt hugging torso tightly (zero wide hoop bulge!) */}
+              <mesh position={[0, 0.28, 0.0]} scale={[1.06, 1.0, 0.68]} castShadow>
+                <cylinderGeometry args={[0.425, 0.425, 0.068, 28]} />
+                <meshStandardMaterial color={pal.accentDark} roughness={0.92} bumpMap={maps.torso.bumpMap} bumpScale={0.018} />
               </mesh>
-              {/* Waistband tie */}
-              <mesh position={[0, 0.26, 0.01]}>
-                <boxGeometry args={[0.88, 0.07, 0.52]} />
-                <meshStandardMaterial color="#b9a786" roughness={0.9} />
+              <mesh position={[-0.02, 0.28, 0.295]} rotation={[0, 0, 0.32]} material={mats.accent}>
+                <capsuleGeometry args={[0.028, 0.085, 6, 8]} />
               </mesh>
-              {/* Front pocket */}
-              <mesh position={[0, 0.08, 0.275]}>
-                <boxGeometry args={[0.42, 0.24, 0.03]} />
-                <meshStandardMaterial color="#bfb092" roughness={0.92} />
+              <mesh position={[0.03, 0.28, 0.295]} rotation={[0, 0, -0.35]} material={mats.accent}>
+                <capsuleGeometry args={[0.026, 0.08, 6, 8]} />
               </mesh>
-              {/* Wooden spoon handle */}
-              <mesh position={[-0.1, 0.22, 0.28]} rotation={[0, 0, 0.16]}>
-                <cylinderGeometry args={[0.02, 0.018, 0.18, 8]} />
-                <meshStandardMaterial color="#a47449" roughness={0.7} />
-              </mesh>
-              {/* Pastry brush handle */}
-              <mesh position={[0.12, 0.21, 0.28]} rotation={[0, 0, -0.18]}>
-                <cylinderGeometry args={[0.018, 0.015, 0.16, 8]} />
-                <meshStandardMaterial color="#8f633b" roughness={0.7} />
-              </mesh>
-              <mesh position={[0.135, 0.29, 0.28]} rotation={[0, 0, -0.18]}>
-                <boxGeometry args={[0.06, 0.06, 0.02]} />
-                <meshStandardMaterial color="#dfd4bd" roughness={0.95} />
-              </mesh>
-              {/* Leather satchel strap */}
-              <mesh position={[0.0, 0.44, 0.25]} rotation={[0, 0, 0.72]}>
-                <boxGeometry args={[0.07, 1.02, 0.035]} />
-                <meshStandardMaterial color={cfg.gold} roughness={0.55} />
-              </mesh>
-              {/* Leather satchel bag on hip */}
-              <mesh position={[0.45, 0.08, 0.04]} castShadow>
-                <boxGeometry args={[0.16, 0.28, 0.30]} />
-                <meshStandardMaterial color={cfg.gold} roughness={0.55} />
-              </mesh>
+              {/* Sculpted front pocket seated flush on curved apron */}
+              {dna.accessories.apronTools && (
+                <group position={[0, 0.10, 0.282]}>
+                  <mesh castShadow>
+                    <boxGeometry args={[0.38, 0.22, 0.042]} />
+                    <meshStandardMaterial color="#bfa983" roughness={0.92} bumpMap={maps.torso.bumpMap} bumpScale={0.016} />
+                  </mesh>
+                  {/* Wooden rolling pin / spoon */}
+                  <mesh position={[-0.09, 0.13, 0.0]} rotation={[0, 0, 0.18]} castShadow>
+                    <cylinderGeometry args={[0.024, 0.022, 0.18, 10]} />
+                    <meshStandardMaterial color="#a8794c" roughness={0.68} />
+                  </mesh>
+                  {/* Pastry brush */}
+                  <mesh position={[0.10, 0.12, 0.0]} rotation={[0, 0, -0.2]} castShadow>
+                    <cylinderGeometry args={[0.018, 0.015, 0.15, 8]} />
+                    <meshStandardMaterial color="#916239" roughness={0.7} />
+                  </mesh>
+                  <mesh position={[0.118, 0.19, 0.0]} rotation={[0, 0, -0.2]}>
+                    <boxGeometry args={[0.055, 0.065, 0.025]} />
+                    <meshStandardMaterial color="#e0d6bf" roughness={0.95} />
+                  </mesh>
+                </group>
+              )}
+              {/* Flush contoured leather satchel strap */}
+              {dna.accessories.satchel && (
+                <>
+                  <mesh position={[-0.02, 0.44, 0.278]} rotation={[0.02, 0.04, 0.72]} castShadow>
+                    <boxGeometry args={[0.072, 0.94, 0.032]} />
+                    <meshStandardMaterial color={pal.gold} roughness={0.55} />
+                  </mesh>
+                  <mesh position={[0.42, 0.10, 0.03]} rotation={[0, 0.08, -0.06]} castShadow>
+                    <boxGeometry args={[0.15, 0.28, 0.30]} />
+                    <meshStandardMaterial color={pal.gold} roughness={0.52} />
+                  </mesh>
+                </>
+              )}
             </>
           )}
 
-          {actorId === 'king' && (
+          {/* === KING: Royal Velvet Robe + Brushed Gold Lapels + Multi-Link Chain + Ruby Pendant === */}
+          {dna.outfitPreset === 'royal_velvet_robe' && (
             <>
-              {/* High gold-trimmed standing collar */}
-              <mesh position={[0, 0.90, -0.12]} rotation={[0.25, 0, 0]} castShadow>
-                <boxGeometry args={[0.88, 0.28, 0.10]} />
-                <meshStandardMaterial color={cfg.gold} metalness={0.78} roughness={0.3} />
+              {/* High flared gold-trimmed royal collar */}
+              <mesh position={[0, 0.94, -0.14]} rotation={[0.28, 0, 0]} material={mats.gold} castShadow>
+                <boxGeometry args={[0.92, 0.30, 0.095]} />
               </mesh>
-              {/* Left & right gold embroidered robe lapels */}
-              <mesh position={[-0.28, 0.46, 0.25]} rotation={[0, 0, 0.16]} castShadow>
-                <boxGeometry args={[0.16, 0.78, 0.04]} />
-                <meshStandardMaterial color={cfg.gold} metalness={0.82} roughness={0.28} />
+              <mesh position={[-0.44, 0.90, -0.02]} rotation={[0.18, 0.65, 0.28]} material={mats.gold} castShadow>
+                <boxGeometry args={[0.18, 0.26, 0.08]} />
               </mesh>
-              <mesh position={[0.28, 0.46, 0.25]} rotation={[0, 0, -0.16]} castShadow>
-                <boxGeometry args={[0.16, 0.78, 0.04]} />
-                <meshStandardMaterial color={cfg.gold} metalness={0.82} roughness={0.28} />
+              <mesh position={[0.44, 0.90, -0.02]} rotation={[0.18, -0.65, -0.28]} material={mats.gold} castShadow>
+                <boxGeometry args={[0.18, 0.26, 0.08]} />
               </mesh>
-              {/* Heavy gold chain necklace */}
-              <mesh position={[0, 0.72, 0.18]} rotation={[Math.PI / 2.6, 0, 0]}>
-                <torusGeometry args={[0.26, 0.045, 10, 20]} />
-                <meshStandardMaterial color={cfg.gold} metalness={0.9} roughness={0.22} />
+              {/* Sculpted beveled gold robe lapels */}
+              <mesh position={[-0.27, 0.49, 0.275]} rotation={[0, 0, 0.16]} material={mats.gold} castShadow>
+                <boxGeometry args={[0.15, 0.80, 0.045]} />
               </mesh>
-              {/* Faceted red diamond chest pendant */}
-              <mesh position={[0, 0.48, 0.30]} rotation={[0, 0, Math.PI / 4]}>
-                <boxGeometry args={[0.16, 0.16, 0.06]} />
-                <meshStandardMaterial color="#d41826" emissive="#55060b" emissiveIntensity={0.6} roughness={0.18} metalness={0.2} />
+              <mesh position={[0.27, 0.49, 0.275]} rotation={[0, 0, -0.16]} material={mats.gold} castShadow>
+                <boxGeometry args={[0.15, 0.80, 0.045]} />
               </mesh>
-              {/* Waist belt & buckle */}
-              <mesh position={[0, 0.04, 0.02]}>
-                <boxGeometry args={[0.88, 0.10, 0.52]} />
-                <meshStandardMaterial color="#3b2618" roughness={0.65} />
+              {/* Heavy multi-link royal gold chain */}
+              {[-0.22, -0.14, -0.05, 0.05, 0.14, 0.22].map((cx, i) => (
+                <mesh
+                  key={i}
+                  position={[cx, 0.72 + Math.abs(cx) * 0.28, 0.275 + (1 - Math.abs(cx) * 2) * 0.035]}
+                  rotation={[0.2, cx * 1.4, (i % 2) * 0.8]}
+                  material={mats.gold}
+                  castShadow
+                >
+                  <torusGeometry args={[0.045, 0.016, 8, 14]} />
+                </mesh>
+              ))}
+              {dna.accessories.royalPendant && (
+                <group position={[0, 0.50, 0.32]} rotation={[0, 0, Math.PI / 4]}>
+                  <mesh material={mats.gold} castShadow>
+                    <boxGeometry args={[0.20, 0.20, 0.05]} />
+                  </mesh>
+                  <mesh position={[0, 0, 0.02]} material={mats.gem}>
+                    <boxGeometry args={[0.14, 0.14, 0.045]} />
+                  </mesh>
+                </group>
+              )}
+              <mesh position={[0, 0.05, 0.01]}>
+                <boxGeometry args={[pr.torsoWidth + 0.04, 0.10, pr.torsoDepth + 0.04]} />
+                <meshStandardMaterial color="#382315" roughness={0.62} />
               </mesh>
-              <mesh position={[0, 0.04, 0.29]}>
+              <mesh position={[0, 0.05, pr.torsoDepth * 0.54]} material={mats.gold}>
                 <boxGeometry args={[0.18, 0.14, 0.04]} />
-                <meshStandardMaterial color={cfg.gold} metalness={0.85} roughness={0.25} />
               </mesh>
             </>
           )}
 
-          {/* Left Arm */}
+          {/* Left Arm -> Forearm -> Wrist -> Sculpted Hand */}
           <group
-            position={[-0.56, 0.72, 0]}
+            position={[-pr.shoulderWidth, 0.72, 0]}
             rotation={[pose.leftShoulderRot.x, pose.leftShoulderRot.y, pose.leftShoulderRot.z]}
           >
-            <mesh position={[0, -0.18, 0]} geometry={geos.upperArm} castShadow receiveShadow>
-              <meshStandardMaterial color={cfg.torso} roughness={0.86} bumpMap={bumpTex} bumpScale={0.018} />
-            </mesh>
-            <group position={[0, -0.38, 0]} rotation={[pose.leftForearmRot.x, 0, 0]}>
-              <mesh position={[0, -0.16, 0]} geometry={geos.forearm} castShadow receiveShadow>
-                <meshStandardMaterial color={actorId === 'pip' ? cfg.skin : cfg.torso} roughness={0.78} />
-              </mesh>
-              {/* Stylized C-grip vinyl hand */}
-              <mesh position={[0, -0.38, 0.02]} rotation={[0, Math.PI / 2, Math.PI / 2]} castShadow>
-                <torusGeometry args={[0.105, 0.048, 10, 18, Math.PI * 1.45]} />
-                <meshStandardMaterial color={cfg.skin} roughness={0.58} />
-              </mesh>
+            <mesh position={[0, -0.17, 0]} geometry={geos.upperArm} material={mats.torso} castShadow receiveShadow />
+            <group position={[0, -0.36, 0]} rotation={[pose.leftForearmRot.x, 0, 0]}>
+              <mesh
+                position={[0, -0.15, 0]}
+                geometry={geos.forearm}
+                material={pal.forearmSkin ? mats.skin : mats.torso}
+                castShadow
+                receiveShadow
+              />
+              <group position={[0, -0.33, 0.02]}>
+                <SculptedHand side="left" pose={handPose} skinMat={mats.skin} scale={pr.handScale} />
+              </group>
             </group>
           </group>
 
-          {/* Right Arm */}
+          {/* Right Arm -> Forearm -> Wrist -> Sculpted Hand + Hand Socket */}
           <group
-            position={[0.56, 0.72, 0]}
+            position={[pr.shoulderWidth, 0.72, 0]}
             rotation={[pose.rightShoulderRot.x, pose.rightShoulderRot.y, pose.rightShoulderRot.z]}
           >
-            <mesh position={[0, -0.18, 0]} geometry={geos.upperArm} castShadow receiveShadow>
-              <meshStandardMaterial color={cfg.torso} roughness={0.86} bumpMap={bumpTex} bumpScale={0.018} />
-            </mesh>
-            <group position={[0, -0.38, 0]} rotation={[pose.rightForearmRot.x, 0, 0]}>
-              <mesh position={[0, -0.16, 0]} geometry={geos.forearm} castShadow receiveShadow>
-                <meshStandardMaterial color={actorId === 'pip' ? cfg.skin : cfg.torso} roughness={0.78} />
-              </mesh>
-              <mesh position={[0, -0.38, 0.02]} rotation={[0, Math.PI / 2, Math.PI / 2]} castShadow>
-                <torusGeometry args={[0.105, 0.048, 10, 18, Math.PI * 1.45]} />
-                <meshStandardMaterial color={cfg.skin} roughness={0.58} />
-              </mesh>
+            <mesh position={[0, -0.17, 0]} geometry={geos.upperArm} material={mats.torso} castShadow receiveShadow />
+            <group position={[0, -0.36, 0]} rotation={[pose.rightForearmRot.x, 0, 0]}>
+              <mesh
+                position={[0, -0.15, 0]}
+                geometry={geos.forearm}
+                material={pal.forearmSkin ? mats.skin : mats.torso}
+                castShadow
+                receiveShadow
+              />
+              <group position={[0, -0.33, 0.02]}>
+                <SculptedHand side="right" pose={handPose} skinMat={mats.skin} scale={pr.handScale} />
+                {rightHandSocketChild}
+              </group>
             </group>
           </group>
 
-          {/* Neck & Head */}
-          <group position={[0, 0.90, 0]} rotation={[pose.headRot.x, pose.headRot.y, pose.headRot.z]}>
-            <mesh position={[0, 0.04, 0]}>
-              <cylinderGeometry args={[0.14, 0.16, 0.12, 16]} />
-              <meshStandardMaterial color={cfg.skin} roughness={0.55} />
+          {/* Neck -> Head + FaceDecal v2 + Hair/Hat/Crown + Head Socket */}
+          <group position={[0, pr.torsoHeight + 0.02, 0]} rotation={[pose.headRot.x, pose.headRot.y, pose.headRot.z]}>
+            <mesh position={[0, 0.04, 0]} material={mats.skin}>
+              <cylinderGeometry args={[0.135, 0.16, 0.12, 18]} />
             </mesh>
-            <group position={[0, 0.36, 0]}>
-              <mesh geometry={geos.head} castShadow receiveShadow>
-                <meshStandardMaterial color={cfg.skin} roughness={0.5} />
-              </mesh>
+            <group position={dna.sockets.headSocketOffset}>
+              <mesh geometry={geos.head} material={mats.skin} castShadow receiveShadow />
 
-              {/* FaceDecalPlane 2mm in front of head */}
-              <mesh position={[0, -0.01, 0.314]}>
-                <planeGeometry args={[0.62, 0.58]} />
+              {/* Gently fitted 1024x1024 FaceDecalPlane 2.5mm off head front */}
+              <mesh position={[0, -0.01, pr.headDepth * 0.5 + 0.004]}>
+                <planeGeometry args={[pr.headWidth * 0.90, pr.headHeight * 0.90]} />
                 <meshBasicMaterial map={faceObj.texture} transparent depthWrite={false} />
               </mesh>
 
-              {/* Renn: swept wavy dark-brown hair clusters + golden wheat straw */}
-              {actorId === 'renn' && (
+              {/* Hair Presets */}
+              {dna.hairPreset === 'swept_wavy' && <SweptWavyHair material={mats.hair} />}
+
+              {dna.hairPreset === 'short_side_locks' && (
                 <>
-                  <mesh position={[0, 0.31, -0.02]} geometry={geos.hairChunk} scale={[2.9, 1.35, 2.5]} castShadow>
-                    <meshStandardMaterial color={cfg.hair} roughness={0.48} />
+                  {/* Soft rounded side locks hugging Pip's rounded head (zero square earmuff slabs!) */}
+                  <mesh position={[-0.315, 0.07, -0.05]} rotation={[0.08, 0, 0.12]} material={mats.hair} castShadow>
+                    <capsuleGeometry args={[0.068, 0.22, 8, 12]} />
                   </mesh>
-                  <mesh position={[-0.22, 0.30, 0.24]} rotation={[0.2, 0.2, -0.35]} geometry={geos.hairChunk} scale={[1.2, 1.0, 0.9]} castShadow>
-                    <meshStandardMaterial color={cfg.hair} roughness={0.45} />
+                  <mesh position={[0.315, 0.07, -0.05]} rotation={[0.08, 0, -0.12]} material={mats.hair} castShadow>
+                    <capsuleGeometry args={[0.068, 0.22, 8, 12]} />
                   </mesh>
-                  <mesh position={[0.20, 0.32, 0.22]} rotation={[0.15, -0.25, 0.38]} geometry={geos.hairChunk} scale={[1.35, 1.1, 0.95]} castShadow>
-                    <meshStandardMaterial color={cfg.hair} roughness={0.45} />
+                  <mesh position={[0, 0.12, -0.22]} scale={[0.98, 0.72, 0.55]} material={mats.hair} castShadow>
+                    <sphereGeometry args={[0.32, 16, 12]} />
                   </mesh>
-                  <mesh position={[-0.02, 0.24, 0.29]} rotation={[0.45, 0.08, -0.2]} geometry={geos.hairChunk} scale={[0.7, 0.85, 0.5]} castShadow>
-                    <meshStandardMaterial color={cfg.hair} roughness={0.45} />
-                  </mesh>
-                  {/* Sideburns */}
-                  <mesh position={[-0.33, 0.08, 0.04]} scale={[0.14, 0.38, 0.42]}>
-                    <boxGeometry />
-                    <meshStandardMaterial color={cfg.hair} roughness={0.5} />
-                  </mesh>
-                  <mesh position={[0.33, 0.08, 0.04]} scale={[0.14, 0.38, 0.42]}>
-                    <boxGeometry />
-                    <meshStandardMaterial color={cfg.hair} roughness={0.5} />
-                  </mesh>
-                  {/* Golden wheat straw angled from mouth corner */}
-                  <group position={[0.14, -0.14, 0.34]} rotation={[0.08, 0.16, strawRotZ]}>
-                    <mesh position={[0.16, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-                      <cylinderGeometry args={[0.009, 0.007, 0.34, 8]} />
-                      <meshStandardMaterial color="#e6c46c" roughness={0.55} />
-                    </mesh>
-                    {/* Wheat head tuft */}
-                    <mesh position={[0.33, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-                      <capsuleGeometry args={[0.024, 0.11, 6, 8]} />
-                      <meshStandardMaterial color="#d8ae48" roughness={0.62} />
-                    </mesh>
-                  </group>
                 </>
               )}
 
-              {/* Pip: puffy white knit baker's hat + brown side hair */}
-              {actorId === 'pip' && (
-                <>
-                  {/* Hat band */}
-                  <mesh position={[0, 0.26, 0]} castShadow>
-                    <cylinderGeometry args={[0.36, 0.35, 0.18, 22]} />
-                    <meshStandardMaterial color="#ebe7df" roughness={0.86} />
+              {dna.hairPreset === 'royal_short' && (
+                <mesh position={[0, 0.22, -0.05]} scale={[1.05, 0.52, 0.98]} material={mats.hair} castShadow>
+                  <sphereGeometry args={[0.34, 18, 12]} />
+                </mesh>
+              )}
+
+              {/* Hat Presets */}
+              {dna.hatPreset === 'bakers_toque' && (
+                <group position={[0, 0.24, 0.0]} scale={[1.09, 1.0, 0.98]}>
+                  {/* Wide oval-fit snug hat band covering rounded forehead corners cleanly */}
+                  <mesh material={mats.hat} castShadow>
+                    <cylinderGeometry args={[0.425, 0.415, 0.22, 32]} />
                   </mesh>
-                  {/* Puffy baker toque */}
-                  <mesh position={[0, 0.44, -0.02]} scale={[1.25, 0.72, 1.15]} castShadow>
-                    <sphereGeometry args={[0.34, 20, 14]} />
-                    <meshStandardMaterial color="#f2efe8" roughness={0.88} />
+                  {/* Multi-lobed sculpted pleated baker's puff */}
+                  <mesh position={[0, 0.22, -0.02]} scale={[1.28, 0.68, 1.18]} material={mats.hat} castShadow>
+                    <sphereGeometry args={[0.36, 22, 16]} />
                   </mesh>
-                  <mesh position={[-0.18, 0.42, 0.05]} scale={[1.0, 0.72, 0.95]} castShadow>
+                  <mesh position={[-0.22, 0.20, 0.06]} scale={[0.95, 0.72, 0.9]} material={mats.hat} castShadow>
                     <sphereGeometry args={[0.21, 14, 10]} />
-                    <meshStandardMaterial color="#efebe2" roughness={0.88} />
                   </mesh>
-                  <mesh position={[0.18, 0.42, 0.03]} scale={[1.0, 0.72, 0.95]} castShadow>
+                  <mesh position={[0.22, 0.20, 0.04]} scale={[0.95, 0.72, 0.9]} material={mats.hat} castShadow>
                     <sphereGeometry args={[0.20, 14, 10]} />
-                    <meshStandardMaterial color="#efebe2" roughness={0.88} />
                   </mesh>
-                  {/* Short dark brown side hair */}
-                  <mesh position={[-0.32, 0.08, -0.04]} scale={[0.12, 0.32, 0.44]}>
-                    <boxGeometry />
-                    <meshStandardMaterial color={cfg.hair} roughness={0.65} />
+                  <mesh position={[0.02, 0.24, 0.14]} scale={[1.1, 0.65, 0.85]} material={mats.hat} castShadow>
+                    <sphereGeometry args={[0.21, 14, 10]} />
                   </mesh>
-                  <mesh position={[0.32, 0.08, -0.04]} scale={[0.12, 0.32, 0.44]}>
-                    <boxGeometry />
-                    <meshStandardMaterial color={cfg.hair} roughness={0.65} />
-                  </mesh>
-                </>
+                </group>
               )}
 
-              {/* King: chunky faceted golden crown + ruby gems + beveled dark beard */}
-              {actorId === 'king' && (
-                <>
-                  {/* Crown base ring */}
-                  <mesh position={[0, 0.32, 0]} castShadow>
-                    <cylinderGeometry args={[0.39, 0.36, 0.19, 8]} />
-                    <meshStandardMaterial color={cfg.gold} metalness={0.86} roughness={0.28} />
+              {dna.hatPreset === 'royal_crown' && (
+                <group position={[0, 0.26, 0]} scale={[1.08, 1.0, 0.99]}>
+                  {/* Chunky faceted imperial gold band enclosing entire forehead cleanly */}
+                  <mesh material={mats.gold} castShadow>
+                    <cylinderGeometry args={[0.445, 0.425, 0.24, 16]} />
                   </mesh>
-                  {/* Crown spikes */}
+                  {/* Beveled gold rim molding */}
+                  <mesh position={[0, -0.11, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.gold}>
+                    <torusGeometry args={[0.43, 0.03, 10, 28]} />
+                  </mesh>
+                  {/* Sculpted crown points seated around circumference */}
                   {[0, 1, 2, 3, 4, 5].map((idx) => {
                     const ang = (idx / 6) * Math.PI * 2;
                     return (
-                      <mesh
-                        key={idx}
-                        position={[Math.sin(ang) * 0.34, 0.49, Math.cos(ang) * 0.34]}
-                        rotation={[0, ang, 0]}
-                        castShadow
-                      >
-                        <coneGeometry args={[0.11, idx === 0 ? 0.28 : 0.21, 4]} />
-                        <meshStandardMaterial color={cfg.gold} metalness={0.88} roughness={0.26} />
-                      </mesh>
+                      <group key={idx} position={[Math.sin(ang) * 0.37, 0.21, Math.cos(ang) * 0.37]} rotation={[0, ang, 0]}>
+                        <mesh material={mats.gold} castShadow>
+                          <coneGeometry args={[0.135, idx === 0 ? 0.32 : 0.24, 4]} />
+                        </mesh>
+                        <mesh position={[0, idx === 0 ? 0.16 : 0.12, 0]} material={mats.gold}>
+                          <octahedronGeometry args={[idx === 0 ? 0.058 : 0.04]} />
+                        </mesh>
+                      </group>
                     );
                   })}
-                  {/* Front center ruby diamond gem */}
-                  <mesh position={[0, 0.34, 0.38]} rotation={[0, 0, Math.PI / 4]}>
-                    <boxGeometry args={[0.11, 0.11, 0.05]} />
-                    <meshStandardMaterial color="#d41826" emissive="#66080f" emissiveIntensity={0.65} roughness={0.15} />
-                  </mesh>
-                  {/* Chunky beveled dark beard (lowered so mouth lip-sync reads cleanly) */}
-                  <mesh position={[0, -0.31, 0.12]} scale={[0.74, 0.16, 0.44]} castShadow>
-                    <boxGeometry />
-                    <meshStandardMaterial color={cfg.hair} roughness={0.7} />
-                  </mesh>
-                  <mesh position={[-0.27, -0.22, 0.16]} rotation={[0, 0, -0.25]} scale={[0.18, 0.22, 0.38]} castShadow>
-                    <boxGeometry />
-                    <meshStandardMaterial color={cfg.hair} roughness={0.7} />
-                  </mesh>
-                  <mesh position={[0.27, -0.22, 0.16]} rotation={[0, 0, 0.25]} scale={[0.18, 0.22, 0.38]} castShadow>
-                    <boxGeometry />
-                    <meshStandardMaterial color={cfg.hair} roughness={0.7} />
-                  </mesh>
-                </>
+                  {/* Recessed center & side crimson ruby gems */}
+                  {[0, -Math.PI / 2, Math.PI / 2].map((ang, i) => (
+                    <mesh
+                      key={i}
+                      position={[Math.sin(ang) * 0.445, 0.02, Math.cos(ang) * 0.445]}
+                      rotation={[0, ang, Math.PI / 4]}
+                      material={mats.gem}
+                    >
+                      <boxGeometry args={[i === 0 ? 0.125 : 0.09, i === 0 ? 0.125 : 0.09, 0.048]} />
+                    </mesh>
+                  ))}
+                </group>
               )}
+
+              {/* King's sculpted beveled dark beard contoured cleanly BELOW mouth line */}
+              {dna.accessories.royalBeard && (
+                <group position={[0, -0.27, 0.14]}>
+                  <mesh scale={[0.76, 0.14, 0.44]} material={mats.hair} castShadow>
+                    <boxGeometry />
+                  </mesh>
+                  {[-0.24, -0.08, 0.08, 0.24].map((bx, i) => (
+                    <mesh
+                      key={i}
+                      position={[bx, -0.03, 0.17]}
+                      rotation={[0.16, bx * 0.35, 0]}
+                      material={mats.hair}
+                      castShadow
+                    >
+                      <boxGeometry args={[0.15, 0.16, 0.10]} />
+                    </mesh>
+                  ))}
+                  {/* Side jaw beard connectors */}
+                  <mesh position={[-0.31, 0.06, 0.04]} rotation={[0, 0, -0.18]} material={mats.hair} castShadow>
+                    <boxGeometry args={[0.14, 0.22, 0.34]} />
+                  </mesh>
+                  <mesh position={[0.31, 0.06, 0.04]} rotation={[0, 0, 0.18]} material={mats.hair} castShadow>
+                    <boxGeometry args={[0.14, 0.22, 0.34]} />
+                  </mesh>
+                </group>
+              )}
+
+              {/* Renn's Mouth-Coupled 3D Golden Wheat Straw (angles FORWARD so stem never clips cheek!) */}
+              {dna.accessories.wheatStraw && (
+                <group position={straw.offset} rotation={[0.08, -0.26, straw.rotZ]}>
+                  <mesh position={[0.16, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+                    <cylinderGeometry args={[0.009, 0.007, 0.32, 8]} />
+                    <meshStandardMaterial color="#e6c46c" roughness={0.55} />
+                  </mesh>
+                  {[0.28, 0.315, 0.35].map((wx, i) => (
+                    <group key={i} position={[wx, 0, 0]}>
+                      <mesh position={[0, 0.015, 0]} rotation={[0, 0, 0.45]}>
+                        <capsuleGeometry args={[0.012, 0.032, 4, 6]} />
+                        <meshStandardMaterial color="#d8ae48" roughness={0.62} />
+                      </mesh>
+                      <mesh position={[0, -0.015, 0]} rotation={[0, 0, -0.45]}>
+                        <capsuleGeometry args={[0.012, 0.032, 4, 6]} />
+                        <meshStandardMaterial color="#c99f3c" roughness={0.62} />
+                      </mesh>
+                    </group>
+                  ))}
+                </group>
+              )}
+
+              {headSocketChild}
             </group>
           </group>
         </group>

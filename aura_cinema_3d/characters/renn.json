@@ -1,0 +1,53 @@
+{
+  "id": "renn",
+  "displayName": "Renn",
+  "scale": 1.0,
+  "proportions": {
+    "headWidth": 0.68,
+    "headHeight": 0.63,
+    "headDepth": 0.61,
+    "torsoWidth": 0.84,
+    "torsoHeight": 0.88,
+    "torsoDepth": 0.49,
+    "handScale": 0.70,
+    "shoulderWidth": 0.56
+  },
+  "palette": {
+    "skin": "#f2cfb2",
+    "torso": "#505c34",
+    "pants": "#3b2f26",
+    "boot": "#2d1f18",
+    "accent": "#841f25",
+    "accentDark": "#5f1318",
+    "gold": "#d8aa48",
+    "hair": "#3a2519",
+    "eyePrimary": "#3c4149",
+    "eyeSecondary": "#7f8794",
+    "brow": "#281b13",
+    "forearmSkin": false
+  },
+  "hairPreset": "swept_wavy",
+  "hatPreset": "none",
+  "outfitPreset": "knit_scarf_casual",
+  "accessories": {
+    "wheatStraw": true,
+    "scarfBrooch": true
+  },
+  "faceStyle": "anime_cool",
+  "materialProfile": {
+    "torsoFabric": "knitRib",
+    "torsoRoughness": 0.90,
+    "torsoBumpScale": 0.036,
+    "skinRoughness": 0.62,
+    "accentFabric": "knitRib",
+    "rimColor": "#5bc0ff",
+    "rimStrength": 0.42,
+    "warmBounceStrength": 0.16
+  },
+  "sockets": {
+    "headSocketOffset": [0, 0.36, 0],
+    "leftHandSocketOffset": [0, -0.32, 0.04],
+    "rightHandSocketOffset": [0, -0.32, 0.04],
+    "mouthAnchorLocal": [0.055, -0.145, 0.312]
+  }
+}

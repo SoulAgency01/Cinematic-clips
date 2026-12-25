@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import {CharacterDNA} from './types/characterDNA';
 
-export type ActorId = 'renn' | 'pip' | 'king';
+export type ActorId = 'renn' | 'pip' | 'king' | string;
 export type EyeMode = 'neutral' | 'half_lidded' | 'wide_nervous' | 'angry_glow' | 'blink';
 export type BrowMode = 'neutral' | 'raised' | 'skeptical' | 'furrowed' | 'worried';
 export type MouthCue = 'X' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'smirk_half';
@@ -25,7 +26,17 @@ export function getMouthCueAtTime(data: LipsyncData | undefined, localTimeSec: n
   for (const cue of data.mouthCues) {
     if (localTimeSec >= cue.start && localTimeSec <= cue.end) {
       const v = cue.value.toUpperCase();
-      if (v === 'A' || v === 'B' || v === 'C' || v === 'D' || v === 'E' || v === 'F' || v === 'G' || v === 'H' || v === 'X') {
+      if (
+        v === 'A' ||
+        v === 'B' ||
+        v === 'C' ||
+        v === 'D' ||
+        v === 'E' ||
+        v === 'F' ||
+        v === 'G' ||
+        v === 'H' ||
+        v === 'X'
+      ) {
         return v as MouthCue;
       }
       return 'X';
@@ -34,192 +45,330 @@ export function getMouthCueAtTime(data: LipsyncData | undefined, localTimeSec: n
   return 'X';
 }
 
-export function drawFaceToCanvas(
+/**
+ * Computes mouth-corner local offset (in head-group units) so Renn's 3D wheat straw
+ * remains physically locked into his lip corner on every Rhubarb cue & smirk.
+ */
+export function getWheatStrawAnchor(mouth: MouthCue): {
+  offset: [number, number, number];
+  rotZ: number;
+} {
+  switch (mouth) {
+    case 'smirk_half':
+      return {offset: [0.062, -0.106, 0.332], rotZ: -0.38};
+    case 'D':
+    case 'H':
+      return {offset: [0.056, -0.138, 0.332], rotZ: -0.70};
+    case 'C':
+    case 'B':
+      return {offset: [0.056, -0.130, 0.332], rotZ: -0.64};
+    case 'E':
+    case 'F':
+      return {offset: [0.044, -0.128, 0.332], rotZ: -0.60};
+    case 'A':
+    case 'G':
+      return {offset: [0.055, -0.125, 0.332], rotZ: -0.56};
+    case 'X':
+    default:
+      return {offset: [0.055, -0.126, 0.332], rotZ: -0.54};
+  }
+}
+
+/**
+ * Deterministic eye micro-saccades + glances so characters feel sentient.
+ */
+export function computeEyeGaze(
+  actorId: string,
+  beatId: string,
+  localFrame: number,
+): [number, number] {
+  const microX = Math.sin(localFrame * 0.13 + actorId.length) * 0.08;
+  const microY = Math.cos(localFrame * 0.09) * 0.05;
+
+  if (beatId === 'beat_01_nudge' && actorId === 'pip') {
+    // Nervous glances toward Renn (left) then briefly forward
+    return [localFrame < 24 ? -0.45 + microX : -0.15 + microX, -0.05 + microY];
+  }
+  if (beatId === 'beat_05_pip_banter' && actorId === 'pip') {
+    // Conversational glance toward Renn off-camera left
+    return [-0.28 + Math.sin(localFrame * 0.07) * 0.16, 0.04 + microY];
+  }
+  if (beatId === 'beat_06_smirk_end' && actorId === 'renn') {
+    // Subtle glance off-axis then snap dead-on lens right before "And?"
+    if (localFrame < 14) return [0.32, 0.05];
+    return [microX * 0.35, -0.02];
+  }
+  return [microX, microY];
+}
+
+/**
+ * Renders crisp 1024x1024 Cinema-2D stylized face decals driven directly by CharacterDNA.
+ */
+export function drawFaceToCanvasV2(
   ctx: CanvasRenderingContext2D,
-  actorId: ActorId,
+  dna: CharacterDNA,
   eye: EyeMode,
   brow: BrowMode,
   mouth: MouthCue,
+  gaze: [number, number],
 ): void {
-  const S = 512;
+  const S = 1024;
   ctx.clearRect(0, 0, S, S);
 
-  // Subtle flour specks on Pip's right cheek (viewer left)
-  if (actorId === 'pip') {
+  const [gx, gy] = gaze;
+
+  // --- Soft Nose-Bridge & Cheek Warmth ---
+  if (dna.faceStyle !== 'stern_glow') {
     ctx.save();
-    ctx.fillStyle = 'rgba(248, 245, 238, 0.78)';
-    const specks: Array<[number, number, number, number]> = [
-      [118, 304, 16, 10],
-      [134, 318, 12, 8],
-      [104, 318, 9, 7],
-      [146, 296, 8, 5],
-      [126, 290, 7, 5],
-      [108, 332, 6, 4],
-      [148, 330, 5, 4],
-    ];
-    for (const [x, y, rx, ry] of specks) {
-      ctx.beginPath();
-      ctx.ellipse(x, y, rx, ry, -0.35, 0, Math.PI * 2);
-      ctx.fill();
+    const blushCol = dna.faceStyle === 'vinyl_friendly' ? 'rgba(135, 58, 32, 0.16)' : 'rgba(218, 122, 98, 0.16)';
+    for (const bx of [268, 756]) {
+      const g = ctx.createRadialGradient(bx, 584, 10, bx, 584, 118);
+      g.addColorStop(0, blushCol);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(bx - 130, 464, 260, 240);
     }
-    ctx.fillStyle = 'rgba(248, 245, 238, 0.32)';
-    ctx.beginPath();
-    ctx.ellipse(126, 308, 38, 26, -0.3, 0, Math.PI * 2);
-    ctx.fill();
+    // Very faint stylized under-nose contour shadow (keeps clean Roblox/anime nose-free silhouette)
+    const noseG = ctx.createRadialGradient(512, 598, 6, 512, 598, 60);
+    noseG.addColorStop(0, 'rgba(65, 30, 18, 0.08)');
+    noseG.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = noseG;
+    ctx.fillRect(440, 540, 144, 120);
     ctx.restore();
   }
 
-  // Slight cheek blush / contour for stylized vinyl depth
-  if (actorId !== 'king') {
+  // --- Pip's Soft Feathered Organic Flour Dusting (zero hard white oval dot!) ---
+  if (dna.accessories.flourDust) {
     ctx.save();
-    const gradL = ctx.createRadialGradient(132, 292, 4, 132, 292, 52);
-    gradL.addColorStop(0, actorId === 'pip' ? 'rgba(130, 62, 40, 0.14)' : 'rgba(210, 125, 105, 0.14)');
-    gradL.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = gradL;
-    ctx.fillRect(72, 240, 120, 110);
-
-    const gradR = ctx.createRadialGradient(380, 292, 4, 380, 292, 52);
-    gradR.addColorStop(0, actorId === 'pip' ? 'rgba(130, 62, 40, 0.14)' : 'rgba(210, 125, 105, 0.14)');
-    gradR.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = gradR;
-    ctx.fillRect(320, 240, 120, 110);
+    // Soft feathered base puff
+    const dustPatches: Array<[number, number, number, number, number]> = [
+      [252, 622, 96, 62, 0.28],
+      [212, 646, 58, 42, 0.22],
+      [294, 608, 48, 30, 0.18],
+      [246, 668, 62, 28, 0.14],
+    ];
+    for (const [cx, cy, rx, ry, alpha] of dustPatches) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.32);
+      ctx.scale(1, ry / rx);
+      const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, rx);
+      grad.addColorStop(0, `rgba(252, 249, 243, ${alpha})`);
+      grad.addColorStop(0.55, `rgba(248, 244, 236, ${alpha * 0.45})`);
+      grad.addColorStop(1, 'rgba(248, 244, 236, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    // Fine organic dusted micro-specks
+    for (let i = 0; i < 42; i++) {
+      const ang = (i * 2.39996) % (Math.PI * 2);
+      const rad = ((i * 37) % 100) / 100;
+      const sx = 248 + Math.cos(ang) * rad * 88;
+      const sy = 626 + Math.sin(ang) * rad * 64;
+      const sr = 2.0 + (i % 5) * 1.4;
+      const op = (1 - rad * 0.72) * (0.28 + (i % 3) * 0.16);
+      ctx.fillStyle = `rgba(255, 252, 247, ${op.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, sr * 1.25, sr * 0.85, i * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
   }
 
   // --- EYES ---
-  const eyeY = 232;
-  const leftX = 176;
-  const rightX = 336;
+  const eyeY = dna.faceStyle === 'stern_glow' ? 468 : 458;
+  const leftX = 352;
+  const rightX = 672;
 
   const drawSingleEye = (cx: number, isRight: boolean) => {
     ctx.save();
-    if (actorId === 'king') {
-      // Glowing beveled amber eyes (matching cast_king.png)
+
+    if (dna.faceStyle === 'stern_glow') {
       if (eye === 'blink') {
-        ctx.strokeStyle = '#201712';
-        ctx.lineWidth = 10;
+        ctx.strokeStyle = '#1c120d';
+        ctx.lineWidth = 22;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(cx - 42, eyeY + 8);
-        ctx.lineTo(cx + 42, eyeY + 8);
+        ctx.moveTo(cx - 86, eyeY + 14);
+        ctx.lineTo(cx + 86, eyeY + 14);
         ctx.stroke();
-      } else {
-        ctx.shadowColor = '#ffaa22';
-        ctx.shadowBlur = 28;
-        ctx.fillStyle = '#ff9d1a';
-        ctx.beginPath();
-        ctx.moveTo(cx - (isRight ? 40 : 46), eyeY - (isRight ? 8 : 16));
-        ctx.lineTo(cx + (isRight ? 46 : 40), eyeY - (isRight ? 16 : 8));
-        ctx.lineTo(cx + 38, eyeY + 20);
-        ctx.lineTo(cx - 38, eyeY + 20);
-        ctx.closePath();
-        ctx.fill();
-
-        // Inner white-gold core
-        ctx.shadowBlur = 12;
-        ctx.fillStyle = '#fff0a8';
-        ctx.beginPath();
-        ctx.ellipse(cx, eyeY + 4, 28, 12, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Dark socket outline
-        ctx.shadowBlur = 0;
-        ctx.strokeStyle = '#231610';
-        ctx.lineWidth = 8;
-        ctx.beginPath();
-        ctx.moveTo(cx - (isRight ? 40 : 46), eyeY - (isRight ? 8 : 16));
-        ctx.lineTo(cx + (isRight ? 46 : 40), eyeY - (isRight ? 16 : 8));
-        ctx.lineTo(cx + 38, eyeY + 20);
-        ctx.lineTo(cx - 38, eyeY + 20);
-        ctx.closePath();
-        ctx.stroke();
+        ctx.restore();
+        return;
       }
+
+      // Recessed dark orbital socket shading
+      const sock = ctx.createRadialGradient(cx, eyeY, 20, cx, eyeY, 130);
+      sock.addColorStop(0, 'rgba(35, 18, 12, 0.55)');
+      sock.addColorStop(1, 'rgba(35, 18, 12, 0)');
+      ctx.fillStyle = sock;
+      ctx.fillRect(cx - 135, eyeY - 90, 270, 180);
+
+      // Fierce glowing amber trapezoidal eye
+      const outerRaise = isRight ? -26 : -26;
+      const innerDip = 8;
+      const buildEyePath = () => {
+        ctx.beginPath();
+        ctx.moveTo(cx - (isRight ? 78 : 92), eyeY + (isRight ? innerDip : outerRaise));
+        ctx.lineTo(cx + (isRight ? 92 : 78), eyeY + (isRight ? outerRaise : innerDip));
+        ctx.lineTo(cx + 76, eyeY + 42);
+        ctx.lineTo(cx - 76, eyeY + 42);
+        ctx.closePath();
+      };
+
+      ctx.shadowColor = dna.palette.eyePrimary;
+      ctx.shadowBlur = 52;
+      buildEyePath();
+      ctx.fillStyle = dna.palette.eyePrimary;
+      ctx.fill();
+
+      // White-hot inner core gradient
+      ctx.shadowBlur = 18;
+      const coreG = ctx.createRadialGradient(cx + gx * 12, eyeY + 12 + gy * 8, 6, cx, eyeY + 12, 68);
+      coreG.addColorStop(0, '#ffffff');
+      coreG.addColorStop(0.45, dna.palette.eyeSecondary);
+      coreG.addColorStop(1, dna.palette.eyePrimary);
+      buildEyePath();
+      ctx.fillStyle = coreG;
+      ctx.fill();
+
+      // Crisp heavy carved bezel outline
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#24150f';
+      ctx.lineWidth = 14;
+      ctx.lineJoin = 'round';
+      buildEyePath();
+      ctx.stroke();
       ctx.restore();
       return;
     }
 
     if (eye === 'blink') {
-      ctx.strokeStyle = '#1b1412';
-      ctx.lineWidth = 10;
+      ctx.strokeStyle = '#1d1411';
+      ctx.lineWidth = 18;
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(cx - 38, eyeY + 6);
-      ctx.quadraticCurveTo(cx, eyeY + 14, cx + 38, eyeY + 6);
+      ctx.moveTo(cx - 76, eyeY + 14);
+      ctx.quadraticCurveTo(cx, eyeY + 34, cx + 76, eyeY + 14);
       ctx.stroke();
       ctx.restore();
       return;
     }
 
-    if (actorId === 'pip') {
-      // Friendly expressive dark-vinyl eyes (matching cast_pip.png)
-      const ry = eye === 'wide_nervous' ? 32 : 27;
-      const rx = eye === 'wide_nervous' ? 21 : 19;
-      ctx.fillStyle = '#201511';
+    if (dna.faceStyle === 'vinyl_friendly') {
+      // Pip: expressive dark vinyl eyes with deep iris warmth + dual specular catchlights
+      const rx = eye === 'wide_nervous' ? 44 : 40;
+      const ry = eye === 'wide_nervous' ? 68 : 58;
+      const ox = gx * 18;
+      const oy = gy * 12;
+
+      const irisG = ctx.createLinearGradient(cx, eyeY - ry, cx, eyeY + ry);
+      irisG.addColorStop(0, '#120b09');
+      irisG.addColorStop(0.65, dna.palette.eyePrimary);
+      irisG.addColorStop(1, dna.palette.eyeSecondary);
+      ctx.fillStyle = irisG;
       ctx.beginPath();
-      ctx.ellipse(cx, eyeY, rx, ry, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + ox, eyeY + oy, rx, ry, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Catchlights
+      // Upper lid crisp dark cap
+      ctx.strokeStyle = '#150d0a';
+      ctx.lineWidth = 12;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(cx + ox, eyeY + oy - 4, rx + 2, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+
+      // Dual specular catchlights
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.ellipse(cx - 6, eyeY - 10, 7, 9, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(cx + ox - 12, eyeY + oy - 22, 13, 18, -0.22, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.fillStyle = 'rgba(255, 250, 240, 0.78)';
       ctx.beginPath();
-      ctx.arc(cx + 6, eyeY + 10, 4, 0, Math.PI * 2);
+      ctx.arc(cx + ox + 12, eyeY + oy + 20, 7.5, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // Renn: crisp anime/vinyl half-lidded eyes with slate-grey iris (matching cast_renn.png)
-      const lidOffset = eye === 'half_lidded' ? -6 : eye === 'wide_nervous' ? -14 : -4;
-      const bottomY = eyeY + 22;
+      // Renn: Cinema-2D cool half-lidded anime eyes with upper-eyelid shadow & iris depth
+      const lidOffset = eye === 'half_lidded' ? -10 : eye === 'wide_nervous' ? -28 : -8;
+      const bottomY = eyeY + 46;
 
-      // Sclera clip
-      ctx.beginPath();
-      ctx.moveTo(cx - 46, eyeY + lidOffset);
-      ctx.quadraticCurveTo(cx, eyeY + lidOffset - 12, cx + 46, eyeY + lidOffset + (isRight ? -2 : 2));
-      ctx.quadraticCurveTo(cx + 38, bottomY, cx, bottomY + 3);
-      ctx.quadraticCurveTo(cx - 38, bottomY, cx - 46, eyeY + lidOffset);
-      ctx.closePath();
-      ctx.fillStyle = '#f5f2ed';
+      const buildSclera = () => {
+        ctx.beginPath();
+        ctx.moveTo(cx - 94, eyeY + lidOffset + 4);
+        ctx.quadraticCurveTo(cx, eyeY + lidOffset - 26, cx + 94, eyeY + lidOffset + (isRight ? -2 : 4));
+        ctx.quadraticCurveTo(cx + 76, bottomY, cx, bottomY + 8);
+        ctx.quadraticCurveTo(cx - 76, bottomY, cx - 94, eyeY + lidOffset + 4);
+        ctx.closePath();
+      };
+
+      buildSclera();
+      ctx.fillStyle = '#f6f2ed';
       ctx.fill();
 
       ctx.save();
+      buildSclera();
       ctx.clip();
-      // Iris
-      ctx.fillStyle = '#3b3c40';
+
+      // Soft upper-eyelid shadow cast across sclera & iris
+      const lidShadow = ctx.createLinearGradient(cx, eyeY + lidOffset - 24, cx, eyeY + lidOffset + 32);
+      lidShadow.addColorStop(0, 'rgba(38, 30, 44, 0.42)');
+      lidShadow.addColorStop(1, 'rgba(38, 30, 44, 0)');
+      ctx.fillStyle = lidShadow;
+      ctx.fillRect(cx - 104, eyeY + lidOffset - 26, 208, 60);
+
+      // Multi-stop slate-grey iris shifted by eye gaze micro-saccade
+      const ix = cx + gx * 24 + (isRight ? -4 : 4);
+      const iy = eyeY + 12 + gy * 12;
+      const irisGrad = ctx.createLinearGradient(ix, iy - 44, ix, iy + 46);
+      irisGrad.addColorStop(0, '#1e2128');
+      irisGrad.addColorStop(0.55, dna.palette.eyePrimary);
+      irisGrad.addColorStop(1, dna.palette.eyeSecondary);
+      ctx.fillStyle = irisGrad;
       ctx.beginPath();
-      ctx.ellipse(cx + (isRight ? -2 : 2), eyeY + 5, 22, 24, 0, 0, Math.PI * 2);
+      ctx.ellipse(ix, iy, 44, 48, 0, 0, Math.PI * 2);
       ctx.fill();
-      // Lower iris highlight
-      ctx.fillStyle = '#6f737c';
+
+      // Lower luminous arc inside iris
+      ctx.fillStyle = 'rgba(185, 205, 232, 0.45)';
       ctx.beginPath();
-      ctx.ellipse(cx + (isRight ? -2 : 2), eyeY + 15, 14, 10, 0, 0, Math.PI * 2);
+      ctx.ellipse(ix, iy + 26, 26, 12, 0, 0, Math.PI * 2);
       ctx.fill();
-      // Pupil
-      ctx.fillStyle = '#14151a';
+
+      // Deep pupil
+      ctx.fillStyle = '#0f1014';
       ctx.beginPath();
-      ctx.arc(cx + (isRight ? -2 : 2), eyeY + 5, 10, 0, Math.PI * 2);
+      ctx.arc(ix, iy, 19, 0, Math.PI * 2);
       ctx.fill();
-      // Catchlight
+
+      // Dual specular catchlights
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(cx - 8, eyeY - 4, 6.5, 0, Math.PI * 2);
+      ctx.ellipse(ix - 16, iy - 12, 12, 14, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(215, 238, 255, 0.85)';
+      ctx.beginPath();
+      ctx.arc(ix + 14, iy + 18, 6, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      // Upper heavy lash line
-      ctx.strokeStyle = '#181414';
-      ctx.lineWidth = 10;
+      // Heavy upper lash line with subtle tapered wing
+      ctx.strokeStyle = '#181211';
+      ctx.lineWidth = 18;
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(cx - 48, eyeY + lidOffset + 1);
-      ctx.quadraticCurveTo(cx, eyeY + lidOffset - 13, cx + 48, eyeY + lidOffset + (isRight ? -2 : 2));
+      ctx.moveTo(cx - 98, eyeY + lidOffset + 6);
+      ctx.quadraticCurveTo(cx, eyeY + lidOffset - 26, cx + 98, eyeY + lidOffset + (isRight ? -2 : 4));
       ctx.stroke();
 
-      // Soft lower lid line
-      ctx.lineWidth = 4;
+      // Delicate lower lid line
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = 'rgba(28, 20, 18, 0.78)';
       ctx.beginPath();
-      ctx.moveTo(cx - 32, bottomY);
-      ctx.quadraticCurveTo(cx, bottomY + 5, cx + 32, bottomY);
+      ctx.moveTo(cx - 64, bottomY + 1);
+      ctx.quadraticCurveTo(cx, bottomY + 10, cx + 64, bottomY + 1);
       ctx.stroke();
     }
     ctx.restore();
@@ -231,42 +380,41 @@ export function drawFaceToCanvas(
   // --- EYEBROWS ---
   const drawBrow = (cx: number, isRight: boolean) => {
     ctx.save();
-    ctx.strokeStyle = actorId === 'king' ? '#231b18' : actorId === 'pip' ? '#2a1a12' : '#2a1c15';
-    ctx.lineWidth = actorId === 'king' ? 24 : 14;
+    ctx.strokeStyle = dna.palette.brow;
+    ctx.lineWidth = dna.faceStyle === 'stern_glow' ? 46 : 26;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    const baseY = actorId === 'king' ? 182 : 176;
+    const baseY = dna.faceStyle === 'stern_glow' ? 356 : 344;
     let yIn = baseY;
     let yOut = baseY;
-
     if (brow === 'furrowed') {
-      yIn = baseY + 18;
-      yOut = baseY - 10;
+      yIn = baseY + 34;
+      yOut = baseY - 22;
     } else if (brow === 'worried') {
-      yIn = baseY - 14;
-      yOut = baseY + 12;
+      yIn = baseY - 28;
+      yOut = baseY + 24;
     } else if (brow === 'raised') {
-      yIn = baseY - 16;
-      yOut = baseY - 14;
+      yIn = baseY - 34;
+      yOut = baseY - 28;
     } else if (brow === 'skeptical') {
       if (isRight) {
-        yIn = baseY - 14;
-        yOut = baseY - 18;
+        yIn = baseY - 28;
+        yOut = baseY - 38;
       } else {
-        yIn = baseY + 6;
-        yOut = baseY + 2;
+        yIn = baseY + 12;
+        yOut = baseY + 4;
       }
     }
 
-    const xLeft = cx - 44;
-    const xRight = cx + 44;
+    const xL = cx - 88;
+    const xR = cx + 88;
     const yL = isRight ? yIn : yOut;
     const yR = isRight ? yOut : yIn;
 
     ctx.beginPath();
-    ctx.moveTo(xLeft, yL);
-    ctx.quadraticCurveTo(cx, (yL + yR) * 0.5 - 6, xRight, yR);
+    ctx.moveTo(xL, yL);
+    ctx.quadraticCurveTo(cx, (yL + yR) * 0.5 - 12, xR, yR);
     ctx.stroke();
     ctx.restore();
   };
@@ -274,31 +422,31 @@ export function drawFaceToCanvas(
   drawBrow(leftX, false);
   drawBrow(rightX, true);
 
-  // --- MOUTH ---
-  const mY = actorId === 'king' ? 356 : 362;
+  // --- MOUTH (Rhubarb cues A–H, X, smirk_half) ---
+  const mY = dna.faceStyle === 'stern_glow' ? 682 : 716;
   ctx.save();
-  ctx.strokeStyle = '#1b1210';
-  ctx.lineWidth = 8;
+  ctx.strokeStyle = '#1b110f';
+  ctx.lineWidth = 14;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
   const drawOpenMouth = (w: number, h: number, roundness: number) => {
     ctx.beginPath();
-    ctx.moveTo(256 - w, mY - 2);
-    ctx.quadraticCurveTo(256, mY - h * roundness, 256 + w, mY - 2);
-    ctx.quadraticCurveTo(256, mY + h, 256 - w, mY - 2);
+    ctx.moveTo(512 - w, mY - 4);
+    ctx.quadraticCurveTo(512, mY - h * roundness, 512 + w, mY - 4);
+    ctx.quadraticCurveTo(512, mY + h, 512 - w, mY - 4);
     ctx.closePath();
-    ctx.fillStyle = '#3d1518';
+    ctx.fillStyle = '#3b1318';
     ctx.fill();
     ctx.save();
     ctx.clip();
-    // Subtle teeth bar at top
-    ctx.fillStyle = '#f5f1ea';
-    ctx.fillRect(256 - w, mY - h, w * 2, Math.max(8, h * 0.42));
-    // Tongue hint
-    ctx.fillStyle = '#b95858';
+    // Clean upper teeth highlight
+    ctx.fillStyle = '#f6f1ea';
+    ctx.fillRect(512 - w, mY - h, w * 2, Math.max(16, h * 0.44));
+    // Soft tongue arc
+    ctx.fillStyle = '#ba5959';
     ctx.beginPath();
-    ctx.ellipse(256, mY + h * 0.55, w * 0.65, h * 0.45, 0, 0, Math.PI * 2);
+    ctx.ellipse(512, mY + h * 0.58, w * 0.65, h * 0.45, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
     ctx.stroke();
@@ -307,91 +455,89 @@ export function drawFaceToCanvas(
   switch (mouth) {
     case 'smirk_half':
       ctx.beginPath();
-      ctx.moveTo(208, mY + 4);
-      ctx.quadraticCurveTo(266, mY + 12, 308, mY - 16);
+      ctx.moveTo(416, mY + 6);
+      ctx.quadraticCurveTo(532, mY + 26, 618, mY - 34);
       ctx.stroke();
-      // Tiny smirk corner crease
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 8;
       ctx.beginPath();
-      ctx.moveTo(304, mY - 24);
-      ctx.quadraticCurveTo(314, mY - 16, 308, mY - 8);
+      ctx.moveTo(612, mY - 52);
+      ctx.quadraticCurveTo(632, mY - 34, 618, mY - 16);
       ctx.stroke();
       break;
-    case 'A': // Closed pressed lips (M, B, P)
-      ctx.lineWidth = 9;
+    case 'A':
+      ctx.lineWidth = 16;
       ctx.beginPath();
-      ctx.moveTo(212, mY + 2);
-      ctx.quadraticCurveTo(256, mY + 6, 300, mY + 2);
+      ctx.moveTo(424, mY + 4);
+      ctx.quadraticCurveTo(512, mY + 12, 600, mY + 4);
       ctx.stroke();
       break;
-    case 'B': // Slightly open teeth
-      drawOpenMouth(42, 16, 0.25);
+    case 'B':
+      drawOpenMouth(78, 30, 0.25);
       break;
-    case 'C': // Mid open vowel
-      drawOpenMouth(44, 28, 0.35);
+    case 'C':
+      drawOpenMouth(82, 50, 0.35);
       break;
-    case 'D': // Wide open shout/vowel
-      drawOpenMouth(52, 42, 0.4);
+    case 'D':
+      drawOpenMouth(96, 74, 0.4);
       break;
-    case 'E': // Rounded medium vowel
-      drawOpenMouth(30, 32, 0.7);
+    case 'E':
+      drawOpenMouth(56, 56, 0.72);
       break;
-    case 'F': // Small puckered O/W
-      drawOpenMouth(20, 22, 0.85);
+    case 'F':
+      drawOpenMouth(38, 40, 0.85);
       break;
-    case 'G': // F/V bite
-      drawOpenMouth(36, 12, 0.15);
+    case 'G':
+      drawOpenMouth(68, 22, 0.16);
       break;
-    case 'H': // Wide open L
-      drawOpenMouth(46, 32, 0.4);
+    case 'H':
+      drawOpenMouth(86, 58, 0.4);
       break;
     case 'X':
     default:
-      if (actorId === 'pip') {
+      if (dna.faceStyle === 'vinyl_friendly') {
         ctx.beginPath();
-        ctx.moveTo(218, mY - 2);
-        ctx.quadraticCurveTo(260, mY + 16, 294, mY - 6);
+        ctx.moveTo(436, mY - 2);
+        ctx.quadraticCurveTo(520, mY + 34, 590, mY - 12);
         ctx.stroke();
-      } else if (actorId === 'king') {
-        // Stern downward frown
-        ctx.lineWidth = 10;
+      } else if (dna.faceStyle === 'stern_glow') {
+        ctx.lineWidth = 18;
         ctx.beginPath();
-        ctx.moveTo(202, mY + 10);
-        ctx.quadraticCurveTo(256, mY - 12, 310, mY + 10);
+        ctx.moveTo(404, mY + 18);
+        ctx.quadraticCurveTo(512, mY - 22, 620, mY + 18);
         ctx.stroke();
       } else {
-        // Renn cool deadpan flat line
         ctx.beginPath();
-        ctx.moveTo(212, mY + 2);
-        ctx.quadraticCurveTo(256, mY - 1, 300, mY + 2);
+        ctx.moveTo(424, mY + 4);
+        ctx.quadraticCurveTo(512, mY - 2, 600, mY + 4);
         ctx.stroke();
       }
       break;
   }
   ctx.restore();
 
-  // Subtle lower lip shadow
-  if (actorId !== 'king') {
+  // Subtle lower-lip ambient shadow
+  if (dna.faceStyle !== 'stern_glow') {
     ctx.save();
-    ctx.fillStyle = actorId === 'pip' ? 'rgba(65, 32, 18, 0.18)' : 'rgba(130, 82, 68, 0.18)';
+    ctx.fillStyle = dna.faceStyle === 'vinyl_friendly' ? 'rgba(65, 32, 18, 0.22)' : 'rgba(130, 78, 62, 0.20)';
     ctx.beginPath();
-    ctx.ellipse(256, mY + 22, 18, 5, 0, 0, Math.PI * 2);
+    ctx.ellipse(512, mY + 44, 38, 10, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
 }
 
-export function createFaceCanvasTexture(): {
+export function createFaceCanvasTextureV2(): {
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;
   texture: THREE.CanvasTexture;
 } {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
+  canvas.width = 1024;
+  canvas.height = 1024;
   const ctx = canvas.getContext('2d')!;
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
   texture.needsUpdate = true;
   return {canvas, ctx, texture};
 }
