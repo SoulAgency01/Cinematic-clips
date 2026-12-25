@@ -1,0 +1,17 @@
+{
+  "id": "energy_gauntlets",
+  "name": "Aegis Rune Gauntlets",
+  "kind": "gauntlets",
+  "bladeLength": 0.26,
+  "bladeWidth": 0.28,
+  "handleLength": 0.20,
+  "guardStyle": "rune_knuckle",
+  "primaryHex": "#242c3b",
+  "edgeHex": "#9eeaff",
+  "accentHex": "#c9a452",
+  "socket": "handSocketR",
+  "holsterSocket": "hipScabbard",
+  "defaultElement": "lightning_cyan",
+  "twoHanded": false,
+  "offhandMesh": true
+}

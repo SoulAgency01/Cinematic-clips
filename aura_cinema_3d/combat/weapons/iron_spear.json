@@ -1,0 +1,17 @@
+{
+  "id": "iron_spear",
+  "name": "Solar Vanguard Spear",
+  "kind": "spear",
+  "bladeLength": 0.58,
+  "bladeWidth": 0.14,
+  "handleLength": 1.85,
+  "guardStyle": "collar_lug",
+  "primaryHex": "#3b2c20",
+  "edgeHex": "#dcd6c8",
+  "accentHex": "#d8aa48",
+  "socket": "handSocketR",
+  "holsterSocket": "backSocket",
+  "defaultElement": "solar_gold",
+  "twoHanded": true,
+  "offhandMesh": false
+}

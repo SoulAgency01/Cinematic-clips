@@ -15,6 +15,21 @@ import {
 import {Aura3DTestComp} from '../aura_cinema_3d/Aura3DTestComp';
 import {Wave2AWorldShowcase} from '../aura_cinema_3d/projects/wave2a_showcase/Wave2AWorldShowcase';
 import {BiomeTurntablePreview} from '../aura_cinema_3d/world/BiomeStudio';
+import {Wave2BCombatShowcase} from '../aura_cinema_3d/projects/wave2b_combat_showcase/Wave2BCombatShowcase';
+import {CombatMovePreview} from '../aura_cinema_3d/combat/CombatStudio';
+import type {CombatMovePreviewProps} from '../aura_cinema_3d/combat/types';
+
+const CombatMovePreviewEntry: React.FC<Partial<CombatMovePreviewProps>> = (props) => (
+  <CombatMovePreview
+    move={props.move ?? 'sword_m1_4hit'}
+    weapon={props.weapon}
+    element={props.element}
+    impactStyle={props.impactStyle}
+    biomeId={props.biomeId}
+    characterId={props.characterId}
+    qualityProfile={props.qualityProfile}
+  />
+);
 
 const defaultEpisode = ep01EpisodeJson as EpisodeData;
 const defaultAuraEpisode = defaultAuraJson as unknown as AuraEpisodeData;
@@ -188,6 +203,38 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{biomeId: 'grand_arena', quality: 'studio_laptop' as const}}
+      />
+
+      <Composition
+        id="Wave2BCombatShowcase"
+        component={Wave2BCombatShowcase}
+        durationInFrames={420}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          qualityProfile: 'studio_laptop' as const,
+          debugZoomTarget: 'none' as const,
+          muteAudio: false,
+        }}
+      />
+
+      <Composition
+        id="CombatMovePreview"
+        component={CombatMovePreviewEntry}
+        durationInFrames={90}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          move: 'sword_m1_4hit' as const,
+          weapon: 'katana_azure' as const,
+          element: 'lightning_cyan' as const,
+          impactStyle: 'electric_cyan_void' as const,
+          biomeId: 'grand_arena',
+          characterId: 'renn',
+          qualityProfile: 'studio_laptop' as const,
+        }}
       />
     </>
   );

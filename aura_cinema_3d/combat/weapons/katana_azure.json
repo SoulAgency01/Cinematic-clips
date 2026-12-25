@@ -1,0 +1,17 @@
+{
+  "id": "katana_azure",
+  "name": "Azure Edge Katana",
+  "kind": "katana",
+  "bladeLength": 1.55,
+  "bladeWidth": 0.065,
+  "handleLength": 0.42,
+  "guardStyle": "tsuba_round",
+  "primaryHex": "#26364d",
+  "edgeHex": "#cfe8ff",
+  "accentHex": "#d8aa48",
+  "socket": "handSocketR",
+  "holsterSocket": "hipScabbard",
+  "defaultElement": "lightning_cyan",
+  "twoHanded": false,
+  "offhandMesh": false
+}

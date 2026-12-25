@@ -9,7 +9,8 @@
     "render": "npx remotion render",
     "qa:ep00": "python scripts/qa_contact_sheet.py episodes/ep00_test",
     "typecheck": "npx tsc --noEmit",
-    "forge-biome": "npx tsx aura_cinema_3d/scripts/forge_biome.ts"
+    "forge-biome": "npx tsx aura_cinema_3d/scripts/forge_biome.ts",
+    "forge-combat": "tsx aura_cinema_3d/scripts/forge_combat.ts"
   },
   "dependencies": {
     "@react-three/drei": "^9.120.4",

@@ -1,0 +1,17 @@
+{
+  "id": "royal_greatsword",
+  "name": "Crimson Sovereign Greatsword",
+  "kind": "greatsword",
+  "bladeLength": 1.95,
+  "bladeWidth": 0.24,
+  "handleLength": 0.56,
+  "guardStyle": "winged_cross",
+  "primaryHex": "#2e242a",
+  "edgeHex": "#e6d8cc",
+  "accentHex": "#dbb04a",
+  "socket": "handSocketR",
+  "holsterSocket": "backSocket",
+  "defaultElement": "crimson_flame",
+  "twoHanded": true,
+  "offhandMesh": false
+}

@@ -126,9 +126,11 @@ export const GROUND_REFLECTION_SHADER = {
     }
 
     // Returns vec4(albedoMask, seamMask, height, microRoughness)
+    // Single exit variable avoids ANGLE/HLSL warning X4000 on f_evaluateSurface.
     vec4 evaluateSurface(vec2 xz) {
       float scale = max(0.25, uFbmScale);
       vec2 p = xz * scale;
+      vec4 result = vec4(0.0, 0.0, 0.5, 0.7);
 
       if (uSurfaceType == 0) {
         // Staggered medieval cobblestone with rounded domes & damp mortar seams
@@ -149,10 +151,8 @@ export const GROUND_REFLECTION_SHADER = {
         float grain = auraFbm2D(p * 5.2 + jitter * 11.0);
         float albedoMix = clamp(0.18 + jitter * 0.52 + grain * 0.28 - mortar * 0.45, 0.0, 1.0);
         float rough = clamp(0.68 + grain * 0.22 + mortar * 0.16 - dome * 0.08, 0.25, 0.96);
-        return vec4(albedoMix, clamp(mortar + crack, 0.0, 1.0), dome * (0.75 + grain * 0.25) - crack * 0.35, rough);
-      }
-
-      if (uSurfaceType == 1) {
+        result = vec4(albedoMix, clamp(mortar + crack, 0.0, 1.0), dome * (0.75 + grain * 0.25) - crack * 0.35, rough);
+      } else if (uSurfaceType == 1) {
         // Luxury veined Academy marble flagstones with hairline brass/dark seams
         vec2 mp = p * 0.52;
         vec2 f = fract(mp);
@@ -167,10 +167,8 @@ export const GROUND_REFLECTION_SHADER = {
         float totalVein = clamp(vein * 0.85 + subVein, 0.0, 1.0);
         float crack = (1.0 - smoothstep(0.008, 0.028, auraVoronoiEdge(p * 1.6).x)) * uCrackIntensity * 0.25;
         float rough = clamp(0.18 + totalVein * 0.16 + seam * 0.42 + crack * 0.3, 0.08, 0.72);
-        return vec4(clamp(0.15 + totalVein * 0.78 + tileId * 0.08, 0.0, 1.0), clamp(seam * 0.85 + crack, 0.0, 1.0), 0.9 - seam * 0.22 - totalVein * 0.05, rough);
-      }
-
-      if (uSurfaceType == 2) {
+        result = vec4(clamp(0.15 + totalVein * 0.78 + tileId * 0.08, 0.0, 1.0), clamp(seam * 0.85 + crack, 0.0, 1.0), 0.9 - seam * 0.22 - totalVein * 0.05, rough);
+      } else if (uSurfaceType == 2) {
         // Radial colosseum arena slabs with concentric battle rings & cracked masonry
         float r = length(xz) * max(0.3, scale * 0.42);
         float ang = atan(xz.y, xz.x + 0.00001);
@@ -190,10 +188,8 @@ export const GROUND_REFLECTION_SHADER = {
         float slabId = auraHash21(vec2(ringIdx, floor((ang + 3.14159) * spokes * 0.159)));
         float seam = clamp(max(ringSeam, spokeSeam) * 0.9 + crack, 0.0, 1.0);
         float rough = clamp(0.58 + grain * 0.24 + seam * 0.22 - radialEmblem * 0.25, 0.22, 0.95);
-        return vec4(clamp(0.22 + slabId * 0.35 + grain * 0.30 + radialEmblem * 0.25, 0.0, 1.0), seam, 0.72 + grain * 0.2 - seam * 0.38, rough);
-      }
-
-      if (uSurfaceType == 3) {
+        result = vec4(clamp(0.22 + slabId * 0.35 + grain * 0.30 + radialEmblem * 0.25, 0.0, 1.0), seam, 0.72 + grain * 0.2 - seam * 0.38, rough);
+      } else if (uSurfaceType == 3) {
         // Jagged volcanic obsidian rock facets with glassy highlights & deep fractures
         vec2 warp = vec2(auraFbm2D(p * 0.8), auraFbm2D(p * 0.8 - 5.1)) - 0.5;
         vec2 ov = auraVoronoiEdge(p * 1.35 + warp * 0.32);
@@ -203,16 +199,18 @@ export const GROUND_REFLECTION_SHADER = {
         float grain = auraFbm2D(p * 4.5 + ov.y * 7.0);
         float facet = clamp(ov.y * 0.65 + grain * 0.35, 0.0, 1.0);
         float rough = clamp(0.22 + fissure * 0.62 + grain * 0.18, 0.10, 0.90);
-        return vec4(facet, clamp(fissure + micro, 0.0, 1.0), clamp(0.85 - fissure * 0.65 + ov.y * 0.15, 0.0, 1.0), rough);
+        result = vec4(facet, clamp(fissure + micro, 0.0, 1.0), clamp(0.85 - fissure * 0.65 + ov.y * 0.15, 0.0, 1.0), rough);
+      } else {
+        // Mossy forest earth with velvety moss cushions & sunken damp soil
+        vec2 warp = vec2(auraFbm2D(p * 0.5), auraFbm2D(p * 0.5 + 8.4)) - 0.5;
+        float mossPatch = smoothstep(0.36, 0.68, auraFbm2D(p * 0.85 + warp * 0.55));
+        float pebble = 1.0 - smoothstep(0.03, 0.11, auraVoronoiEdge(p * 2.8).x);
+        float grain = auraFbm2D(p * 5.6);
+        float rough = clamp(0.76 + mossPatch * 0.18 - (1.0 - mossPatch) * 0.16, 0.35, 0.96);
+        result = vec4(clamp(mossPatch * 0.72 + grain * 0.28, 0.0, 1.0), clamp(pebble * 0.25 * uCrackIntensity, 0.0, 1.0), 0.45 + mossPatch * 0.38 + grain * 0.14, rough);
       }
 
-      // Mossy forest earth with velvety moss cushions & sunken damp soil
-      vec2 warp = vec2(auraFbm2D(p * 0.5), auraFbm2D(p * 0.5 + 8.4)) - 0.5;
-      float mossPatch = smoothstep(0.36, 0.68, auraFbm2D(p * 0.85 + warp * 0.55));
-      float pebble = 1.0 - smoothstep(0.03, 0.11, auraVoronoiEdge(p * 2.8).x);
-      float grain = auraFbm2D(p * 5.6);
-      float rough = clamp(0.76 + mossPatch * 0.18 - (1.0 - mossPatch) * 0.16, 0.35, 0.96);
-      return vec4(clamp(mossPatch * 0.72 + grain * 0.28, 0.0, 1.0), clamp(pebble * 0.25 * uCrackIntensity, 0.0, 1.0), 0.45 + mossPatch * 0.38 + grain * 0.14, rough);
+      return result;
     }
 
     void main() {
