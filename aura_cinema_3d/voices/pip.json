@@ -1,0 +1,43 @@
+{
+  "characterId": "pip",
+  "displayName": "Pip",
+  "archetype": "Warm Upbeat Sidekick Baker",
+  "voiceDesignPrompt": "Young friendly male baker in his late teens, bright warm mid-tenor voice, expressive upbeat conversational inflection, quick energetic rhythm, natural smile in tone, clean close-mic recording.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/pip_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": {
+    "exaggeration": 0.64,
+    "cfgWeight": 0.45,
+    "temperature": 0.78,
+    "seed": 4202
+  },
+  "qwen3Tts": {
+    "instruct": "Speak brightly and enthusiastically with natural comedic energy.",
+    "pace": 1.08
+  },
+  "voiceStudioLocal": {
+    "model": "chatterbox",
+    "voice": "pip",
+    "speed": 1.08
+  },
+  "localFallback": {
+    "voiceId": "am_puck",
+    "edgeTtsVoice": "en-US-BrianMultilingualNeural",
+    "edgeRate": "+8%",
+    "edgePitch": "+14Hz",
+    "speed": 1.08,
+    "pitchSemitones": 1.8,
+    "formantShift": 1.06,
+    "pan": 0.24
+  },
+  "acousticChain": {
+    "highpassHz": 115,
+    "lowShelfDb": -0.5,
+    "lowShelfHz": 140,
+    "presenceDb": 3.2,
+    "presenceHz": 3800,
+    "reverbMix": 0.06,
+    "reverbDecayMs": 180,
+    "compressorRatio": 2.8
+  }
+}

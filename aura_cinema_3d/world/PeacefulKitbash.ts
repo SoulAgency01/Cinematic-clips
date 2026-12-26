@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {WorldFrameState} from './types';
 import {getWeatheringMaterial} from './WeatheringMaterial';
+import {createFoliageTexture} from './premium/AlphaCutFoliage';
 
 const el = (
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -53,7 +54,9 @@ export const MarketAwningStructure: React.FC<{
           },
           el('meshStandardMaterial', {
             color: idx % 2 === 0 ? stripeA : stripeB,
-            roughness: 0.86,
+            emissive: idx % 2 === 0 ? stripeA : stripeB,
+            emissiveIntensity: 0.14,
+            roughness: 0.82,
           }),
         );
       }),
@@ -114,32 +117,29 @@ export const StoneBridgeStructure: React.FC<{
     railGeo.dispose();
   }, [stoneMat, trimMat, railGeo]);
 
-  const shimmer = 0.08 + 0.03 * Math.sin(frameState.time * 1.8);
   const deckSpan = Math.max(4.5, width);
   const segCount = 7;
 
   return el(
     'group',
     null,
-    el(
-      'mesh',
-      {position: [0, 0.014, 0], rotation: [-Math.PI / 2, 0, 0], receiveShadow: true},
-      el('planeGeometry', {args: [deckSpan * 2.4, depth * 1.45]}),
-      el('meshStandardMaterial', {
-        color: '#2e6c7c',
-        roughness: 0.12,
-        metalness: 0.22,
-        transparent: true,
-        opacity: 0.86,
-        emissive: '#173e4c',
-        emissiveIntensity: shimmer,
+    // Stone masonry piers grounding the bridge cleanly into the planar mirror creek below
+    [-deckSpan * 0.36, deckSpan * 0.36].map((px, pi) =>
+      el('mesh', {
+        key: `pier_${pi}`,
+        position: [px, 0.18, 0],
+        scale: [0.68, 0.72, depth * 1.06],
+        geometry: railGeo,
+        material: stoneMat,
+        castShadow: true,
+        receiveShadow: true,
       }),
     ),
     Array.from({length: segCount}, (_, idx) => {
       const u = (idx / (segCount - 1)) * 2 - 1;
       const archY = Math.cos(u * Math.PI * 0.5) * 0.76 + 0.22;
       const pitchZ = Math.sin(u * Math.PI * 0.5) * -0.22;
-      const segW = (deckSpan / segCount) * 1.06;
+      const segW = (deckSpan / segCount) * 1.24;
       return el(
         'group',
         {key: idx, position: [u * deckSpan * 0.5, archY, 0], rotation: [0, 0, pitchZ]},
@@ -203,21 +203,45 @@ export const WillowTreeStructure: React.FC<{
   seed: number;
 }> = ({height, width, trunkHex, foliageHex, frameState, seed}) => {
   const barkMat = useMemo(
-    () => getWeatheringMaterial('darkTimber', {colorHex: trunkHex, roughness: 0.88, grimeHeight: 1.1, grimeStrength: 0.32}),
+    () => getWeatheringMaterial('darkTimber', {colorHex: trunkHex, roughness: 0.88, grimeHeight: 1.1, grimeStrength: 0.35}),
     [trunkHex],
   );
-  useEffect(() => () => barkMat.dispose(), [barkMat]);
-
+  const isBlossom = foliageHex.toLowerCase().includes('f2b') || foliageHex.toLowerCase().includes('f4a') || foliageHex.toLowerCase().includes('ffa');
+  const frondTex = useMemo(
+    () => createFoliageTexture(isBlossom ? 'blossom' : 'willow', Math.round(seed * 100) + 77),
+    [isBlossom, seed],
+  );
   const foliageCol = useMemo(() => new THREE.Color(foliageHex), [foliageHex]);
-  const foliageLight = useMemo(() => foliageCol.clone().lerp(new THREE.Color('#fff1f5'), 0.24), [foliageCol]);
-  const sway = Math.sin(frameState.time * 1.35 + seed) * 0.055;
-  const frondSway = Math.cos(frameState.time * 1.85 + seed * 1.4) * 0.075;
+  const tintCol = useMemo(
+    () => new THREE.Color('#ffffff').lerp(foliageCol, isBlossom ? 0.35 : 0.28),
+    [foliageCol, isBlossom],
+  );
 
-  const crownCenters: Array<[number, number, number, number]> = [
-    [0, height * 0.78, 0, width * 0.72],
-    [-width * 0.42, height * 0.68, width * 0.22, width * 0.55],
-    [width * 0.44, height * 0.70, -width * 0.18, width * 0.52],
-    [width * 0.12, height * 0.85, width * 0.34, width * 0.46],
+  useEffect(() => () => {
+    barkMat.dispose();
+    frondTex.dispose();
+  }, [barkMat, frondTex]);
+
+  const sway = Math.sin(frameState.time * 1.25 + seed) * 0.045;
+  const frondSway = Math.cos(frameState.time * 1.7 + seed * 1.4) * 0.065;
+
+  // Sculpted gnarled branching trunk + secondary limbs (ZERO green blob spheres!)
+  const branchAngles: Array<[number, number, number, number, number]> = [
+    [-width * 0.32, height * 0.56, 0.14, 0.52, 0.15],
+    [width * 0.34, height * 0.58, -0.10, -0.48, -0.12],
+    [0.06, height * 0.62, width * 0.24, 0.18, 0.44],
+    [-0.08, height * 0.60, -width * 0.26, -0.12, -0.46],
+  ];
+
+  // Crossed alpha-cut leaf frond / blossom sprig cards fanning in 360°
+  const cardRings: Array<[number, number, number, number, number, number]> = [
+    [0, height * 0.72, 0, 0, 0, width * 1.65],
+    [0, height * 0.72, 0, Math.PI / 3, 0.12, width * 1.6],
+    [0, height * 0.72, 0, (2 * Math.PI) / 3, -0.1, width * 1.6],
+    [-width * 0.52, height * 0.58, width * 0.22, 0.4, 0.18, width * 1.25],
+    [width * 0.54, height * 0.58, -width * 0.18, -0.4, -0.18, width * 1.25],
+    [0.14, height * 0.62, width * 0.50, 1.35, 0.15, width * 1.22],
+    [-0.14, height * 0.60, -width * 0.48, -1.35, -0.14, width * 1.22],
   ];
 
   return el(
@@ -226,56 +250,50 @@ export const WillowTreeStructure: React.FC<{
     el(
       'mesh',
       {
-        position: [0, height * 0.32, 0],
+        position: [0, height * 0.34, 0],
         rotation: [0.05, 0, 0.08],
         material: barkMat,
         castShadow: true,
         receiveShadow: true,
       },
-      el('cylinderGeometry', {args: [width * 0.11, width * 0.19, height * 0.68, 10]}),
+      el('cylinderGeometry', {args: [width * 0.09, width * 0.18, height * 0.72, 10]}),
     ),
-    el(
-      'mesh',
-      {
-        position: [width * 0.22, height * 0.54, 0.12],
-        rotation: [0.12, 0, -0.45],
-        material: barkMat,
-        castShadow: true,
-      },
-      el('cylinderGeometry', {args: [width * 0.06, width * 0.10, height * 0.36, 8]}),
+    branchAngles.map(([bx, by, bz, rz, rx], bi) =>
+      el(
+        'mesh',
+        {
+          key: `limb_${bi}`,
+          position: [bx * 0.55, by, bz * 0.55],
+          rotation: [rx, bi * 0.6, rz],
+          material: barkMat,
+          castShadow: true,
+        },
+        el('cylinderGeometry', {args: [width * 0.032, width * 0.072, height * 0.38, 7]}),
+      ),
     ),
     el(
       'group',
-      {rotation: [sway * 0.4, 0, sway]},
-      crownCenters.map(([cx, cy, cz, cr], idx) =>
+      {rotation: [sway * 0.35, 0, sway]},
+      cardRings.map(([cx, cy, cz, ry, rz, cw], idx) =>
         el(
           'mesh',
-          {key: idx, position: [cx, cy, cz], scale: [1.15, 0.78, 1.05], castShadow: true},
-          el('icosahedronGeometry', {args: [cr, 1]}),
+          {
+            key: `card_${idx}`,
+            position: [cx, cy, cz],
+            rotation: [frondSway * (idx % 2 === 0 ? 0.5 : -0.4), ry, rz + frondSway * 0.5],
+          },
+          el('planeGeometry', {args: [cw, height * (isBlossom ? 0.54 : 0.66)]}),
           el('meshStandardMaterial', {
-            color: idx % 2 === 0 ? foliageCol : foliageLight,
-            roughness: 0.9,
+            map: frondTex,
+            color: tintCol,
+            alphaTest: 0.40,
+            side: THREE.DoubleSide,
+            roughness: 0.78,
+            emissive: isBlossom ? '#ffd4df' : '#557d3e',
+            emissiveIntensity: isBlossom ? 0.22 : 0.12,
           }),
         ),
       ),
-      [0, 1, 2, 3, 4, 5].map((fIdx) => {
-        const ang = (fIdx / 6) * Math.PI * 2 + seed;
-        const rad = width * 0.58;
-        return el(
-          'mesh',
-          {
-            key: `frond_${fIdx}`,
-            position: [Math.cos(ang) * rad, height * 0.46, Math.sin(ang) * rad],
-            rotation: [frondSway * (fIdx % 2 === 0 ? 1 : -0.8), ang, frondSway],
-            castShadow: true,
-          },
-          el('cylinderGeometry', {args: [0.065, 0.025, height * 0.36, 6]}),
-          el('meshStandardMaterial', {
-            color: fIdx % 2 === 0 ? foliageLight : foliageCol,
-            roughness: 0.88,
-          }),
-        );
-      }),
     ),
   );
 };
@@ -380,8 +398,8 @@ export const LanternStringStructure: React.FC<{
           el('meshStandardMaterial', {
             color: '#fff4d8',
             emissive: glowHex,
-            emissiveIntensity: 1.65,
-            roughness: 0.38,
+            emissiveIntensity: 2.25,
+            roughness: 0.30,
           }),
         ),
         el('mesh', {position: [0, -0.30, 0], scale: [0.14, 0.03, 0.14], material: cordMat}, el('boxGeometry')),
@@ -395,11 +413,13 @@ export const FlowerBoxStructure: React.FC<{trimHex: string; variant: number}> = 
     () => getWeatheringMaterial('darkTimber', {colorHex: trimHex, roughness: 0.82, grimeHeight: 0.35, grimeStrength: 0.24}),
     [trimHex],
   );
+  const ivyTex = useMemo(() => createFoliageTexture('ivy', 410 + variant * 17), [variant]);
   const boxGeo = useMemo(() => new RoundedBoxGeometry(1, 1, 1, 3, 0.03), []);
   useEffect(() => () => {
     woodMat.dispose();
+    ivyTex.dispose();
     boxGeo.dispose();
-  }, [woodMat, boxGeo]);
+  }, [woodMat, ivyTex, boxGeo]);
 
   const bloomCols = ['#f492b4', '#ffe17a', '#c9a0ff', '#ff9d76'];
   const colA = bloomCols[variant % bloomCols.length];
@@ -411,16 +431,32 @@ export const FlowerBoxStructure: React.FC<{trimHex: string; variant: number}> = 
     el('mesh', {position: [0, 0.22, 0], scale: [1.18, 0.44, 0.48], geometry: boxGeo, material: woodMat, castShadow: true, receiveShadow: true}),
     el(
       'mesh',
-      {position: [0, 0.46, 0], scale: [1.1, 0.18, 0.42]},
+      {position: [0, 0.44, 0], scale: [1.1, 0.14, 0.42]},
       el('boxGeometry'),
-      el('meshStandardMaterial', {color: '#437039', roughness: 0.92}),
+      el('meshStandardMaterial', {color: '#3c6131', roughness: 0.94}),
     ),
-    [-0.36, -0.12, 0.14, 0.38].map((fx, idx) =>
+    // Alpha-cut trailing ivy vine cards spilling cleanly over planter edges
+    el(
+      'mesh',
+      {position: [0, 0.30, 0.27], rotation: [0.18, 0, 0]},
+      el('planeGeometry', {args: [1.12, 0.56]}),
+      el('meshStandardMaterial', {map: ivyTex, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.8}),
+    ),
+    [-0.38, -0.14, 0.12, 0.36].map((fx, idx) =>
       el(
-        'mesh',
-        {key: idx, position: [fx, 0.58 + (idx % 2) * 0.04, (idx % 2 === 0 ? 0.06 : -0.06)], castShadow: true},
-        el('dodecahedronGeometry', {args: [0.11]}),
-        el('meshStandardMaterial', {color: idx % 2 === 0 ? colA : colB, roughness: 0.72}),
+        'group',
+        {key: idx, position: [fx, 0.56 + (idx % 2) * 0.05, idx % 2 === 0 ? 0.07 : -0.05]},
+        el(
+          'mesh',
+          {rotation: [0, idx * 0.8, 0.2], castShadow: true},
+          el('coneGeometry', {args: [0.065, 0.24, 6]}),
+          el('meshStandardMaterial', {
+            color: idx % 2 === 0 ? colA : colB,
+            emissive: idx % 2 === 0 ? colA : colB,
+            emissiveIntensity: 0.16,
+            roughness: 0.65,
+          }),
+        ),
       ),
     ),
   );

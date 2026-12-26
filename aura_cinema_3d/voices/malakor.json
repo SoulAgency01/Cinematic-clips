@@ -1,0 +1,43 @@
+{
+  "characterId": "malakor",
+  "displayName": "Malakor",
+  "archetype": "Abyssal Demon Sovereign",
+  "voiceDesignPrompt": "Ancient imposing dark lord, deep cavernous resonant bass voice with razor-sharp aristocratic menace, icy unhurried cadence, subtle gravelly overtone.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/malakor_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": {
+    "exaggeration": 0.78,
+    "cfgWeight": 0.65,
+    "temperature": 0.62,
+    "seed": 4505
+  },
+  "qwen3Tts": {
+    "instruct": "Speak with icy, cavernous menace and deliberate unhurried arrogance.",
+    "pace": 0.84
+  },
+  "voiceStudioLocal": {
+    "model": "chatterbox",
+    "voice": "malakor",
+    "speed": 0.84
+  },
+  "localFallback": {
+    "voiceId": "bm_fable",
+    "edgeTtsVoice": "en-US-GuyNeural",
+    "edgeRate": "-14%",
+    "edgePitch": "-24Hz",
+    "speed": 0.84,
+    "pitchSemitones": -4.2,
+    "formantShift": 0.86,
+    "pan": 0.18
+  },
+  "acousticChain": {
+    "highpassHz": 54,
+    "lowShelfDb": 5.5,
+    "lowShelfHz": 72,
+    "presenceDb": 2.8,
+    "presenceHz": 2200,
+    "reverbMix": 0.22,
+    "reverbDecayMs": 580,
+    "compressorRatio": 4.0
+  }
+}

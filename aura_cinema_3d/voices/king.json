@@ -1,0 +1,43 @@
+{
+  "characterId": "king",
+  "displayName": "King",
+  "archetype": "Commanding Theatrical Royal Bass",
+  "voiceDesignPrompt": "Mature regal monarch in his fifties, booming gravelly royal bass-baritone voice, commanding theatrical authority with effortless gravitas, deliberate slow cadence, subtle resonant chest warmth.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/king_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": {
+    "exaggeration": 0.82,
+    "cfgWeight": 0.62,
+    "temperature": 0.64,
+    "seed": 4303
+  },
+  "qwen3Tts": {
+    "instruct": "Speak with booming theatrical authority and deliberate royal poise.",
+    "pace": 0.86
+  },
+  "voiceStudioLocal": {
+    "model": "chatterbox",
+    "voice": "king",
+    "speed": 0.86
+  },
+  "localFallback": {
+    "voiceId": "bm_george",
+    "edgeTtsVoice": "en-GB-RyanNeural",
+    "edgeRate": "-10%",
+    "edgePitch": "-18Hz",
+    "speed": 0.86,
+    "pitchSemitones": -3.1,
+    "formantShift": 0.90,
+    "pan": 0.08
+  },
+  "acousticChain": {
+    "highpassHz": 62,
+    "lowShelfDb": 4.5,
+    "lowShelfHz": 80,
+    "presenceDb": 2.2,
+    "presenceHz": 2400,
+    "reverbMix": 0.14,
+    "reverbDecayMs": 420,
+    "compressorRatio": 3.8
+  }
+}

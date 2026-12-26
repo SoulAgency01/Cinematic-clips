@@ -90,15 +90,16 @@ export function evaluateLifeMotionAt(params: LifeMotionParams): ActorPose {
     }
 
     case 'hands_clasped_behind_back': {
-      const breathArm = Math.sin(tSec * 2.1 + seed) * 0.018;
-      p.chestRot.x -= 0.03;
-      // Clear torso sides, angle upper arms behind lower back, and bring wrists nearly together behind waist
-      p.leftShoulderRot = {x: 0.42 + breathArm, y: 0.32, z: -0.04};
-      p.leftForearmRot = {x: 0.16, y: 0.28, z: 1.18};
-      p.leftWristRot = {x: 0.08, y: 0.18, z: 0};
-      p.rightShoulderRot = {x: 0.42 + breathArm, y: -0.32, z: 0.04};
-      p.rightForearmRot = {x: 0.16, y: -0.28, z: -1.18};
-      p.rightWristRot = {x: 0.08, y: -0.18, z: 0};
+      const breathArm = Math.sin(tSec * 2.1 + seed) * 0.014;
+      p.chestRot.x -= 0.02;
+      // Smoothly angle upper arms downward & slightly back along ribs (zero chicken-wing flare!)
+      // Forearms tuck gently inward behind lower back/lumbar at waist height.
+      p.leftShoulderRot = {x: 0.30 + breathArm, y: 0.0, z: 0.04};
+      p.leftForearmRot = {x: 0.18, y: 0.0, z: 1.08};
+      p.leftWristRot = {x: 0.06, y: 0.10, z: 0};
+      p.rightShoulderRot = {x: 0.30 + breathArm, y: 0.0, z: -0.04};
+      p.rightForearmRot = {x: 0.18, y: 0.0, z: -1.08};
+      p.rightWristRot = {x: 0.06, y: -0.10, z: 0};
       p.leftHandPose = 'relaxed';
       p.rightHandPose = 'relaxed';
       p.leftHipRot.z = -0.04;
@@ -238,19 +239,19 @@ export function evaluateLifeMotionAt(params: LifeMotionParams): ActorPose {
 
     case 'two_hand_offer_prop': {
       const lift = params.propHeight ?? 0;
-      const sway = Math.sin(tSec * 2.2 + seed) * 0.025;
-      p.spineRot.x = 0.05;
-      p.chestRot.x = 0.06;
+      const sway = Math.sin(tSec * 2.2 + seed) * 0.02;
+      p.spineRot.x = 0.04;
+      p.chestRot.x = 0.05;
       p.headRot.x = 0.05 + sway * 0.5;
-      // Cradle warm bakery loaf (~26cm apart) snugly between both palms
-      p.leftShoulderRot = {x: -0.58 - lift * 0.25, y: 0.20, z: 0.12};
-      p.leftForearmRot = {x: -0.80, y: 0.24, z: 0.72};
-      p.leftWristRot = {x: 0.08, y: 0.24, z: -0.22};
+      // Cradle warm bakery loaf cleanly forward between both palms (clear of satchel strap)
+      p.leftShoulderRot = {x: -0.62 - lift * 0.24, y: 0.14, z: 0.08};
+      p.leftForearmRot = {x: -0.78, y: 0.18, z: 0.62};
+      p.leftWristRot = {x: 0.08, y: 0.20, z: -0.18};
       p.leftHandPose = 'open_gesture';
 
-      p.rightShoulderRot = {x: -0.58 - lift * 0.25, y: -0.20, z: -0.12};
-      p.rightForearmRot = {x: -0.80, y: -0.24, z: -0.72};
-      p.rightWristRot = {x: 0.08, y: -0.24, z: 0.22};
+      p.rightShoulderRot = {x: -0.62 - lift * 0.24, y: -0.14, z: -0.08};
+      p.rightForearmRot = {x: -0.78, y: -0.18, z: -0.62};
+      p.rightWristRot = {x: 0.08, y: -0.20, z: 0.18};
       p.rightHandPose = 'open_gesture';
       break;
     }

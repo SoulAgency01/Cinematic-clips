@@ -1,0 +1,43 @@
+{
+  "characterId": "vaelen",
+  "displayName": "Vaelen",
+  "archetype": "Weathered Fallen Grandmaster",
+  "voiceDesignPrompt": "Battle-worn swordsman in his late thirties, stoic calm mid-low voice with quiet controlled grief and steel resolve, crisp diction, zero melodrama, intimate studio warmth.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/vaelen_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": {
+    "exaggeration": 0.44,
+    "cfgWeight": 0.56,
+    "temperature": 0.66,
+    "seed": 4404
+  },
+  "qwen3Tts": {
+    "instruct": "Speak with weary quiet nobility and steely composure.",
+    "pace": 0.92
+  },
+  "voiceStudioLocal": {
+    "model": "chatterbox",
+    "voice": "vaelen",
+    "speed": 0.92
+  },
+  "localFallback": {
+    "voiceId": "am_fenrir",
+    "edgeTtsVoice": "en-US-ChristopherNeural",
+    "edgeRate": "-6%",
+    "edgePitch": "-10Hz",
+    "speed": 0.92,
+    "pitchSemitones": -1.8,
+    "formantShift": 0.94,
+    "pan": -0.18
+  },
+  "acousticChain": {
+    "highpassHz": 78,
+    "lowShelfDb": 2.6,
+    "lowShelfHz": 110,
+    "presenceDb": 2.4,
+    "presenceHz": 2700,
+    "reverbMix": 0.12,
+    "reverbDecayMs": 320,
+    "compressorRatio": 3.4
+  }
+}

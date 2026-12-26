@@ -4,76 +4,76 @@
   "archetype": "street",
   "seed": 4401,
   "mood": "morning_sunlight",
-  "combatClearRadius": 2.8,
+  "combatClearRadius": 2.9,
   "ground": {
     "surfaceType": "cobblestone",
-    "baseHex": "#8a8072",
-    "accentHex": "#c9bca4",
-    "fbmScale": 2.4,
-    "puddleCoverage": 0.22,
-    "reflectionStrength": 0.35,
-    "crackIntensity": 0.24,
-    "rippleStrength": 0.12,
-    "size": 44
+    "baseHex": "#7e766b",
+    "accentHex": "#c2b39b",
+    "fbmScale": 2.6,
+    "puddleCoverage": 0.16,
+    "reflectionStrength": 0.30,
+    "crackIntensity": 0.28,
+    "rippleStrength": 0.08,
+    "size": 42
   },
   "architecture": {
     "layout": "corridor_plaza",
     "radius": 6.4,
     "scale": 1.0,
-    "windowGlowHex": "#ffd68a",
+    "windowGlowHex": "#ffd480",
     "bannerHex": "#c84638",
-    "stoneHex": "#c9bea9",
-    "trimHex": "#78563a",
+    "stoneHex": "#cbc0ab",
+    "trimHex": "#6a4a31",
     "structures": [
-      { "id": "sv_house_w0", "kind": "townhouse", "position": [-5.8, 0, 3.2], "rotationY": 1.57, "width": 3.8, "height": 8.2, "depth": 3.2, "colorHex": "#dcd0ba", "glowHex": "#ffd68a", "variant": 0 },
-      { "id": "sv_house_e0", "kind": "townhouse", "position": [5.9, 0, 3.0], "rotationY": -1.57, "width": 3.8, "height": 8.6, "depth": 3.2, "colorHex": "#d8ccb4", "glowHex": "#ffd68a", "variant": 1 },
-      { "id": "sv_house_w1", "kind": "townhouse", "position": [-5.7, 0, -1.2], "rotationY": 1.57, "width": 3.9, "height": 9.2, "depth": 3.3, "colorHex": "#e0d4be", "glowHex": "#ffd68a", "variant": 2 },
-      { "id": "sv_house_e1", "kind": "townhouse", "position": [5.8, 0, -1.4], "rotationY": -1.57, "width": 3.9, "height": 8.4, "depth": 3.3, "colorHex": "#d6cab2", "glowHex": "#ffd68a", "variant": 3 },
-      { "id": "sv_house_w2", "kind": "townhouse", "position": [-5.8, 0, -5.6], "rotationY": 1.57, "width": 3.8, "height": 8.8, "depth": 3.2, "colorHex": "#dcd0ba", "glowHex": "#ffd68a", "variant": 1 },
-      { "id": "sv_house_e2", "kind": "townhouse", "position": [5.8, 0, -5.8], "rotationY": -1.57, "width": 3.8, "height": 9.0, "depth": 3.2, "colorHex": "#dfd3bd", "glowHex": "#ffd68a", "variant": 0 },
+      { "id": "sv_house_w0", "kind": "townhouse", "position": [-5.9, 0, 3.2], "rotationY": 1.57, "width": 3.8, "height": 8.0, "depth": 3.2, "colorHex": "#dfd3be", "glowHex": "#ffd480", "variant": 0 },
+      { "id": "sv_house_e0", "kind": "townhouse", "position": [6.0, 0, 3.0], "rotationY": -1.57, "width": 3.8, "height": 8.4, "depth": 3.2, "colorHex": "#d8ccb4", "glowHex": "#ffd480", "variant": 1 },
+      { "id": "sv_house_w1", "kind": "townhouse", "position": [-5.9, 0, -1.3], "rotationY": 1.57, "width": 3.9, "height": 8.6, "depth": 3.3, "colorHex": "#e0d4be", "glowHex": "#ffd480", "variant": 2 },
+      { "id": "sv_house_e1", "kind": "townhouse", "position": [6.0, 0, -1.5], "rotationY": -1.57, "width": 3.9, "height": 8.2, "depth": 3.3, "colorHex": "#d6cab2", "glowHex": "#ffd480", "variant": 3 },
+      { "id": "sv_house_w2", "kind": "townhouse", "position": [-6.2, 0, -6.0], "rotationY": 1.48, "width": 3.8, "height": 8.0, "depth": 3.2, "colorHex": "#dcd0ba", "glowHex": "#ffd480", "variant": 1 },
+      { "id": "sv_house_e2", "kind": "townhouse", "position": [6.2, 0, -6.2], "rotationY": -1.48, "width": 3.8, "height": 8.2, "depth": 3.2, "colorHex": "#dfd3bd", "glowHex": "#ffd480", "variant": 0 },
 
-      { "id": "sv_awning_w0", "kind": "market_awning", "position": [-4.05, 0, 2.4], "rotationY": 1.57, "width": 3.2, "depth": 1.45, "colorHex": "#c84638", "variant": 0 },
-      { "id": "sv_awning_e0", "kind": "market_awning", "position": [4.1, 0, -1.2], "rotationY": -1.57, "width": 3.2, "depth": 1.45, "colorHex": "#3b6e8c", "variant": 1 },
+      { "id": "sv_awning_w0", "kind": "market_awning", "position": [-4.1, 0, 2.4], "rotationY": 1.57, "width": 3.2, "depth": 1.45, "colorHex": "#c84638", "variant": 0 },
+      { "id": "sv_awning_e0", "kind": "market_awning", "position": [4.15, 0, -1.2], "rotationY": -1.57, "width": 3.2, "depth": 1.45, "colorHex": "#3b6e8c", "variant": 1 },
 
-      { "id": "sv_flower_w0", "kind": "flower_box", "position": [-3.6, 0, 0.2], "rotationY": 1.57, "variant": 0 },
-      { "id": "sv_flower_e0", "kind": "flower_box", "position": [3.6, 0, 1.4], "rotationY": -1.57, "variant": 1 },
-      { "id": "sv_flower_w1", "kind": "flower_box", "position": [-3.6, 0, -3.4], "rotationY": 1.57, "variant": 2 },
-      { "id": "sv_flower_e1", "kind": "flower_box", "position": [3.6, 0, -3.6], "rotationY": -1.57, "variant": 3 },
+      { "id": "sv_flower_w0", "kind": "flower_box", "position": [-3.65, 0, 0.2], "rotationY": 1.57, "variant": 0 },
+      { "id": "sv_flower_e0", "kind": "flower_box", "position": [3.65, 0, 1.4], "rotationY": -1.57, "variant": 1 },
+      { "id": "sv_flower_w1", "kind": "flower_box", "position": [-3.65, 0, -3.5], "rotationY": 1.57, "variant": 2 },
+      { "id": "sv_flower_e1", "kind": "flower_box", "position": [3.65, 0, -3.7], "rotationY": -1.57, "variant": 3 },
 
-      { "id": "sv_bench_e0", "kind": "courtyard_bench", "position": [3.55, 0, 3.6], "rotationY": -1.57 },
-      { "id": "sv_tree_w", "kind": "willow_tree", "position": [-4.6, 0, -8.8], "rotationY": 0.4, "width": 2.4, "height": 6.2, "colorHex": "#78b36a" },
-      { "id": "sv_tree_e", "kind": "willow_tree", "position": [4.8, 0, -9.2], "rotationY": -0.3, "width": 2.5, "height": 6.6, "colorHex": "#82bd72" },
+      { "id": "sv_bench_e0", "kind": "courtyard_bench", "position": [3.6, 0, 3.6], "rotationY": -1.57 },
+      { "id": "sv_tree_w", "kind": "willow_tree", "position": [-4.7, 0, -9.0], "rotationY": 0.4, "width": 2.4, "height": 6.4, "colorHex": "#f4a8be" },
+      { "id": "sv_tree_e", "kind": "willow_tree", "position": [4.8, 0, -9.2], "rotationY": -0.3, "width": 2.4, "height": 6.6, "colorHex": "#78b36a" },
 
-      { "id": "sv_arch_n", "kind": "gothic_arch", "position": [0, 0, -11.6], "rotationY": 0, "width": 5.4, "height": 7.4, "depth": 1.4, "colorHex": "#c9bea9", "variant": 0 }
+      { "id": "sv_arch_n", "kind": "gothic_arch", "position": [0, 0, -11.6], "rotationY": 0, "width": 5.8, "height": 7.4, "depth": 1.4, "colorHex": "#c9bea9", "variant": 0 }
     ]
   },
   "microScatter": {
-    "density": 140,
-    "items": ["crate", "barrel", "cobble_relief", "fallen_leaves"],
-    "edgeMargin": 0.55,
-    "maxRadius": 9.8
+    "density": 110,
+    "items": ["crate", "barrel", "cobble_relief"],
+    "edgeMargin": 0.65,
+    "maxRadius": 9.2
   },
   "atmosphere": {
-    "fogDensity": 0.009,
-    "fogHeightFalloff": 0.12,
-    "fogHex": "#b8d6f0",
-    "skyTopHex": "#4a8ee8",
-    "skyHorizonHex": "#fbe4b8",
+    "fogDensity": 0.005,
+    "fogHeightFalloff": 0.14,
+    "fogHex": "#9cc3e8",
+    "skyTopHex": "#2c71d6",
+    "skyHorizonHex": "#fbdca6",
     "celestialBody": "sun",
     "stormLightning": false,
     "godRays": {
       "enabled": true,
       "count": 4,
       "colorHex": "#ffe8b3",
-      "intensity": 0.34,
+      "intensity": 0.24,
       "angleDeg": 24
     },
     "weather": "golden_dust"
   },
   "horizon": {
-    "silhouetteType": "gothic_rooftops",
+    "silhouetteType": "jagged_peaks",
     "layers": 2,
-    "hazeHex": "#d8ceb8"
+    "hazeHex": "#b0cee8"
   },
   "foregroundFraming": {
     "enabled": false,
@@ -86,6 +86,47 @@
       "fromLook": [0, 1.5, -2.5],
       "toLook": [0, 1.4, -5.0],
       "fov": 45
+    }
+  },
+  "premiumWorld": {
+    "enabled": true,
+    "disableFlatHorizonRings": true,
+    "sunDir": [0.48, 0.54, 0.69],
+    "terrain": {
+      "enabled": true,
+      "valleyRadius": 12.2,
+      "mountainHeight": 30.0,
+      "snowLineY": 7.6,
+      "rockHex": "#8a8b96",
+      "mossHex": "#5e8f48",
+      "snowHex": "#f8faff"
+    },
+    "meadow": {
+      "enabled": true,
+      "grassCount": 1400,
+      "flowerCount": 320,
+      "reedCount": 0,
+      "rockCount": 34,
+      "treeCount": 30,
+      "treeStyle": "mixed",
+      "clearCorridorHalfX": 2.95,
+      "clearZRange": [-15.0, 9.0],
+      "grassBaseHex": "#3e6931",
+      "grassTipHex": "#96c762",
+      "flowerHexes": ["#a47df5", "#ffe88a", "#ffffff", "#f5a6c2"]
+    },
+    "mist": {
+      "enabled": true,
+      "mistColorHex": "#e6f0f8",
+      "mistOpacity": 0.14,
+      "mistBaseY": 0.45,
+      "mistHeight": 1.6,
+      "bloomPositions": [
+        { "position": [-4.1, 3.4, -1.2], "colorHex": "#ffd480", "size": 2.2, "intensity": 0.24 },
+        { "position": [4.1, 3.6, -1.5], "colorHex": "#ffd480", "size": 2.2, "intensity": 0.24 },
+        { "position": [-4.2, 3.5, -5.8], "colorHex": "#ffd480", "size": 2.1, "intensity": 0.22 },
+        { "position": [4.2, 3.5, -6.0], "colorHex": "#ffd480", "size": 2.1, "intensity": 0.22 }
+      ]
     }
   }
 }

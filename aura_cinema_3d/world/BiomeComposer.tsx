@@ -13,6 +13,7 @@ import {MoodConfig, MoodRig, resolveMoodConfig} from './MoodRig';
 import {VolumetricAtmosphere} from './VolumetricAtmosphere';
 import {WeatherParticles} from './WeatherParticles';
 import {CinemaPost, getCinemaToneMappingExposure} from './CinemaPost';
+import {PremiumWorldLayers} from './premium/PremiumWorldLayers';
 
 export {getCinemaToneMappingExposure, resolveMoodConfig};
 export type {MoodConfig};
@@ -77,6 +78,8 @@ export const BiomeStage: React.FC<BiomeStageProps> = ({dna, frameState, children
       />
 
       <VolumetricAtmosphere dna={dna} frameState={frameState} mood={mood} />
+
+      <PremiumWorldLayers dna={dna} frameState={frameState} mood={mood} />
 
       <WeatherParticles weather={dna.atmosphere.weather} frameState={frameState} />
 

@@ -648,39 +648,46 @@ export const VolumetricAtmosphere: React.FC<{
     layer.mat.opacity = Math.max(0.42, 0.95 - layer.t * 0.24 - fogSil * 0.08);
   });
 
+  const hideFlatRings = Boolean(dna.premiumWorld?.disableFlatHorizonRings);
+  const hideOuterGroundMist = Boolean(dna.premiumWorld?.enabled);
+
   return (
     <group name="volumetric_atmosphere">
-      {/* Multi-depth 360° parallax horizon silhouette rings */}
-      {horizonResources.map((layer, i) => (
-        <mesh
-          key={`horizon-${i}`}
-          geometry={layer.geo}
-          material={layer.mat}
-          position={[0, layer.height * 0.5 - 1.6, 0]}
-          rotation={[0, layer.rotY, 0]}
-          renderOrder={-30 + i}
-        />
-      ))}
+      {/* Multi-depth 360° parallax horizon silhouette rings (disabled when real 3D peaks shine) */}
+      {!hideFlatRings &&
+        horizonResources.map((layer, i) => (
+          <mesh
+            key={`horizon-${i}`}
+            geometry={layer.geo}
+            material={layer.mat}
+            position={[0, layer.height * 0.5 - 1.6, 0]}
+            rotation={[0, layer.rotY, 0]}
+            renderOrder={-30 + i}
+          />
+        ))}
 
       {/* Height-graded ground-hugging mist ribbons (y = 0.4..2.6 range) */}
-      {mistSpecs.map((spec, i) => (
-        <mesh
-          key={`mist-${i}`}
-          geometry={mistGeos[i]}
-          material={mistMats[i]}
-          position={[0, spec.yCenter, 0]}
-          renderOrder={1 + i}
-        />
-      ))}
+      {!hideOuterGroundMist &&
+        mistSpecs.map((spec, i) => (
+          <mesh
+            key={`mist-${i}`}
+            geometry={mistGeos[i]}
+            material={mistMats[i]}
+            position={[0, spec.yCenter, 0]}
+            renderOrder={1 + i}
+          />
+        ))}
 
       {/* Outer ground mist annulus keeping combat center puddles clear */}
-      <mesh
-        geometry={groundMistGeo}
-        material={groundMistMat}
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.42, 0]}
-        renderOrder={1}
-      />
+      {!hideOuterGroundMist && (
+        <mesh
+          geometry={groundMistGeo}
+          material={groundMistMat}
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[0, 0.42, 0]}
+          renderOrder={1}
+        />
+      )}
 
       {/* Airy Fresnel-faded diagonal volumetric god-rays */}
       {dna.atmosphere.godRays.enabled &&

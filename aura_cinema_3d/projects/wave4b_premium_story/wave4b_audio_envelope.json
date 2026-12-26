@@ -1,0 +1,3606 @@
+{
+  "fps": 30,
+  "durationFrames": 600,
+  "frames": [
+    {
+      "frame": 0,
+      "voiceRms": 0.0,
+      "subBass": 0.0015,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 1,
+      "voiceRms": 0.0,
+      "subBass": 0.008,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 2,
+      "voiceRms": 0.0,
+      "subBass": 0.0213,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 3,
+      "voiceRms": 0.0,
+      "subBass": 0.035,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 4,
+      "voiceRms": 0.0,
+      "subBass": 0.0523,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 5,
+      "voiceRms": 0.0,
+      "subBass": 0.0662,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 6,
+      "voiceRms": 0.0,
+      "subBass": 0.0766,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 7,
+      "voiceRms": 0.0,
+      "subBass": 0.098,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 8,
+      "voiceRms": 0.0,
+      "subBass": 0.1002,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 9,
+      "voiceRms": 0.0,
+      "subBass": 0.1201,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 10,
+      "voiceRms": 0.0,
+      "subBass": 0.1392,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 11,
+      "voiceRms": 0.0,
+      "subBass": 0.1458,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 12,
+      "voiceRms": 0.0,
+      "subBass": 0.1472,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 13,
+      "voiceRms": 0.0,
+      "subBass": 0.1534,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 14,
+      "voiceRms": 0.0,
+      "subBass": 0.1276,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 15,
+      "voiceRms": 0.0,
+      "subBass": 0.1361,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 16,
+      "voiceRms": 0.0,
+      "subBass": 0.1117,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 17,
+      "voiceRms": 0.0,
+      "subBass": 0.1164,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 18,
+      "voiceRms": 0.0,
+      "subBass": 0.1188,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 19,
+      "voiceRms": 0.0,
+      "subBass": 0.1151,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 20,
+      "voiceRms": 0.0,
+      "subBass": 0.1066,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 21,
+      "voiceRms": 0.0,
+      "subBass": 0.1163,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 22,
+      "voiceRms": 0.0,
+      "subBass": 0.1033,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 23,
+      "voiceRms": 0.0,
+      "subBass": 0.1085,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 24,
+      "voiceRms": 0.2971,
+      "subBass": 0.1916,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 25,
+      "voiceRms": 0.5947,
+      "subBass": 0.3815,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 26,
+      "voiceRms": 0.4058,
+      "subBass": 0.2657,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 27,
+      "voiceRms": 0.5648,
+      "subBass": 0.3373,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 28,
+      "voiceRms": 0.5052,
+      "subBass": 0.3006,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 29,
+      "voiceRms": 0.4081,
+      "subBass": 0.2469,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 30,
+      "voiceRms": 0.4447,
+      "subBass": 0.2756,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 31,
+      "voiceRms": 0.474,
+      "subBass": 0.2715,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 32,
+      "voiceRms": 0.3265,
+      "subBass": 0.2061,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 33,
+      "voiceRms": 0.0477,
+      "subBass": 0.0843,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 34,
+      "voiceRms": 0.0571,
+      "subBass": 0.0727,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 35,
+      "voiceRms": 0.5004,
+      "subBass": 0.3013,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 36,
+      "voiceRms": 0.4684,
+      "subBass": 0.2673,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 37,
+      "voiceRms": 0.4326,
+      "subBass": 0.2523,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 38,
+      "voiceRms": 0.536,
+      "subBass": 0.3096,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 39,
+      "voiceRms": 0.3279,
+      "subBass": 0.2064,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 40,
+      "voiceRms": 0.2094,
+      "subBass": 0.1266,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 41,
+      "voiceRms": 0.5382,
+      "subBass": 0.3183,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 42,
+      "voiceRms": 0.4891,
+      "subBass": 0.2822,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 43,
+      "voiceRms": 0.4854,
+      "subBass": 0.2827,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 44,
+      "voiceRms": 0.4533,
+      "subBass": 0.2662,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 45,
+      "voiceRms": 0.2755,
+      "subBass": 0.1723,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 46,
+      "voiceRms": 0.3703,
+      "subBass": 0.2236,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 47,
+      "voiceRms": 0.3982,
+      "subBass": 0.2356,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 48,
+      "voiceRms": 0.0595,
+      "subBass": 0.0739,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 49,
+      "voiceRms": 0.2163,
+      "subBass": 0.137,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 50,
+      "voiceRms": 0.3416,
+      "subBass": 0.2047,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 51,
+      "voiceRms": 0.6243,
+      "subBass": 0.3621,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 52,
+      "voiceRms": 0.54,
+      "subBass": 0.3018,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 53,
+      "voiceRms": 0.487,
+      "subBass": 0.2896,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 54,
+      "voiceRms": 0.2688,
+      "subBass": 0.184,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 55,
+      "voiceRms": 0.2804,
+      "subBass": 0.1704,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 56,
+      "voiceRms": 0.5722,
+      "subBass": 0.3316,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 57,
+      "voiceRms": 0.5571,
+      "subBass": 0.3257,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 58,
+      "voiceRms": 0.4976,
+      "subBass": 0.2939,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 59,
+      "voiceRms": 0.173,
+      "subBass": 0.1054,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 60,
+      "voiceRms": 0.0334,
+      "subBass": 0.0602,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 61,
+      "voiceRms": 0.2153,
+      "subBass": 0.1356,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 62,
+      "voiceRms": 0.3259,
+      "subBass": 0.1927,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 63,
+      "voiceRms": 0.5849,
+      "subBass": 0.3298,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 64,
+      "voiceRms": 0.518,
+      "subBass": 0.307,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 65,
+      "voiceRms": 0.5436,
+      "subBass": 0.3137,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 66,
+      "voiceRms": 0.3405,
+      "subBass": 0.2049,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 67,
+      "voiceRms": 0.5504,
+      "subBass": 0.3282,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 68,
+      "voiceRms": 0.5029,
+      "subBass": 0.2925,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 69,
+      "voiceRms": 0.474,
+      "subBass": 0.2724,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 70,
+      "voiceRms": 0.4625,
+      "subBass": 0.2754,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 71,
+      "voiceRms": 0.3642,
+      "subBass": 0.2161,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 72,
+      "voiceRms": 0.1199,
+      "subBass": 0.0861,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 73,
+      "voiceRms": 0.0593,
+      "subBass": 0.0543,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 74,
+      "voiceRms": 0.076,
+      "subBass": 0.0478,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 75,
+      "voiceRms": 0.446,
+      "subBass": 0.2669,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 76,
+      "voiceRms": 0.2999,
+      "subBass": 0.268,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 77,
+      "voiceRms": 0.2505,
+      "subBass": 0.242,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 78,
+      "voiceRms": 0.2382,
+      "subBass": 0.2285,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 79,
+      "voiceRms": 0.1657,
+      "subBass": 0.1943,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 80,
+      "voiceRms": 0.1852,
+      "subBass": 0.2,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 81,
+      "voiceRms": 0.2042,
+      "subBass": 0.1899,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 82,
+      "voiceRms": 0.1377,
+      "subBass": 0.1625,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 83,
+      "voiceRms": 0.0512,
+      "subBass": 0.1508,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 84,
+      "voiceRms": 0.0061,
+      "subBass": 0.1484,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 85,
+      "voiceRms": 0.0001,
+      "subBass": 0.1606,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 86,
+      "voiceRms": 0.0,
+      "subBass": 0.1511,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 87,
+      "voiceRms": 0.0,
+      "subBass": 0.157,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 88,
+      "voiceRms": 0.0,
+      "subBass": 0.14,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 89,
+      "voiceRms": 0.0,
+      "subBass": 0.1414,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 90,
+      "voiceRms": 0.0,
+      "subBass": 0.1205,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 91,
+      "voiceRms": 0.0,
+      "subBass": 0.119,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 92,
+      "voiceRms": 0.0,
+      "subBass": 0.1173,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 93,
+      "voiceRms": 0.0,
+      "subBass": 0.1125,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 94,
+      "voiceRms": 0.0,
+      "subBass": 0.1159,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 95,
+      "voiceRms": 0.0,
+      "subBass": 0.112,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 96,
+      "voiceRms": 0.0,
+      "subBass": 0.1219,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 97,
+      "voiceRms": 0.0,
+      "subBass": 0.1045,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 98,
+      "voiceRms": 0.0,
+      "subBass": 0.1051,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 99,
+      "voiceRms": 0.0,
+      "subBass": 0.1064,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 100,
+      "voiceRms": 0.0,
+      "subBass": 0.1044,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 101,
+      "voiceRms": 0.0,
+      "subBass": 0.101,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 102,
+      "voiceRms": 0.0,
+      "subBass": 0.0964,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 103,
+      "voiceRms": 0.0,
+      "subBass": 0.1017,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 104,
+      "voiceRms": 0.0,
+      "subBass": 0.0819,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 105,
+      "voiceRms": 0.3073,
+      "subBass": 0.189,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 106,
+      "voiceRms": 0.707,
+      "subBass": 0.4175,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 107,
+      "voiceRms": 0.4712,
+      "subBass": 0.2836,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 108,
+      "voiceRms": 0.4929,
+      "subBass": 0.2904,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 109,
+      "voiceRms": 0.5379,
+      "subBass": 0.3063,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 110,
+      "voiceRms": 0.5299,
+      "subBass": 0.3039,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 111,
+      "voiceRms": 0.3479,
+      "subBass": 0.2038,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 112,
+      "voiceRms": 0.4103,
+      "subBass": 0.2515,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 113,
+      "voiceRms": 0.5551,
+      "subBass": 0.32,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 114,
+      "voiceRms": 0.4814,
+      "subBass": 0.2873,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 115,
+      "voiceRms": 0.4906,
+      "subBass": 0.2892,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 116,
+      "voiceRms": 0.514,
+      "subBass": 0.3143,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 117,
+      "voiceRms": 0.4933,
+      "subBass": 0.2858,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 118,
+      "voiceRms": 0.2737,
+      "subBass": 0.1737,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 119,
+      "voiceRms": 0.0879,
+      "subBass": 0.0817,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 120,
+      "voiceRms": 0.085,
+      "subBass": 0.08,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 121,
+      "voiceRms": 0.4187,
+      "subBass": 0.2574,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 122,
+      "voiceRms": 0.4484,
+      "subBass": 0.2609,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 123,
+      "voiceRms": 0.222,
+      "subBass": 0.1615,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 124,
+      "voiceRms": 0.1482,
+      "subBass": 0.0905,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 125,
+      "voiceRms": 0.3456,
+      "subBass": 0.2012,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 126,
+      "voiceRms": 0.323,
+      "subBass": 0.2091,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 127,
+      "voiceRms": 0.3783,
+      "subBass": 0.2251,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 128,
+      "voiceRms": 0.354,
+      "subBass": 0.214,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 129,
+      "voiceRms": 0.3014,
+      "subBass": 0.1832,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 130,
+      "voiceRms": 0.3512,
+      "subBass": 0.213,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 131,
+      "voiceRms": 0.4146,
+      "subBass": 0.2495,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 132,
+      "voiceRms": 0.3916,
+      "subBass": 0.2328,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 133,
+      "voiceRms": 0.1584,
+      "subBass": 0.0979,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 134,
+      "voiceRms": 0.022,
+      "subBass": 0.0614,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 135,
+      "voiceRms": 0.0016,
+      "subBass": 0.059,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 136,
+      "voiceRms": 0.0002,
+      "subBass": 0.0615,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 137,
+      "voiceRms": 0.0,
+      "subBass": 0.0594,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 138,
+      "voiceRms": 0.0,
+      "subBass": 0.0549,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 139,
+      "voiceRms": 0.0,
+      "subBass": 0.0578,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 140,
+      "voiceRms": 0.0,
+      "subBass": 0.0494,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 141,
+      "voiceRms": 0.0,
+      "subBass": 0.0532,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 142,
+      "voiceRms": 0.0,
+      "subBass": 0.0519,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 143,
+      "voiceRms": 0.0,
+      "subBass": 0.053,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 144,
+      "voiceRms": 0.0,
+      "subBass": 0.0503,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 145,
+      "voiceRms": 0.0,
+      "subBass": 0.0539,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 146,
+      "voiceRms": 0.0,
+      "subBass": 0.0549,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 147,
+      "voiceRms": 0.0,
+      "subBass": 0.0462,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 148,
+      "voiceRms": 0.0,
+      "subBass": 0.0472,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 149,
+      "voiceRms": 0.0,
+      "subBass": 0.0214,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 150,
+      "voiceRms": 0.0,
+      "subBass": 0.161,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 151,
+      "voiceRms": 0.0,
+      "subBass": 0.2177,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 152,
+      "voiceRms": 0.0,
+      "subBass": 0.2496,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 153,
+      "voiceRms": 0.0,
+      "subBass": 0.2195,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 154,
+      "voiceRms": 0.0,
+      "subBass": 0.217,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 155,
+      "voiceRms": 0.0,
+      "subBass": 0.186,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 156,
+      "voiceRms": 0.0,
+      "subBass": 0.1704,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 157,
+      "voiceRms": 0.0,
+      "subBass": 0.1759,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 158,
+      "voiceRms": 0.0,
+      "subBass": 0.1622,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 159,
+      "voiceRms": 0.0,
+      "subBass": 0.1678,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 160,
+      "voiceRms": 0.0,
+      "subBass": 0.1776,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 161,
+      "voiceRms": 0.0,
+      "subBass": 0.1654,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 162,
+      "voiceRms": 0.0,
+      "subBass": 0.1476,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 163,
+      "voiceRms": 0.0,
+      "subBass": 0.1656,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 164,
+      "voiceRms": 0.0,
+      "subBass": 0.1253,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 165,
+      "voiceRms": 0.0,
+      "subBass": 0.1524,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 166,
+      "voiceRms": 0.0,
+      "subBass": 0.1275,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 167,
+      "voiceRms": 0.0,
+      "subBass": 0.1318,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 168,
+      "voiceRms": 0.0,
+      "subBass": 0.1361,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 169,
+      "voiceRms": 0.0,
+      "subBass": 0.1252,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 170,
+      "voiceRms": 0.0,
+      "subBass": 0.1238,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 171,
+      "voiceRms": 0.0,
+      "subBass": 0.1246,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 172,
+      "voiceRms": 0.0,
+      "subBass": 0.115,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 173,
+      "voiceRms": 0.0,
+      "subBass": 0.1193,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 174,
+      "voiceRms": 0.0,
+      "subBass": 0.115,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 175,
+      "voiceRms": 0.0,
+      "subBass": 0.1172,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 176,
+      "voiceRms": 0.0,
+      "subBass": 0.1104,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 177,
+      "voiceRms": 0.0,
+      "subBass": 0.11,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 178,
+      "voiceRms": 0.0,
+      "subBass": 0.1012,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 179,
+      "voiceRms": 0.0,
+      "subBass": 0.1022,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 180,
+      "voiceRms": 0.0,
+      "subBass": 0.0997,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 181,
+      "voiceRms": 0.0,
+      "subBass": 0.1002,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 182,
+      "voiceRms": 0.0,
+      "subBass": 0.0937,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 183,
+      "voiceRms": 0.0,
+      "subBass": 0.107,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 184,
+      "voiceRms": 0.0,
+      "subBass": 0.0943,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 185,
+      "voiceRms": 0.0,
+      "subBass": 0.0964,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 186,
+      "voiceRms": 0.0,
+      "subBass": 0.0992,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 187,
+      "voiceRms": 0.0,
+      "subBass": 0.0839,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 188,
+      "voiceRms": 0.0,
+      "subBass": 0.0939,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 189,
+      "voiceRms": 0.0,
+      "subBass": 0.0822,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 190,
+      "voiceRms": 0.0,
+      "subBass": 0.0813,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 191,
+      "voiceRms": 0.0,
+      "subBass": 0.0939,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 192,
+      "voiceRms": 0.0,
+      "subBass": 0.0822,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 193,
+      "voiceRms": 0.0,
+      "subBass": 0.0817,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 194,
+      "voiceRms": 0.0,
+      "subBass": 0.0874,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 195,
+      "voiceRms": 0.0,
+      "subBass": 0.0833,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 196,
+      "voiceRms": 0.0,
+      "subBass": 0.0852,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 197,
+      "voiceRms": 0.0,
+      "subBass": 0.0831,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 198,
+      "voiceRms": 0.0,
+      "subBass": 0.0927,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 199,
+      "voiceRms": 0.0,
+      "subBass": 0.0848,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 200,
+      "voiceRms": 0.0,
+      "subBass": 0.088,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 201,
+      "voiceRms": 0.0,
+      "subBass": 0.0855,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 202,
+      "voiceRms": 0.0,
+      "subBass": 0.0896,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 203,
+      "voiceRms": 0.0,
+      "subBass": 0.0818,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 204,
+      "voiceRms": 0.0,
+      "subBass": 0.0934,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 205,
+      "voiceRms": 0.0,
+      "subBass": 0.0779,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 206,
+      "voiceRms": 0.0,
+      "subBass": 0.0901,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 207,
+      "voiceRms": 0.0,
+      "subBass": 0.0829,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 208,
+      "voiceRms": 0.0,
+      "subBass": 0.0844,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 209,
+      "voiceRms": 0.0,
+      "subBass": 0.0908,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 210,
+      "voiceRms": 0.0,
+      "subBass": 0.0857,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 211,
+      "voiceRms": 0.0,
+      "subBass": 0.0832,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 212,
+      "voiceRms": 0.0,
+      "subBass": 0.0866,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 213,
+      "voiceRms": 0.0,
+      "subBass": 0.0798,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 214,
+      "voiceRms": 0.0,
+      "subBass": 0.0848,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 215,
+      "voiceRms": 0.0,
+      "subBass": 0.0718,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 216,
+      "voiceRms": 0.3126,
+      "subBass": 0.1931,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 217,
+      "voiceRms": 0.6083,
+      "subBass": 0.3584,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 218,
+      "voiceRms": 0.4351,
+      "subBass": 0.2634,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 219,
+      "voiceRms": 0.4707,
+      "subBass": 0.2811,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 220,
+      "voiceRms": 0.2049,
+      "subBass": 0.1386,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 221,
+      "voiceRms": 0.0818,
+      "subBass": 0.0958,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 222,
+      "voiceRms": 0.0466,
+      "subBass": 0.0786,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 223,
+      "voiceRms": 0.4341,
+      "subBass": 0.2703,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 224,
+      "voiceRms": 0.4762,
+      "subBass": 0.2766,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 225,
+      "voiceRms": 0.4601,
+      "subBass": 0.3038,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 226,
+      "voiceRms": 0.4149,
+      "subBass": 0.3134,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 227,
+      "voiceRms": 0.3669,
+      "subBass": 0.2745,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 228,
+      "voiceRms": 0.3295,
+      "subBass": 0.2245,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 229,
+      "voiceRms": 0.2531,
+      "subBass": 0.1866,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 230,
+      "voiceRms": 0.0879,
+      "subBass": 0.1712,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 231,
+      "voiceRms": 0.1724,
+      "subBass": 0.1499,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 232,
+      "voiceRms": 0.6109,
+      "subBass": 0.3614,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 233,
+      "voiceRms": 0.1978,
+      "subBass": 0.1668,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 234,
+      "voiceRms": 0.1588,
+      "subBass": 0.1514,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 235,
+      "voiceRms": 0.3536,
+      "subBass": 0.2373,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 236,
+      "voiceRms": 0.5793,
+      "subBass": 0.3786,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 237,
+      "voiceRms": 0.5084,
+      "subBass": 0.2998,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 238,
+      "voiceRms": 0.466,
+      "subBass": 0.2968,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 239,
+      "voiceRms": 0.469,
+      "subBass": 0.2907,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 240,
+      "voiceRms": 0.3539,
+      "subBass": 0.2146,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 241,
+      "voiceRms": 0.1415,
+      "subBass": 0.1374,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 242,
+      "voiceRms": 0.1757,
+      "subBass": 0.1537,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 243,
+      "voiceRms": 0.3728,
+      "subBass": 0.2485,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 244,
+      "voiceRms": 0.4515,
+      "subBass": 0.2723,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 245,
+      "voiceRms": 0.0998,
+      "subBass": 0.1249,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 246,
+      "voiceRms": 0.0361,
+      "subBass": 0.1258,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 247,
+      "voiceRms": 0.2822,
+      "subBass": 0.2191,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 248,
+      "voiceRms": 0.4815,
+      "subBass": 0.3114,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 249,
+      "voiceRms": 0.524,
+      "subBass": 0.3431,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 250,
+      "voiceRms": 0.4709,
+      "subBass": 0.3029,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 251,
+      "voiceRms": 0.1257,
+      "subBass": 0.1173,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 252,
+      "voiceRms": 0.1505,
+      "subBass": 0.1361,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 253,
+      "voiceRms": 0.3307,
+      "subBass": 0.2108,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 254,
+      "voiceRms": 0.5419,
+      "subBass": 0.2912,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 255,
+      "voiceRms": 0.4303,
+      "subBass": 0.256,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 256,
+      "voiceRms": 0.2803,
+      "subBass": 0.1829,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 257,
+      "voiceRms": 0.074,
+      "subBass": 0.0989,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 258,
+      "voiceRms": 0.3219,
+      "subBass": 0.2021,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 259,
+      "voiceRms": 0.3096,
+      "subBass": 0.1999,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 260,
+      "voiceRms": 0.3104,
+      "subBass": 0.1789,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 261,
+      "voiceRms": 0.4946,
+      "subBass": 0.2758,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 262,
+      "voiceRms": 0.4395,
+      "subBass": 0.2617,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 263,
+      "voiceRms": 0.4678,
+      "subBass": 0.2713,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 264,
+      "voiceRms": 0.4589,
+      "subBass": 0.2602,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 265,
+      "voiceRms": 0.4159,
+      "subBass": 0.2597,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 266,
+      "voiceRms": 0.3536,
+      "subBass": 0.2167,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 267,
+      "voiceRms": 0.2176,
+      "subBass": 0.1376,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 268,
+      "voiceRms": 0.1593,
+      "subBass": 0.1256,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 269,
+      "voiceRms": 0.1769,
+      "subBass": 0.1336,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 270,
+      "voiceRms": 0.0745,
+      "subBass": 0.098,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 271,
+      "voiceRms": 0.017,
+      "subBass": 0.0875,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 272,
+      "voiceRms": 0.003,
+      "subBass": 0.0909,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 273,
+      "voiceRms": 0.0001,
+      "subBass": 0.0884,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 274,
+      "voiceRms": 0.0,
+      "subBass": 0.0826,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 275,
+      "voiceRms": 0.0,
+      "subBass": 0.0872,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 276,
+      "voiceRms": 0.0,
+      "subBass": 0.0883,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 277,
+      "voiceRms": 0.0,
+      "subBass": 0.0876,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 278,
+      "voiceRms": 0.0,
+      "subBass": 0.0868,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 279,
+      "voiceRms": 0.0,
+      "subBass": 0.0831,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 280,
+      "voiceRms": 0.0,
+      "subBass": 0.0837,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 281,
+      "voiceRms": 0.0,
+      "subBass": 0.0726,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 282,
+      "voiceRms": 0.0,
+      "subBass": 0.0789,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 283,
+      "voiceRms": 0.0,
+      "subBass": 0.0786,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 284,
+      "voiceRms": 0.0,
+      "subBass": 0.0785,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 285,
+      "voiceRms": 0.0,
+      "subBass": 0.082,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 286,
+      "voiceRms": 0.0,
+      "subBass": 0.0784,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 287,
+      "voiceRms": 0.0,
+      "subBass": 0.076,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 288,
+      "voiceRms": 0.0,
+      "subBass": 0.079,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 289,
+      "voiceRms": 0.0,
+      "subBass": 0.0754,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 290,
+      "voiceRms": 0.0,
+      "subBass": 0.0752,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 291,
+      "voiceRms": 0.0,
+      "subBass": 0.0746,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 292,
+      "voiceRms": 0.0,
+      "subBass": 0.0751,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 293,
+      "voiceRms": 0.0,
+      "subBass": 0.0766,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 294,
+      "voiceRms": 0.0,
+      "subBass": 0.0749,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 295,
+      "voiceRms": 0.0,
+      "subBass": 0.0759,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 296,
+      "voiceRms": 0.0,
+      "subBass": 0.0741,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 297,
+      "voiceRms": 0.0,
+      "subBass": 0.0676,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 298,
+      "voiceRms": 0.0,
+      "subBass": 0.0716,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 299,
+      "voiceRms": 0.0,
+      "subBass": 0.0593,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 300,
+      "voiceRms": 0.0,
+      "subBass": 0.1662,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 301,
+      "voiceRms": 0.0,
+      "subBass": 0.2178,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 302,
+      "voiceRms": 0.0,
+      "subBass": 0.2057,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 303,
+      "voiceRms": 0.4387,
+      "subBass": 0.3174,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 304,
+      "voiceRms": 0.2401,
+      "subBass": 0.2181,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 305,
+      "voiceRms": 0.0802,
+      "subBass": 0.1732,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 306,
+      "voiceRms": 0.2622,
+      "subBass": 0.2118,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 307,
+      "voiceRms": 0.3639,
+      "subBass": 0.2518,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 308,
+      "voiceRms": 0.2491,
+      "subBass": 0.1822,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 309,
+      "voiceRms": 0.3931,
+      "subBass": 0.2344,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 310,
+      "voiceRms": 0.3118,
+      "subBass": 0.1904,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 311,
+      "voiceRms": 0.2611,
+      "subBass": 0.2045,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 312,
+      "voiceRms": 0.2303,
+      "subBass": 0.1766,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 313,
+      "voiceRms": 0.1952,
+      "subBass": 0.1728,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 314,
+      "voiceRms": 0.1609,
+      "subBass": 0.1947,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 315,
+      "voiceRms": 0.1167,
+      "subBass": 0.1654,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 316,
+      "voiceRms": 0.0691,
+      "subBass": 0.1455,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 317,
+      "voiceRms": 0.0571,
+      "subBass": 0.1312,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 318,
+      "voiceRms": 0.0326,
+      "subBass": 0.1294,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 319,
+      "voiceRms": 0.0016,
+      "subBass": 0.1237,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 320,
+      "voiceRms": 0.0014,
+      "subBass": 0.1126,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 321,
+      "voiceRms": 0.216,
+      "subBass": 0.1619,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 322,
+      "voiceRms": 0.4109,
+      "subBass": 0.2534,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 323,
+      "voiceRms": 0.387,
+      "subBass": 0.2391,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 324,
+      "voiceRms": 0.3805,
+      "subBass": 0.2403,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 325,
+      "voiceRms": 0.2603,
+      "subBass": 0.1799,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 326,
+      "voiceRms": 0.177,
+      "subBass": 0.1402,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 327,
+      "voiceRms": 0.2364,
+      "subBass": 0.1745,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 328,
+      "voiceRms": 0.4871,
+      "subBass": 0.2872,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 329,
+      "voiceRms": 0.3827,
+      "subBass": 0.2356,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 330,
+      "voiceRms": 0.3405,
+      "subBass": 0.204,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 331,
+      "voiceRms": 0.3118,
+      "subBass": 0.1976,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 332,
+      "voiceRms": 0.2228,
+      "subBass": 0.146,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 333,
+      "voiceRms": 0.3551,
+      "subBass": 0.2308,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 334,
+      "voiceRms": 0.3844,
+      "subBass": 0.2317,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 335,
+      "voiceRms": 0.1165,
+      "subBass": 0.1102,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 336,
+      "voiceRms": 0.1321,
+      "subBass": 0.0999,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 337,
+      "voiceRms": 0.1394,
+      "subBass": 0.0936,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 338,
+      "voiceRms": 0.3579,
+      "subBass": 0.2055,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 339,
+      "voiceRms": 0.4324,
+      "subBass": 0.2677,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 340,
+      "voiceRms": 0.352,
+      "subBass": 0.2092,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 341,
+      "voiceRms": 0.3507,
+      "subBass": 0.2193,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 342,
+      "voiceRms": 0.1717,
+      "subBass": 0.1242,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 343,
+      "voiceRms": 0.1658,
+      "subBass": 0.1225,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 344,
+      "voiceRms": 0.2735,
+      "subBass": 0.179,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 345,
+      "voiceRms": 0.158,
+      "subBass": 0.1217,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 346,
+      "voiceRms": 0.1646,
+      "subBass": 0.1198,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 347,
+      "voiceRms": 0.1116,
+      "subBass": 0.1051,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 348,
+      "voiceRms": 0.0564,
+      "subBass": 0.0872,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 349,
+      "voiceRms": 0.0597,
+      "subBass": 0.0933,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 350,
+      "voiceRms": 0.0217,
+      "subBass": 0.0803,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 351,
+      "voiceRms": 0.0074,
+      "subBass": 0.0878,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 352,
+      "voiceRms": 0.0011,
+      "subBass": 0.0856,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 353,
+      "voiceRms": 0.0001,
+      "subBass": 0.083,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 354,
+      "voiceRms": 0.0,
+      "subBass": 0.0872,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 355,
+      "voiceRms": 0.0,
+      "subBass": 0.077,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 356,
+      "voiceRms": 0.0,
+      "subBass": 0.0854,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 357,
+      "voiceRms": 0.0,
+      "subBass": 0.0746,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 358,
+      "voiceRms": 0.0,
+      "subBass": 0.0798,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 359,
+      "voiceRms": 0.0,
+      "subBass": 0.0828,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 360,
+      "voiceRms": 0.0,
+      "subBass": 0.0789,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 361,
+      "voiceRms": 0.0,
+      "subBass": 0.0821,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 362,
+      "voiceRms": 0.0,
+      "subBass": 0.0841,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 363,
+      "voiceRms": 0.0,
+      "subBass": 0.0741,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 364,
+      "voiceRms": 0.0,
+      "subBass": 0.082,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 365,
+      "voiceRms": 0.0,
+      "subBass": 0.073,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 366,
+      "voiceRms": 0.0,
+      "subBass": 0.0762,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 367,
+      "voiceRms": 0.0,
+      "subBass": 0.0738,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 368,
+      "voiceRms": 0.0,
+      "subBass": 0.0732,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 369,
+      "voiceRms": 0.0,
+      "subBass": 0.0711,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 370,
+      "voiceRms": 0.0,
+      "subBass": 0.0749,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 371,
+      "voiceRms": 0.0,
+      "subBass": 0.0698,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 372,
+      "voiceRms": 0.0,
+      "subBass": 0.0733,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 373,
+      "voiceRms": 0.0,
+      "subBass": 0.0668,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 374,
+      "voiceRms": 0.0,
+      "subBass": 0.0542,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 375,
+      "voiceRms": 0.0,
+      "subBass": 0.1605,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 376,
+      "voiceRms": 0.0,
+      "subBass": 0.2367,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 377,
+      "voiceRms": 0.0,
+      "subBass": 0.2399,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 378,
+      "voiceRms": 0.0,
+      "subBass": 0.2164,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 379,
+      "voiceRms": 0.0,
+      "subBass": 0.1989,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 380,
+      "voiceRms": 0.0,
+      "subBass": 0.194,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 381,
+      "voiceRms": 0.0,
+      "subBass": 0.1751,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 382,
+      "voiceRms": 0.0,
+      "subBass": 0.1594,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 383,
+      "voiceRms": 0.0,
+      "subBass": 0.1622,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 384,
+      "voiceRms": 0.0,
+      "subBass": 0.1591,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 385,
+      "voiceRms": 0.0,
+      "subBass": 0.1703,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 386,
+      "voiceRms": 0.0,
+      "subBass": 0.1598,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 387,
+      "voiceRms": 0.0,
+      "subBass": 0.1652,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 388,
+      "voiceRms": 0.0,
+      "subBass": 0.1468,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 389,
+      "voiceRms": 0.0,
+      "subBass": 0.1489,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 390,
+      "voiceRms": 0.0,
+      "subBass": 0.1326,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 391,
+      "voiceRms": 0.0,
+      "subBass": 0.1275,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 392,
+      "voiceRms": 0.0,
+      "subBass": 0.126,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 393,
+      "voiceRms": 0.0,
+      "subBass": 0.1258,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 394,
+      "voiceRms": 0.0,
+      "subBass": 0.1265,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 395,
+      "voiceRms": 0.0,
+      "subBass": 0.1219,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 396,
+      "voiceRms": 0.0,
+      "subBass": 0.1289,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 397,
+      "voiceRms": 0.0,
+      "subBass": 0.115,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 398,
+      "voiceRms": 0.0,
+      "subBass": 0.1124,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 399,
+      "voiceRms": 0.0,
+      "subBass": 0.1127,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 400,
+      "voiceRms": 0.0,
+      "subBass": 0.1097,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 401,
+      "voiceRms": 0.0,
+      "subBass": 0.1048,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 402,
+      "voiceRms": 0.0,
+      "subBass": 0.0991,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 403,
+      "voiceRms": 0.0,
+      "subBass": 0.104,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 404,
+      "voiceRms": 0.0,
+      "subBass": 0.0886,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 405,
+      "voiceRms": 0.0,
+      "subBass": 0.0949,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 406,
+      "voiceRms": 0.0,
+      "subBass": 0.0881,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 407,
+      "voiceRms": 0.0,
+      "subBass": 0.0871,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 408,
+      "voiceRms": 0.0,
+      "subBass": 0.0787,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 409,
+      "voiceRms": 0.0,
+      "subBass": 0.0872,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 410,
+      "voiceRms": 0.0,
+      "subBass": 0.0889,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 411,
+      "voiceRms": 0.0,
+      "subBass": 0.0821,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 412,
+      "voiceRms": 0.0,
+      "subBass": 0.0871,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 413,
+      "voiceRms": 0.0,
+      "subBass": 0.0776,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 414,
+      "voiceRms": 0.0,
+      "subBass": 0.0823,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 415,
+      "voiceRms": 0.0,
+      "subBass": 0.0733,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 416,
+      "voiceRms": 0.0,
+      "subBass": 0.0761,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 417,
+      "voiceRms": 0.0,
+      "subBass": 0.0694,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 418,
+      "voiceRms": 0.0,
+      "subBass": 0.0755,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 419,
+      "voiceRms": 0.0,
+      "subBass": 0.079,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 420,
+      "voiceRms": 0.0,
+      "subBass": 0.069,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 421,
+      "voiceRms": 0.0,
+      "subBass": 0.0744,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 422,
+      "voiceRms": 0.0,
+      "subBass": 0.0733,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 423,
+      "voiceRms": 0.0,
+      "subBass": 0.0749,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 424,
+      "voiceRms": 0.0,
+      "subBass": 0.0598,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 425,
+      "voiceRms": 0.0,
+      "subBass": 0.0744,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 426,
+      "voiceRms": 0.0,
+      "subBass": 0.0727,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 427,
+      "voiceRms": 0.0,
+      "subBass": 0.0628,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 428,
+      "voiceRms": 0.0,
+      "subBass": 0.0635,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 429,
+      "voiceRms": 0.0,
+      "subBass": 0.0681,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 430,
+      "voiceRms": 0.0,
+      "subBass": 0.0629,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 431,
+      "voiceRms": 0.0,
+      "subBass": 0.0407,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 432,
+      "voiceRms": 0.6399,
+      "subBass": 0.3698,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 433,
+      "voiceRms": 0.465,
+      "subBass": 0.2747,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 434,
+      "voiceRms": 0.4216,
+      "subBass": 0.2564,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 435,
+      "voiceRms": 0.2864,
+      "subBass": 0.1756,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 436,
+      "voiceRms": 0.1577,
+      "subBass": 0.1002,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 437,
+      "voiceRms": 0.0391,
+      "subBass": 0.0588,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 438,
+      "voiceRms": 0.0088,
+      "subBass": 0.0536,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 439,
+      "voiceRms": 0.0331,
+      "subBass": 0.0606,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 440,
+      "voiceRms": 0.0131,
+      "subBass": 0.0509,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 441,
+      "voiceRms": 0.0036,
+      "subBass": 0.054,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 442,
+      "voiceRms": 0.0002,
+      "subBass": 0.0519,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 443,
+      "voiceRms": 0.0001,
+      "subBass": 0.0529,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 444,
+      "voiceRms": 0.0001,
+      "subBass": 0.05,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 445,
+      "voiceRms": 0.0001,
+      "subBass": 0.0543,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 446,
+      "voiceRms": 0.0001,
+      "subBass": 0.0548,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 447,
+      "voiceRms": 0.0001,
+      "subBass": 0.0471,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 448,
+      "voiceRms": 0.0001,
+      "subBass": 0.049,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 449,
+      "voiceRms": 0.0001,
+      "subBass": 0.0215,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 450,
+      "voiceRms": 0.0001,
+      "subBass": 0.1577,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 451,
+      "voiceRms": 0.0001,
+      "subBass": 0.2162,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 452,
+      "voiceRms": 0.0021,
+      "subBass": 0.2168,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 453,
+      "voiceRms": 0.3018,
+      "subBass": 0.2375,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 454,
+      "voiceRms": 0.5661,
+      "subBass": 0.3902,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 455,
+      "voiceRms": 0.2418,
+      "subBass": 0.1764,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 456,
+      "voiceRms": 0.5201,
+      "subBass": 0.3385,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 457,
+      "voiceRms": 0.5285,
+      "subBass": 0.292,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 458,
+      "voiceRms": 0.4698,
+      "subBass": 0.274,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 459,
+      "voiceRms": 0.0943,
+      "subBass": 0.144,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 460,
+      "voiceRms": 0.2415,
+      "subBass": 0.1937,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 461,
+      "voiceRms": 0.4793,
+      "subBass": 0.2734,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 462,
+      "voiceRms": 0.5278,
+      "subBass": 0.3165,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 463,
+      "voiceRms": 0.2875,
+      "subBass": 0.2381,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 464,
+      "voiceRms": 0.1803,
+      "subBass": 0.1449,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 465,
+      "voiceRms": 0.4979,
+      "subBass": 0.2965,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 466,
+      "voiceRms": 0.1508,
+      "subBass": 0.1429,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 467,
+      "voiceRms": 0.1589,
+      "subBass": 0.1157,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 468,
+      "voiceRms": 0.4407,
+      "subBass": 0.2619,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 469,
+      "voiceRms": 0.4151,
+      "subBass": 0.2636,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 470,
+      "voiceRms": 0.3914,
+      "subBass": 0.2274,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 471,
+      "voiceRms": 0.3505,
+      "subBass": 0.2364,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 472,
+      "voiceRms": 0.3074,
+      "subBass": 0.1894,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 473,
+      "voiceRms": 0.145,
+      "subBass": 0.1196,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 474,
+      "voiceRms": 0.0615,
+      "subBass": 0.1125,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 475,
+      "voiceRms": 0.0181,
+      "subBass": 0.0969,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 476,
+      "voiceRms": 0.0052,
+      "subBass": 0.092,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 477,
+      "voiceRms": 0.0013,
+      "subBass": 0.1047,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 478,
+      "voiceRms": 0.0,
+      "subBass": 0.0875,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 479,
+      "voiceRms": 0.0,
+      "subBass": 0.1007,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 480,
+      "voiceRms": 0.0,
+      "subBass": 0.0882,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 481,
+      "voiceRms": 0.0,
+      "subBass": 0.0909,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 482,
+      "voiceRms": 0.0,
+      "subBass": 0.0843,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 483,
+      "voiceRms": 0.0,
+      "subBass": 0.0888,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 484,
+      "voiceRms": 0.0,
+      "subBass": 0.0843,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 485,
+      "voiceRms": 0.0,
+      "subBass": 0.09,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 486,
+      "voiceRms": 0.0,
+      "subBass": 0.0903,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 487,
+      "voiceRms": 0.0,
+      "subBass": 0.0776,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 488,
+      "voiceRms": 0.0,
+      "subBass": 0.0845,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 489,
+      "voiceRms": 0.0,
+      "subBass": 0.0765,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 490,
+      "voiceRms": 0.0,
+      "subBass": 0.0664,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 491,
+      "voiceRms": 0.0,
+      "subBass": 0.0362,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 492,
+      "voiceRms": 0.0,
+      "subBass": 0.0,
+      "inSilenceDrop": true
+    },
+    {
+      "frame": 493,
+      "voiceRms": 0.0,
+      "subBass": 0.0,
+      "inSilenceDrop": true
+    },
+    {
+      "frame": 494,
+      "voiceRms": 0.0,
+      "subBass": 0.0,
+      "inSilenceDrop": true
+    },
+    {
+      "frame": 495,
+      "voiceRms": 0.0,
+      "subBass": 0.0,
+      "inSilenceDrop": true
+    },
+    {
+      "frame": 496,
+      "voiceRms": 0.0,
+      "subBass": 0.0,
+      "inSilenceDrop": true
+    },
+    {
+      "frame": 497,
+      "voiceRms": 0.0,
+      "subBass": 0.0,
+      "inSilenceDrop": true
+    },
+    {
+      "frame": 498,
+      "voiceRms": 0.0,
+      "subBass": 0.0116,
+      "inSilenceDrop": true
+    },
+    {
+      "frame": 499,
+      "voiceRms": 0.0,
+      "subBass": 0.1321,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 500,
+      "voiceRms": 0.0,
+      "subBass": 0.2714,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 501,
+      "voiceRms": 0.0789,
+      "subBass": 0.2476,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 502,
+      "voiceRms": 0.0602,
+      "subBass": 0.2117,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 503,
+      "voiceRms": 0.5018,
+      "subBass": 0.3134,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 504,
+      "voiceRms": 0.6895,
+      "subBass": 0.4122,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 505,
+      "voiceRms": 0.6858,
+      "subBass": 0.4195,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 506,
+      "voiceRms": 0.6392,
+      "subBass": 0.3685,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 507,
+      "voiceRms": 0.6539,
+      "subBass": 0.4008,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 508,
+      "voiceRms": 0.6817,
+      "subBass": 0.4093,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 509,
+      "voiceRms": 0.5294,
+      "subBass": 0.2957,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 510,
+      "voiceRms": 0.6738,
+      "subBass": 0.3974,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 511,
+      "voiceRms": 0.6101,
+      "subBass": 0.3821,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 512,
+      "voiceRms": 0.1153,
+      "subBass": 0.1427,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 513,
+      "voiceRms": 0.1415,
+      "subBass": 0.1479,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 514,
+      "voiceRms": 0.4174,
+      "subBass": 0.2776,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 515,
+      "voiceRms": 0.4989,
+      "subBass": 0.2845,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 516,
+      "voiceRms": 0.2003,
+      "subBass": 0.1752,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 517,
+      "voiceRms": 0.4569,
+      "subBass": 0.2855,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 518,
+      "voiceRms": 0.4711,
+      "subBass": 0.289,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 519,
+      "voiceRms": 0.4187,
+      "subBass": 0.2614,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 520,
+      "voiceRms": 0.4862,
+      "subBass": 0.3202,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 521,
+      "voiceRms": 0.4834,
+      "subBass": 0.2939,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 522,
+      "voiceRms": 0.3811,
+      "subBass": 0.2564,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 523,
+      "voiceRms": 0.4414,
+      "subBass": 0.2646,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 524,
+      "voiceRms": 0.3407,
+      "subBass": 0.2298,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 525,
+      "voiceRms": 0.1438,
+      "subBass": 0.1244,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 526,
+      "voiceRms": 0.1341,
+      "subBass": 0.1173,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 527,
+      "voiceRms": 0.0506,
+      "subBass": 0.1007,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 528,
+      "voiceRms": 0.0041,
+      "subBass": 0.103,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 529,
+      "voiceRms": 0.0001,
+      "subBass": 0.1024,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 530,
+      "voiceRms": 0.0,
+      "subBass": 0.1,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 531,
+      "voiceRms": 0.0001,
+      "subBass": 0.1012,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 532,
+      "voiceRms": 0.0001,
+      "subBass": 0.1062,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 533,
+      "voiceRms": 0.0001,
+      "subBass": 0.1036,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 534,
+      "voiceRms": 0.0001,
+      "subBass": 0.0963,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 535,
+      "voiceRms": 0.0001,
+      "subBass": 0.0976,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 536,
+      "voiceRms": 0.0,
+      "subBass": 0.0909,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 537,
+      "voiceRms": 0.0001,
+      "subBass": 0.0881,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 538,
+      "voiceRms": 0.0002,
+      "subBass": 0.09,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 539,
+      "voiceRms": 0.0002,
+      "subBass": 0.0979,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 540,
+      "voiceRms": 0.0,
+      "subBass": 0.0881,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 541,
+      "voiceRms": 0.0,
+      "subBass": 0.0875,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 542,
+      "voiceRms": 0.0,
+      "subBass": 0.0859,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 543,
+      "voiceRms": 0.0,
+      "subBass": 0.0854,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 544,
+      "voiceRms": 0.0,
+      "subBass": 0.0727,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 545,
+      "voiceRms": 0.0,
+      "subBass": 0.0851,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 546,
+      "voiceRms": 0.0,
+      "subBass": 0.0841,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 547,
+      "voiceRms": 0.0,
+      "subBass": 0.0856,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 548,
+      "voiceRms": 0.0,
+      "subBass": 0.0782,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 549,
+      "voiceRms": 0.0,
+      "subBass": 0.0796,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 550,
+      "voiceRms": 0.0,
+      "subBass": 0.0758,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 551,
+      "voiceRms": 0.0,
+      "subBass": 0.0741,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 552,
+      "voiceRms": 0.0,
+      "subBass": 0.0708,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 553,
+      "voiceRms": 0.0,
+      "subBass": 0.0719,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 554,
+      "voiceRms": 0.0,
+      "subBass": 0.0723,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 555,
+      "voiceRms": 0.0,
+      "subBass": 0.0757,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 556,
+      "voiceRms": 0.0,
+      "subBass": 0.0695,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 557,
+      "voiceRms": 0.0,
+      "subBass": 0.0703,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 558,
+      "voiceRms": 0.0,
+      "subBass": 0.0707,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 559,
+      "voiceRms": 0.0,
+      "subBass": 0.0687,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 560,
+      "voiceRms": 0.0,
+      "subBass": 0.0605,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 561,
+      "voiceRms": 0.0,
+      "subBass": 0.0684,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 562,
+      "voiceRms": 0.0,
+      "subBass": 0.07,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 563,
+      "voiceRms": 0.0,
+      "subBass": 0.0706,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 564,
+      "voiceRms": 0.0,
+      "subBass": 0.0586,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 565,
+      "voiceRms": 0.0,
+      "subBass": 0.0645,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 566,
+      "voiceRms": 0.0,
+      "subBass": 0.0579,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 567,
+      "voiceRms": 0.0,
+      "subBass": 0.0564,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 568,
+      "voiceRms": 0.0,
+      "subBass": 0.0583,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 569,
+      "voiceRms": 0.0,
+      "subBass": 0.0629,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 570,
+      "voiceRms": 0.0,
+      "subBass": 0.0604,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 571,
+      "voiceRms": 0.0,
+      "subBass": 0.0601,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 572,
+      "voiceRms": 0.0,
+      "subBass": 0.0596,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 573,
+      "voiceRms": 0.0,
+      "subBass": 0.0534,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 574,
+      "voiceRms": 0.0,
+      "subBass": 0.0541,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 575,
+      "voiceRms": 0.0,
+      "subBass": 0.0529,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 576,
+      "voiceRms": 0.0,
+      "subBass": 0.0533,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 577,
+      "voiceRms": 0.0,
+      "subBass": 0.0489,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 578,
+      "voiceRms": 0.0,
+      "subBass": 0.0519,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 579,
+      "voiceRms": 0.0,
+      "subBass": 0.05,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 580,
+      "voiceRms": 0.0,
+      "subBass": 0.0462,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 581,
+      "voiceRms": 0.0,
+      "subBass": 0.0397,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 582,
+      "voiceRms": 0.0,
+      "subBass": 0.0397,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 583,
+      "voiceRms": 0.0,
+      "subBass": 0.0361,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 584,
+      "voiceRms": 0.0,
+      "subBass": 0.0365,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 585,
+      "voiceRms": 0.0,
+      "subBass": 0.0354,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 586,
+      "voiceRms": 0.0,
+      "subBass": 0.0299,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 587,
+      "voiceRms": 0.0,
+      "subBass": 0.0256,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 588,
+      "voiceRms": 0.0,
+      "subBass": 0.0203,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 589,
+      "voiceRms": 0.0,
+      "subBass": 0.0156,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 590,
+      "voiceRms": 0.0,
+      "subBass": 0.0127,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 591,
+      "voiceRms": 0.0,
+      "subBass": 0.0119,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 592,
+      "voiceRms": 0.0,
+      "subBass": 0.0108,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 593,
+      "voiceRms": 0.0,
+      "subBass": 0.0082,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 594,
+      "voiceRms": 0.0,
+      "subBass": 0.0064,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 595,
+      "voiceRms": 0.0,
+      "subBass": 0.0043,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 596,
+      "voiceRms": 0.0,
+      "subBass": 0.0024,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 597,
+      "voiceRms": 0.0,
+      "subBass": 0.0011,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 598,
+      "voiceRms": 0.0,
+      "subBass": 0.0004,
+      "inSilenceDrop": false
+    },
+    {
+      "frame": 599,
+      "voiceRms": 0.0,
+      "subBass": 0.0,
+      "inSilenceDrop": false
+    }
+  ]
+}

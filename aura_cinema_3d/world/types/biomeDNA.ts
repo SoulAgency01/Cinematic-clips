@@ -187,6 +187,82 @@ export interface BiomeCameraPresets {
   combat_overhead: BiomeCameraPreset;
 }
 
+export interface BiomePremiumTerrainSpec {
+  enabled: boolean;
+  valleyRadius: number;
+  mountainHeight: number;
+  snowLineY: number;
+  rockHex: string;
+  mossHex: string;
+  snowHex: string;
+  waterfallCliff?: {
+    enabled: boolean;
+    position: [number, number, number];
+    width: number;
+    height: number;
+  };
+}
+
+export interface BiomePremiumWaterSpec {
+  enabled: boolean;
+  levelY: number;
+  center: [number, number, number];
+  size: [number, number];
+  shallowHex: string;
+  deepHex: string;
+  reflectionStrength: number;
+  rippleStrength: number;
+  waterfall?: {
+    enabled: boolean;
+    topPos: [number, number, number];
+    bottomY: number;
+    width: number;
+  };
+}
+
+export interface BiomePremiumMeadowSpec {
+  enabled: boolean;
+  grassCount: number;
+  flowerCount: number;
+  reedCount: number;
+  rockCount: number;
+  treeCount: number;
+  treeStyle: 'pine' | 'blossom' | 'willow' | 'mixed';
+  clearCorridorHalfX?: number;
+  clearZRange?: [number, number];
+  waterExclude?: {
+    center: [number, number, number];
+    size: [number, number];
+  };
+  grassBaseHex: string;
+  grassTipHex: string;
+  flowerHexes: string[];
+}
+
+export interface BiomePremiumMistSpec {
+  enabled: boolean;
+  mistColorHex: string;
+  mistOpacity: number;
+  mistBaseY: number;
+  mistHeight: number;
+  bloomPositions?: Array<{
+    position: [number, number, number];
+    colorHex: string;
+    size: number;
+    intensity: number;
+  }>;
+}
+
+export interface BiomePremiumWorldSpec {
+  enabled: boolean;
+  terrain?: BiomePremiumTerrainSpec;
+  water?: BiomePremiumWaterSpec;
+  meadow?: BiomePremiumMeadowSpec;
+  mist?: BiomePremiumMistSpec;
+  disableFlatHorizonRings?: boolean;
+  sunDir?: [number, number, number];
+}
+
 export interface BiomeDNA {
   id: string;
   name: string;
@@ -202,4 +278,5 @@ export interface BiomeDNA {
   horizon: BiomeHorizonSpec;
   foregroundFraming: BiomeForegroundFramingSpec;
   cameraPresets: BiomeCameraPresets;
+  premiumWorld?: BiomePremiumWorldSpec;
 }

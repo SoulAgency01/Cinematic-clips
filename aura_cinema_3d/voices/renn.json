@@ -1,0 +1,43 @@
+{
+  "characterId": "renn",
+  "displayName": "Renn",
+  "archetype": "Calm Deadpan Hero",
+  "voiceDesignPrompt": "Young man in his early twenties, calm low-baritone voice with a slight effortless rasp, ultra-relaxed dry deadpan delivery, measured slow pacing, zero theatrical hype, crisp studio close-mic warmth.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/renn_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": {
+    "exaggeration": 0.28,
+    "cfgWeight": 0.58,
+    "temperature": 0.68,
+    "seed": 4101
+  },
+  "qwen3Tts": {
+    "instruct": "Speak slowly, calmly, and deadpan with dry subtle amusement.",
+    "pace": 0.90
+  },
+  "voiceStudioLocal": {
+    "model": "chatterbox",
+    "voice": "renn",
+    "speed": 0.90
+  },
+  "localFallback": {
+    "voiceId": "am_onyx",
+    "edgeTtsVoice": "en-US-AndrewMultilingualNeural",
+    "edgeRate": "-8%",
+    "edgePitch": "-10Hz",
+    "speed": 0.90,
+    "pitchSemitones": -1.4,
+    "formantShift": 0.95,
+    "pan": -0.22
+  },
+  "acousticChain": {
+    "highpassHz": 85,
+    "lowShelfDb": 3.0,
+    "lowShelfHz": 125,
+    "presenceDb": 1.6,
+    "presenceHz": 2900,
+    "reverbMix": 0.04,
+    "reverbDecayMs": 140,
+    "compressorRatio": 3.2
+  }
+}
