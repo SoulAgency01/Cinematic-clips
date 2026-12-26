@@ -25,6 +25,8 @@ const BASE_COUNTS: Record<Exclude<WeatherKind, 'none'>, number> = {
   arcane_motes: 100,
   golden_dust: 80,
   storm_sparks: 90,
+  blossom_petals: 95,
+  warm_fireflies: 72,
 };
 
 const WEATHER_SEEDS: Record<Exclude<WeatherKind, 'none'>, number> = {
@@ -33,6 +35,8 @@ const WEATHER_SEEDS: Record<Exclude<WeatherKind, 'none'>, number> = {
   arcane_motes: 5519,
   golden_dust: 8831,
   storm_sparks: 9371,
+  blossom_petals: 6427,
+  warm_fireflies: 7919,
 };
 
 function wrap(val: number, min: number, max: number): number {
@@ -131,6 +135,28 @@ export const WeatherParticles: React.FC<{
           fog: false,
         });
         break;
+      case 'blossom_petals':
+        geo = new THREE.PlaneGeometry(0.068, 0.042);
+        mat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color('#ffffff'),
+          transparent: true,
+          opacity: 0.88,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          fog: true,
+        });
+        break;
+      case 'warm_fireflies':
+        geo = new THREE.SphereGeometry(0.032, 8, 6);
+        mat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color('#ffffff'),
+          transparent: true,
+          opacity: 0.85,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          fog: false,
+        });
+        break;
       case 'storm_sparks':
         geo = new THREE.CylinderGeometry(0.005, 0.011, 0.36, 3, 1);
         mat = new THREE.MeshBasicMaterial({
@@ -196,6 +222,16 @@ export const WeatherParticles: React.FC<{
         scratch.altB.set('#fff1c9');
         scratch.color.copy(scratch.altA).lerp(scratch.altB, s.tone);
         if (customCol) scratch.color.lerp(customCol, 0.4);
+      } else if (weather === 'blossom_petals') {
+        scratch.altA.set('#ffd2de');
+        scratch.altB.set('#fff4f7');
+        scratch.color.copy(scratch.altA).lerp(scratch.altB, s.tone);
+        if (customCol) scratch.color.lerp(customCol, 0.35);
+      } else if (weather === 'warm_fireflies') {
+        scratch.altA.set('#ffbe4a');
+        scratch.altB.set('#ffe985');
+        scratch.color.copy(scratch.altA).lerp(scratch.altB, s.tone);
+        if (customCol) scratch.color.lerp(customCol, 0.3);
       } else {
         // storm_sparks
         scratch.altA.set('#5bc0ff');
@@ -280,6 +316,35 @@ export const WeatherParticles: React.FC<{
         dummy.position.set(x, y, z);
         dummy.rotation.set(t * 0.4 + s.phase, t * 0.5, 0);
         dummy.scale.setScalar(s.scale * twinkle);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+    } else if (weather === 'blossom_petals') {
+      material.opacity = 0.85;
+
+      for (let i = 0; i < seeds.length; i++) {
+        const s = seeds[i];
+        const y = wrap(s.y - t * 0.52 * s.speed, 0.15, 7.6);
+        const x = wrap(s.x + t * 0.65 * s.speed + Math.sin(t * 1.4 + s.phase) * 0.65, -13.0, 13.0);
+        const z = s.z + Math.cos(t * 1.1 + s.phase * 1.3) * 0.65;
+        dummy.position.set(x, y, z);
+        dummy.rotation.set(t * 1.9 + s.phase, t * 1.4 + s.phase * 0.7, Math.sin(t * 2.2 + s.phase) * 0.9);
+        dummy.scale.setScalar(0.85 + s.scale * 0.55);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+    } else if (weather === 'warm_fireflies') {
+      material.opacity = 0.76 + bass * 0.16;
+
+      for (let i = 0; i < seeds.length; i++) {
+        const s = seeds[i];
+        const y = wrap(s.y * 0.48 + 0.4 + Math.sin(t * 0.9 + s.phase) * 0.45, 0.35, 5.2);
+        const x = s.x + Math.sin(t * 0.55 + s.phase) * 1.15;
+        const z = s.z + Math.cos(t * 0.48 + s.phase * 1.2) * 1.05;
+        const blink = 0.22 + 0.95 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.6 + s.phase * 2.3), 2.0);
+        dummy.position.set(x, y, z);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.setScalar(s.scale * blink);
         dummy.updateMatrix();
         mesh.setMatrixAt(i, dummy.matrix);
       }

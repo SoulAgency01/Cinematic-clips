@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "soundFile": "C:\\cinematic_clips\\renders\\aura_v_3d_test\\wave4a_voices\\line_06.wav",
+    "duration": 0.87
+  },
+  "mouthCues": [
+    {
+      "start": 0.0,
+      "end": 0.05,
+      "value": "B"
+    },
+    {
+      "start": 0.05,
+      "end": 0.09,
+      "value": "G"
+    },
+    {
+      "start": 0.09,
+      "end": 0.16,
+      "value": "E"
+    },
+    {
+      "start": 0.16,
+      "end": 0.65,
+      "value": "B"
+    },
+    {
+      "start": 0.65,
+      "end": 0.72,
+      "value": "E"
+    },
+    {
+      "start": 0.72,
+      "end": 0.86,
+      "value": "F"
+    },
+    {
+      "start": 0.86,
+      "end": 0.87,
+      "value": "X"
+    }
+  ]
+}

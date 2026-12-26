@@ -1,0 +1,83 @@
+{
+  "id": "whispering_willow_bridge",
+  "name": "Whispering Willow Bridge",
+  "archetype": "forest",
+  "seed": 5512,
+  "mood": "afternoon_breeze",
+  "combatClearRadius": 3.0,
+  "ground": {
+    "surfaceType": "mossy_earth",
+    "baseHex": "#627858",
+    "accentHex": "#a3b592",
+    "fbmScale": 2.0,
+    "puddleCoverage": 0.32,
+    "reflectionStrength": 0.45,
+    "crackIntensity": 0.2,
+    "rippleStrength": 0.16,
+    "size": 46
+  },
+  "architecture": {
+    "layout": "clearing",
+    "radius": 7.0,
+    "scale": 1.0,
+    "windowGlowHex": "#ffe1a6",
+    "bannerHex": "#d68c9a",
+    "stoneHex": "#b8b4aa",
+    "trimHex": "#735a42",
+    "structures": [
+      { "id": "wb_bridge_main", "kind": "stone_bridge", "position": [0, 0, -4.4], "rotationY": 0, "width": 8.6, "depth": 2.6, "colorHex": "#b8b4aa", "glowHex": "#ffe1a6" },
+      { "id": "wb_willow_w0", "kind": "willow_tree", "position": [-5.0, 0, -2.2], "rotationY": 0.35, "width": 2.8, "height": 6.6, "colorHex": "#88c27a" },
+      { "id": "wb_willow_e0", "kind": "willow_tree", "position": [5.1, 0, -2.4], "rotationY": -0.45, "width": 2.9, "height": 6.8, "colorHex": "#f2b8c8" },
+      { "id": "wb_willow_w1", "kind": "willow_tree", "position": [-5.6, 0, -7.8], "rotationY": 0.85, "width": 3.0, "height": 7.2, "colorHex": "#78b36c" },
+      { "id": "wb_willow_e1", "kind": "willow_tree", "position": [5.5, 0, -8.2], "rotationY": -0.65, "width": 2.8, "height": 6.9, "colorHex": "#7ab872" },
+
+      { "id": "wb_rail_l", "kind": "dais", "position": [-3.4, 0, -1.6], "rotationY": 0, "width": 2.2, "height": 0.92, "depth": 0.42, "colorHex": "#b8b4aa" },
+      { "id": "wb_flower_l", "kind": "flower_box", "position": [-3.8, 0, 1.8], "rotationY": 0.5, "variant": 0 },
+      { "id": "wb_flower_r", "kind": "flower_box", "position": [3.8, 0, 1.6], "rotationY": -0.4, "variant": 1 },
+      { "id": "wb_bench_r", "kind": "courtyard_bench", "position": [4.2, 0, 0.2], "rotationY": -1.2 },
+      { "id": "wb_lantern_w", "kind": "lantern", "position": [-3.8, 0, -1.2], "height": 2.8, "glowHex": "#ffe1a6", "variant": 0 },
+      { "id": "wb_lantern_e", "kind": "lantern", "position": [3.8, 0, -1.2], "height": 2.8, "glowHex": "#ffe1a6", "variant": 1 }
+    ]
+  },
+  "microScatter": {
+    "density": 150,
+    "items": ["moss_tuft", "fallen_leaves", "chipped_stone"],
+    "edgeMargin": 0.55,
+    "maxRadius": 10.5
+  },
+  "atmosphere": {
+    "fogDensity": 0.009,
+    "fogHeightFalloff": 0.12,
+    "fogHex": "#b5dbdf",
+    "skyTopHex": "#4f95de",
+    "skyHorizonHex": "#fde0b4",
+    "celestialBody": "sun",
+    "stormLightning": false,
+    "godRays": {
+      "enabled": true,
+      "count": 4,
+      "colorHex": "#ffe7ba",
+      "intensity": 0.30,
+      "angleDeg": -18
+    },
+    "weather": "blossom_petals"
+  },
+  "horizon": {
+    "silhouetteType": "forest_canopy",
+    "layers": 3,
+    "hazeHex": "#c2d9cb"
+  },
+  "foregroundFraming": {
+    "enabled": false,
+    "elements": []
+  },
+  "cameraPresets": {
+    "establishing": {
+      "fromPos": [0.8, 1.5, 5.2],
+      "toPos": [-0.4, 1.45, 4.4],
+      "fromLook": [0, 1.4, -2.5],
+      "toLook": [0, 1.4, -3.5],
+      "fov": 46
+    }
+  }
+}

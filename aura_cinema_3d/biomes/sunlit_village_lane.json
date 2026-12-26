@@ -1,0 +1,91 @@
+{
+  "id": "sunlit_village_lane",
+  "name": "Sunlit Village Lane",
+  "archetype": "street",
+  "seed": 4401,
+  "mood": "morning_sunlight",
+  "combatClearRadius": 2.8,
+  "ground": {
+    "surfaceType": "cobblestone",
+    "baseHex": "#8a8072",
+    "accentHex": "#c9bca4",
+    "fbmScale": 2.4,
+    "puddleCoverage": 0.22,
+    "reflectionStrength": 0.35,
+    "crackIntensity": 0.24,
+    "rippleStrength": 0.12,
+    "size": 44
+  },
+  "architecture": {
+    "layout": "corridor_plaza",
+    "radius": 6.4,
+    "scale": 1.0,
+    "windowGlowHex": "#ffd68a",
+    "bannerHex": "#c84638",
+    "stoneHex": "#c9bea9",
+    "trimHex": "#78563a",
+    "structures": [
+      { "id": "sv_house_w0", "kind": "townhouse", "position": [-5.8, 0, 3.2], "rotationY": 1.57, "width": 3.8, "height": 8.2, "depth": 3.2, "colorHex": "#dcd0ba", "glowHex": "#ffd68a", "variant": 0 },
+      { "id": "sv_house_e0", "kind": "townhouse", "position": [5.9, 0, 3.0], "rotationY": -1.57, "width": 3.8, "height": 8.6, "depth": 3.2, "colorHex": "#d8ccb4", "glowHex": "#ffd68a", "variant": 1 },
+      { "id": "sv_house_w1", "kind": "townhouse", "position": [-5.7, 0, -1.2], "rotationY": 1.57, "width": 3.9, "height": 9.2, "depth": 3.3, "colorHex": "#e0d4be", "glowHex": "#ffd68a", "variant": 2 },
+      { "id": "sv_house_e1", "kind": "townhouse", "position": [5.8, 0, -1.4], "rotationY": -1.57, "width": 3.9, "height": 8.4, "depth": 3.3, "colorHex": "#d6cab2", "glowHex": "#ffd68a", "variant": 3 },
+      { "id": "sv_house_w2", "kind": "townhouse", "position": [-5.8, 0, -5.6], "rotationY": 1.57, "width": 3.8, "height": 8.8, "depth": 3.2, "colorHex": "#dcd0ba", "glowHex": "#ffd68a", "variant": 1 },
+      { "id": "sv_house_e2", "kind": "townhouse", "position": [5.8, 0, -5.8], "rotationY": -1.57, "width": 3.8, "height": 9.0, "depth": 3.2, "colorHex": "#dfd3bd", "glowHex": "#ffd68a", "variant": 0 },
+
+      { "id": "sv_awning_w0", "kind": "market_awning", "position": [-4.05, 0, 2.4], "rotationY": 1.57, "width": 3.2, "depth": 1.45, "colorHex": "#c84638", "variant": 0 },
+      { "id": "sv_awning_e0", "kind": "market_awning", "position": [4.1, 0, -1.2], "rotationY": -1.57, "width": 3.2, "depth": 1.45, "colorHex": "#3b6e8c", "variant": 1 },
+
+      { "id": "sv_flower_w0", "kind": "flower_box", "position": [-3.6, 0, 0.2], "rotationY": 1.57, "variant": 0 },
+      { "id": "sv_flower_e0", "kind": "flower_box", "position": [3.6, 0, 1.4], "rotationY": -1.57, "variant": 1 },
+      { "id": "sv_flower_w1", "kind": "flower_box", "position": [-3.6, 0, -3.4], "rotationY": 1.57, "variant": 2 },
+      { "id": "sv_flower_e1", "kind": "flower_box", "position": [3.6, 0, -3.6], "rotationY": -1.57, "variant": 3 },
+
+      { "id": "sv_bench_e0", "kind": "courtyard_bench", "position": [3.55, 0, 3.6], "rotationY": -1.57 },
+      { "id": "sv_tree_w", "kind": "willow_tree", "position": [-4.6, 0, -8.8], "rotationY": 0.4, "width": 2.4, "height": 6.2, "colorHex": "#78b36a" },
+      { "id": "sv_tree_e", "kind": "willow_tree", "position": [4.8, 0, -9.2], "rotationY": -0.3, "width": 2.5, "height": 6.6, "colorHex": "#82bd72" },
+
+      { "id": "sv_arch_n", "kind": "gothic_arch", "position": [0, 0, -11.6], "rotationY": 0, "width": 5.4, "height": 7.4, "depth": 1.4, "colorHex": "#c9bea9", "variant": 0 }
+    ]
+  },
+  "microScatter": {
+    "density": 140,
+    "items": ["crate", "barrel", "cobble_relief", "fallen_leaves"],
+    "edgeMargin": 0.55,
+    "maxRadius": 9.8
+  },
+  "atmosphere": {
+    "fogDensity": 0.009,
+    "fogHeightFalloff": 0.12,
+    "fogHex": "#b8d6f0",
+    "skyTopHex": "#4a8ee8",
+    "skyHorizonHex": "#fbe4b8",
+    "celestialBody": "sun",
+    "stormLightning": false,
+    "godRays": {
+      "enabled": true,
+      "count": 4,
+      "colorHex": "#ffe8b3",
+      "intensity": 0.34,
+      "angleDeg": 24
+    },
+    "weather": "golden_dust"
+  },
+  "horizon": {
+    "silhouetteType": "gothic_rooftops",
+    "layers": 2,
+    "hazeHex": "#d8ceb8"
+  },
+  "foregroundFraming": {
+    "enabled": false,
+    "elements": []
+  },
+  "cameraPresets": {
+    "establishing": {
+      "fromPos": [-0.5, 1.55, 6.2],
+      "toPos": [0.35, 1.48, 3.8],
+      "fromLook": [0, 1.5, -2.5],
+      "toLook": [0, 1.4, -5.0],
+      "fov": 45
+    }
+  }
+}

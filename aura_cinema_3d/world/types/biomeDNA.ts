@@ -5,7 +5,10 @@ export type MoodPreset =
   | 'crimson_eclipse'
   | 'golden_dusk'
   | 'fog_silhouette'
-  | 'moonlit_mist';
+  | 'moonlit_mist'
+  | 'morning_sunlight'
+  | 'afternoon_breeze'
+  | 'cozy_amber_dusk';
 
 export type GroundSurfaceType =
   | 'cobblestone'
@@ -39,7 +42,14 @@ export type StructureKind =
   | 'throne_seat'
   | 'stained_lancet'
   | 'gnarled_tree'
-  | 'wall_sconce';
+  | 'wall_sconce'
+  | 'market_awning'
+  | 'stone_bridge'
+  | 'willow_tree'
+  | 'courtyard_bench'
+  | 'tea_table'
+  | 'lantern_string'
+  | 'flower_box';
 
 export type MicroScatterItem =
   | 'chipped_stone'
@@ -52,7 +62,7 @@ export type MicroScatterItem =
   | 'moss_tuft'
   | 'sword_rack_edge';
 
-export type CelestialBody = 'moon' | 'crimson_eclipse' | 'none';
+export type CelestialBody = 'moon' | 'crimson_eclipse' | 'sun' | 'none';
 
 export type WeatherKind =
   | 'rain_streaks'
@@ -60,6 +70,8 @@ export type WeatherKind =
   | 'arcane_motes'
   | 'golden_dust'
   | 'storm_sparks'
+  | 'blossom_petals'
+  | 'warm_fireflies'
   | 'none';
 
 export type HorizonSilhouetteType =

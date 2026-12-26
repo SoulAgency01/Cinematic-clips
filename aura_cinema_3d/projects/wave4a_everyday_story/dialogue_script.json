@@ -1,0 +1,97 @@
+{
+  "projectId": "wave4a_everyday_story",
+  "title": "The Golden Loaf (Wave 4A Everyday Storytelling Showcase)",
+  "fps": 30,
+  "durationFrames": 600,
+  "durationSec": 20.0,
+  "sampleRate": 48000,
+  "masterWavPath": "renders/aura_v_3d_test/wave4a_master_20s.wav",
+  "publicAudioSrc": "aura_3d_test/wave4a_master_20s.wav",
+  "envelopePath": "aura_cinema_3d/projects/wave4a_everyday_story/wave4a_audio_envelope.json",
+  "silenceDrop": {
+    "startFrame": 492,
+    "endFrame": 499,
+    "startSec": 16.4,
+    "endSec": 16.62
+  },
+  "dialogueCues": [
+    {
+      "id": "line_01",
+      "speakerId": "pip",
+      "voiceProfile": "pip_cheerful",
+      "startFrame": 24,
+      "endFrame": 87,
+      "startSec": 0.8,
+      "endSec": 2.9,
+      "text": "Fresh out the oven—the King paid ten gold for this!",
+      "wavPath": "renders/aura_v_3d_test/wave4a_voices/line_01.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave4a_everyday_story/lipsync/line_01.lipsync.json",
+      "captionAccentHex": "#ffd078"
+    },
+    {
+      "id": "line_02",
+      "speakerId": "renn",
+      "voiceProfile": "renn_dry",
+      "startFrame": 105,
+      "endFrame": 159,
+      "startSec": 3.5,
+      "endSec": 5.3,
+      "text": "Ten gold for bread?",
+      "wavPath": "renders/aura_v_3d_test/wave4a_voices/line_02.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave4a_everyday_story/lipsync/line_02.lipsync.json",
+      "captionAccentHex": "#9ae2ff"
+    },
+    {
+      "id": "line_03",
+      "speakerId": "pip",
+      "voiceProfile": "pip_cheerful",
+      "startFrame": 216,
+      "endFrame": 279,
+      "startSec": 7.2,
+      "endSec": 9.3,
+      "text": "Careful—he guards it like his crown.",
+      "wavPath": "renders/aura_v_3d_test/wave4a_voices/line_03.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave4a_everyday_story/lipsync/line_03.lipsync.json",
+      "captionAccentHex": "#ffd078"
+    },
+    {
+      "id": "line_04",
+      "speakerId": "king",
+      "voiceProfile": "king_regal",
+      "startFrame": 303,
+      "endFrame": 354,
+      "startSec": 10.1,
+      "endSec": 11.8,
+      "text": "Actually... I guard it better.",
+      "wavPath": "renders/aura_v_3d_test/wave4a_voices/line_04.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave4a_everyday_story/lipsync/line_04.lipsync.json",
+      "captionAccentHex": "#ffb142"
+    },
+    {
+      "id": "line_05",
+      "speakerId": "pip",
+      "voiceProfile": "pip_cheerful",
+      "startFrame": 432,
+      "endFrame": 486,
+      "startSec": 14.4,
+      "endSec": 16.2,
+      "text": "Wait—did you take a bite?!",
+      "wavPath": "renders/aura_v_3d_test/wave4a_voices/line_05.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave4a_everyday_story/lipsync/line_05.lipsync.json",
+      "captionAccentHex": "#ffd078"
+    },
+    {
+      "id": "line_06",
+      "speakerId": "renn",
+      "voiceProfile": "renn_dry",
+      "startFrame": 501,
+      "endFrame": 531,
+      "startSec": 16.7,
+      "endSec": 17.7,
+      "text": "Quality control.",
+      "wavPath": "renders/aura_v_3d_test/wave4a_voices/line_06.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave4a_everyday_story/lipsync/line_06.lipsync.json",
+      "captionAccentHex": "#9ae2ff"
+    }
+  ]
+}

@@ -98,8 +98,8 @@ const MIST_PUFF_FRAG = /* glsl */ `
     float softCore = smoothstep(0.65, 0.0, r) * (0.65 + wisp * 0.35);
 
     vec3 col = mix(uTintColor, uCoreColor, clamp(softCore * 0.72 + wisp * 0.25, 0.0, 1.0));
-    float alpha = clamp(radial * (0.48 + wisp * 0.52) * vPuffAlpha, 0.0, 0.58);
-    gl_FragColor = vec4(col * 1.18, alpha);
+    float alpha = clamp(radial * (0.42 + wisp * 0.44) * vPuffAlpha, 0.0, 0.44);
+    gl_FragColor = vec4(col * 1.08, alpha);
   }
 `;
 
@@ -192,12 +192,12 @@ function buildMistSeeds(seed: number): MistPuffSeed[] {
     out.push({
       phaseOffset: i / MIST_PUFF_COUNT + rng() * 0.04,
       lateralDrift: (rng() - 0.5) * 0.24,
-      riseHeight: 0.14 + rng() * 0.24,
-      forwardReach: 0.42 + rng() * 0.58,
+      riseHeight: 0.26 + rng() * 0.36,
+      forwardReach: 0.16 + rng() * 0.24,
       rollBase: rng() * Math.PI * 2,
       rollSpeed: (rng() - 0.5) * 1.4,
-      sizeStart: 0.11 + rng() * 0.06,
-      sizeEnd: 0.34 + rng() * 0.16,
+      sizeStart: 0.08 + rng() * 0.04,
+      sizeEnd: 0.20 + rng() * 0.10,
       swirlAmp: 0.03 + rng() * 0.045,
       seedVal: rng(),
     });

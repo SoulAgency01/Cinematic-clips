@@ -9,18 +9,21 @@ export interface ReflectiveGroundProps {
   frameState: WorldFrameState;
   fogColor?: string;
   fogDensity?: number;
+  visible?: boolean;
 }
 
 /**
  * True planar mirror Reflector floor fused with procedural stone/marble/arena/obsidian/moss
  * shaders, high-contrast fbm puddle wetness masking, deterministic raindrop ripple rings,
  * Fresnel reflection boost, distance fog fade, and a transparent contact-shadow receiver.
+ * Enforces an ancestor-chain visibility guard so inactive mounted biomes skip Reflector passes.
  */
 export const ReflectiveGround: React.FC<ReflectiveGroundProps> = ({
   spec,
   frameState,
   fogColor = '#121829',
   fogDensity = 0.022,
+  visible = true,
 }) => {
   const preset = resolveQualityPreset(frameState.quality);
   const floorSize = spec.size ?? 88;
@@ -40,6 +43,15 @@ export const ReflectiveGround: React.FC<ReflectiveGroundProps> = ({
     });
 
     refl.renderOrder = 0;
+    const origOnBeforeRender = refl.onBeforeRender.bind(refl);
+    refl.onBeforeRender = (renderer, scene, camera, gArg, mArg, grpArg) => {
+      let node: THREE.Object3D | null = refl;
+      while (node) {
+        if (!node.visible) return;
+        node = node.parent;
+      }
+      origOnBeforeRender(renderer, scene, camera, gArg, mArg, grpArg);
+    };
     const mat = refl.material as THREE.ShaderMaterial;
     mat.uniforms.uBaseColor.value = new THREE.Color(spec.baseHex);
     mat.uniforms.uAccentColor.value = new THREE.Color(spec.accentHex);
@@ -78,8 +90,9 @@ export const ReflectiveGround: React.FC<ReflectiveGroundProps> = ({
   u.uSubBass.value = frameState.subBass;
   u.uFogSilhouette.value = frameState.fogSilhouetteIntensity;
 
+  reflector.visible = visible;
   return (
-    <group name="aura_reflective_ground">
+    <group name="aura_reflective_ground" visible={visible}>
       <primitive object={reflector} position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} />
       <mesh
         position={[0, 0.004, 0]}

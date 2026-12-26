@@ -10,7 +10,12 @@ export type EyeMode =
   | 'angry_glow'
   | 'blink'
   | 'focused_glare'
-  | 'hit_shock';
+  | 'hit_shock'
+  | 'one_eye_wink'
+  | 'smug_closed_eyes'
+  | 'shy_softened_eyes'
+  | 'stunned_jaw_drop'
+  | 'suspicious_squint';
 export type BrowMode =
   | 'neutral'
   | 'raised'
@@ -31,7 +36,9 @@ export type MouthCue =
   | 'smirk_half'
   | 'battle_snarl'
   | 'grit_teeth'
-  | 'hit_shock';
+  | 'hit_shock'
+  | 'stunned_jaw_drop'
+  | 'smug_smile';
 
 /**
  * Maps declarative CombatExpressionId into FaceDecalSystem v2 + combat modes.
@@ -107,13 +114,15 @@ export function getWheatStrawAnchor(mouth: MouthCue): {
 } {
   switch (mouth) {
     case 'smirk_half':
+    case 'smug_smile':
       return {offset: [0.062, -0.106, 0.332], rotZ: -0.38};
     case 'battle_snarl':
       return {offset: [0.064, -0.114, 0.332], rotZ: -0.44};
     case 'grit_teeth':
       return {offset: [0.060, -0.120, 0.332], rotZ: -0.50};
     case 'hit_shock':
-      return {offset: [0.056, -0.146, 0.332], rotZ: -0.78};
+    case 'stunned_jaw_drop':
+      return {offset: [0.058, -0.148, 0.332], rotZ: -0.80};
     case 'D':
     case 'H':
       return {offset: [0.056, -0.138, 0.332], rotZ: -0.70};
@@ -179,13 +188,21 @@ export function drawFaceToCanvasV2(
   // --- Soft Nose-Bridge & Cheek Warmth ---
   if (dna.faceStyle !== 'stern_glow') {
     ctx.save();
-    const blushCol = dna.faceStyle === 'vinyl_friendly' ? 'rgba(135, 58, 32, 0.16)' : 'rgba(218, 122, 98, 0.16)';
+    const shyBoost = eye === 'shy_softened_eyes' || eye === 'smug_closed_eyes';
+    const blushCol =
+      dna.faceStyle === 'vinyl_friendly'
+        ? shyBoost
+          ? 'rgba(215, 86, 62, 0.34)'
+          : 'rgba(135, 58, 32, 0.16)'
+        : shyBoost
+          ? 'rgba(235, 118, 102, 0.30)'
+          : 'rgba(218, 122, 98, 0.16)';
     for (const bx of [268, 756]) {
-      const g = ctx.createRadialGradient(bx, 584, 10, bx, 584, 118);
+      const g = ctx.createRadialGradient(bx, 584, 10, bx, 584, shyBoost ? 132 : 118);
       g.addColorStop(0, blushCol);
       g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g;
-      ctx.fillRect(bx - 130, 464, 260, 240);
+      ctx.fillRect(bx - 135, 458, 270, 250);
     }
     // Very faint stylized under-nose contour shadow (keeps clean Roblox/anime nose-free silhouette)
     const noseG = ctx.createRadialGradient(512, 598, 6, 512, 598, 60);
@@ -246,13 +263,18 @@ export function drawFaceToCanvasV2(
     ctx.save();
 
     if (dna.faceStyle === 'stern_glow') {
-      if (eye === 'blink') {
+      if (eye === 'blink' || eye === 'smug_closed_eyes' || (eye === 'one_eye_wink' && isRight)) {
         ctx.strokeStyle = '#1c120d';
         ctx.lineWidth = 22;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(cx - 86, eyeY + 14);
-        ctx.lineTo(cx + 86, eyeY + 14);
+        if (eye === 'smug_closed_eyes' || eye === 'one_eye_wink') {
+          ctx.moveTo(cx - 84, eyeY + 20);
+          ctx.quadraticCurveTo(cx, eyeY - 18, cx + 84, eyeY + 20);
+        } else {
+          ctx.moveTo(cx - 86, eyeY + 14);
+          ctx.lineTo(cx + 86, eyeY + 14);
+        }
         ctx.stroke();
         ctx.restore();
         return;
@@ -266,8 +288,8 @@ export function drawFaceToCanvasV2(
       ctx.fillRect(cx - 135, eyeY - 90, 270, 180);
 
       // Fierce glowing amber trapezoidal eye
-      const isGlare = eye === 'focused_glare';
-      const isShock = eye === 'hit_shock';
+      const isGlare = eye === 'focused_glare' || eye === 'suspicious_squint';
+      const isShock = eye === 'hit_shock' || eye === 'stunned_jaw_drop';
       const outerRaise = isGlare ? -34 : isShock ? -42 : -26;
       const innerDip = isGlare ? 20 : isShock ? -20 : 8;
       const botDrop = isGlare ? 26 : isShock ? 72 : 42;
@@ -341,29 +363,74 @@ export function drawFaceToCanvasV2(
       return;
     }
 
+    // Playful upward closed smile arc (^ ^) for smug_closed_eyes or right-eye wink
+    if (eye === 'smug_closed_eyes' || (eye === 'one_eye_wink' && isRight)) {
+      ctx.strokeStyle = '#1a110e';
+      ctx.lineWidth = 19;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - 78, eyeY + 18);
+      ctx.quadraticCurveTo(cx, eyeY - 26, cx + 78, eyeY + 18);
+      ctx.stroke();
+      if (eye === 'one_eye_wink') {
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(cx + 80, eyeY + 10);
+        ctx.quadraticCurveTo(cx + 96, eyeY + 2, cx + 102, eyeY - 12);
+        ctx.stroke();
+      }
+      ctx.restore();
+      return;
+    }
+
     if (dna.faceStyle === 'vinyl_friendly') {
       // Pip: expressive dark vinyl eyes with deep iris warmth + dual specular catchlights
       const ox = gx * 18;
       const oy = gy * 12;
 
-      if (eye === 'hit_shock') {
+      if (eye === 'hit_shock' || eye === 'stunned_jaw_drop') {
         // Wide anime shock sclera + shrunk trembling pinpoint pupil
         ctx.fillStyle = '#f8f5f0';
         ctx.strokeStyle = '#150d0a';
         ctx.lineWidth = 14;
         ctx.beginPath();
-        ctx.ellipse(cx + ox * 0.4, eyeY + oy * 0.4, 74, 82, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx + ox * 0.4, eyeY + oy * 0.4, 74, eye === 'stunned_jaw_drop' ? 86 : 82, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = '#120b09';
         ctx.beginPath();
-        ctx.arc(cx + ox, eyeY + oy, 16, 0, Math.PI * 2);
+        ctx.arc(cx + ox, eyeY + oy, eye === 'stunned_jaw_drop' ? 12 : 16, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
         ctx.arc(cx + ox - 6, eyeY + oy - 6, 5.5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
+        return;
+      }
+
+      if (eye === 'suspicious_squint') {
+        ctx.fillStyle = '#f5f0ea';
+        ctx.strokeStyle = '#150d0a';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.roundRect(cx - 70, eyeY - 12, 140, 34, 16);
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = dna.palette.eyePrimary;
+        ctx.beginPath();
+        ctx.arc(cx + ox * 0.8, eyeY + 5 + oy * 0.4, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0c0907';
+        ctx.beginPath();
+        ctx.arc(cx + ox * 0.8, eyeY + 5 + oy * 0.4, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.beginPath();
+        ctx.roundRect(cx - 70, eyeY - 12, 140, 34, 16);
+        ctx.stroke();
         ctx.restore();
         return;
       }
@@ -408,8 +475,9 @@ export function drawFaceToCanvasV2(
         return;
       }
 
-      const rx = eye === 'wide_nervous' ? 44 : 40;
-      const ry = eye === 'wide_nervous' ? 68 : 58;
+      const isShy = eye === 'shy_softened_eyes';
+      const rx = eye === 'wide_nervous' || isShy ? 45 : 40;
+      const ry = eye === 'wide_nervous' || isShy ? 68 : 58;
 
       const irisG = ctx.createLinearGradient(cx, eyeY - ry, cx, eyeY + ry);
       irisG.addColorStop(0, '#120b09');
@@ -422,28 +490,34 @@ export function drawFaceToCanvasV2(
 
       // Upper lid crisp dark cap
       ctx.strokeStyle = '#150d0a';
-      ctx.lineWidth = 12;
+      ctx.lineWidth = isShy ? 10 : 12;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.arc(cx + ox, eyeY + oy - 4, rx + 2, Math.PI * 1.15, Math.PI * 1.85);
       ctx.stroke();
 
-      // Dual specular catchlights
+      // Dual/Triple specular catchlights (extra anime sparkle on shy_softened_eyes!)
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.ellipse(cx + ox - 12, eyeY + oy - 22, 13, 18, -0.22, 0, Math.PI * 2);
+      ctx.ellipse(cx + ox - 12, eyeY + oy - 22, isShy ? 16 : 13, isShy ? 20 : 18, -0.22, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = 'rgba(255, 250, 240, 0.78)';
+      ctx.fillStyle = 'rgba(255, 250, 240, 0.85)';
       ctx.beginPath();
-      ctx.arc(cx + ox + 12, eyeY + oy + 20, 7.5, 0, Math.PI * 2);
+      ctx.arc(cx + ox + 12, eyeY + oy + 20, isShy ? 9.5 : 7.5, 0, Math.PI * 2);
       ctx.fill();
+      if (isShy) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(cx + ox + 16, eyeY + oy - 16, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
     } else {
       // Renn: Cinema-2D cool half-lidded anime eyes with upper-eyelid shadow & iris depth
-      if (eye === 'hit_shock') {
+      if (eye === 'hit_shock' || eye === 'stunned_jaw_drop') {
         // Wide startled sclera + contracted pinpoint anime shock pupil
         const buildShock = () => {
           ctx.beginPath();
-          ctx.ellipse(cx, eyeY + 8, 92, 74, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx, eyeY + 8, 92, eye === 'stunned_jaw_drop' ? 80 : 74, 0, 0, Math.PI * 2);
         };
         buildShock();
         ctx.fillStyle = '#faf7f2';
@@ -464,7 +538,7 @@ export function drawFaceToCanvasV2(
         // Tiny contracted pupil
         ctx.fillStyle = '#0c0d12';
         ctx.beginPath();
-        ctx.arc(ix, iy, 12, 0, Math.PI * 2);
+        ctx.arc(ix, iy, eye === 'stunned_jaw_drop' ? 10 : 12, 0, Math.PI * 2);
         ctx.fill();
 
         // Sharp shocked highlight
@@ -477,6 +551,48 @@ export function drawFaceToCanvasV2(
         ctx.strokeStyle = '#181211';
         ctx.lineWidth = 15;
         buildShock();
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      if (eye === 'suspicious_squint') {
+        const sqLid = isRight ? 4 : -4;
+        const buildSquint = () => {
+          ctx.beginPath();
+          ctx.roundRect(cx - 88, eyeY - 6 + sqLid, 176, 36, 14);
+        };
+        buildSquint();
+        ctx.fillStyle = '#f6f2ed';
+        ctx.fill();
+        ctx.save();
+        buildSquint();
+        ctx.clip();
+        const ix = cx + gx * 22;
+        const iy = eyeY + 12 + gy * 6;
+        ctx.fillStyle = dna.palette.eyePrimary;
+        ctx.beginPath();
+        ctx.arc(ix, iy, 30, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0e0f14';
+        ctx.beginPath();
+        ctx.arc(ix, iy, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ix - 9, iy - 7, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.strokeStyle = '#181211';
+        ctx.lineWidth = 16;
+        ctx.beginPath();
+        ctx.moveTo(cx - 94, eyeY - 4 + sqLid);
+        ctx.lineTo(cx + 94, eyeY - 8 - sqLid);
+        ctx.stroke();
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(cx - 72, eyeY + 30 + sqLid);
+        ctx.lineTo(cx + 72, eyeY + 30 + sqLid);
         ctx.stroke();
         ctx.restore();
         return;
@@ -557,7 +673,8 @@ export function drawFaceToCanvasV2(
         return;
       }
 
-      const lidOffset = eye === 'half_lidded' ? -10 : eye === 'wide_nervous' ? -28 : -8;
+      const isShy = eye === 'shy_softened_eyes';
+      const lidOffset = eye === 'half_lidded' ? -10 : eye === 'wide_nervous' || isShy ? -28 : -8;
       const bottomY = eyeY + 46;
 
       const buildSclera = () => {
@@ -857,6 +974,41 @@ export function drawFaceToCanvasV2(
       ctx.stroke();
       break;
     }
+    case 'stunned_jaw_drop': {
+      // Classic tall comic dropped O-jaw reaction
+      const buildDrop = () => {
+        ctx.beginPath();
+        ctx.ellipse(512, mY + 22, 62, 92, 0, 0, Math.PI * 2);
+      };
+      buildDrop();
+      ctx.fillStyle = '#2d0b12';
+      ctx.fill();
+      ctx.save();
+      buildDrop();
+      ctx.clip();
+      ctx.fillStyle = '#faf6ee';
+      ctx.fillRect(442, mY - 74, 140, 26);
+      ctx.fillStyle = '#cf6066';
+      ctx.beginPath();
+      ctx.ellipse(512, mY + 88, 48, 38, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.lineWidth = 16;
+      buildDrop();
+      ctx.stroke();
+      break;
+    }
+    case 'smug_smile':
+      ctx.beginPath();
+      ctx.moveTo(418, mY + 2);
+      ctx.quadraticCurveTo(516, mY + 38, 616, mY - 22);
+      ctx.stroke();
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(614, mY - 40);
+      ctx.quadraticCurveTo(632, mY - 22, 620, mY - 4);
+      ctx.stroke();
+      break;
     case 'smirk_half':
       ctx.beginPath();
       ctx.moveTo(416, mY + 6);

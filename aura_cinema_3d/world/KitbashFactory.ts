@@ -10,6 +10,15 @@ import {
   WallSconceProp,
   WindBannerProp,
 } from './PropLibrary';
+import {
+  CourtyardBenchStructure,
+  FlowerBoxStructure,
+  LanternStringStructure,
+  MarketAwningStructure,
+  StoneBridgeStructure,
+  TeaTableStructure,
+  WillowTreeStructure,
+} from './PeacefulKitbash';
 
 // Helper for R3F intrinsic elements & React components inside a pure .ts module (zero JSX syntax).
 const el = (
@@ -1726,6 +1735,52 @@ export const BiomeStructure: React.FC<BiomeStructureProps> = ({
         stoneHex: sColor,
         seed,
       });
+      break;
+    case 'market_awning':
+      body = el(MarketAwningStructure, {
+        width: spec.width ?? 3.2,
+        depth: spec.depth ?? 1.5,
+        accentHex: spec.colorHex ?? bannerHex,
+        trimHex,
+        variant,
+      });
+      break;
+    case 'stone_bridge':
+      body = el(StoneBridgeStructure, {
+        width: spec.width ?? 8.5,
+        depth: spec.depth ?? 2.8,
+        stoneHex: sColor,
+        trimHex,
+        glowHex: gColor,
+        frameState,
+      });
+      break;
+    case 'willow_tree':
+      body = el(WillowTreeStructure, {
+        height: spec.height ?? 6.4,
+        width: spec.width ?? 2.8,
+        trunkHex: trimHex,
+        foliageHex: spec.colorHex ?? '#6fa866',
+        frameState,
+        seed,
+      });
+      break;
+    case 'courtyard_bench':
+      body = el(CourtyardBenchStructure, {trimHex});
+      break;
+    case 'tea_table':
+      body = el(TeaTableStructure, {trimHex});
+      break;
+    case 'lantern_string':
+      body = el(LanternStringStructure, {
+        width: spec.width ?? 6.8,
+        glowHex: gColor,
+        frameState,
+        seed,
+      });
+      break;
+    case 'flower_box':
+      body = el(FlowerBoxStructure, {trimHex, variant});
       break;
   }
 

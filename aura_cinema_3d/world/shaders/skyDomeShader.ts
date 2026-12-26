@@ -4,6 +4,7 @@ export const CELESTIAL_MODE_INDEX = {
   none: 0,
   moon: 1,
   crimson_eclipse: 2,
+  sun: 3,
 } as const;
 
 export const SKY_DOME_VERT = /* glsl */ `
@@ -46,9 +47,9 @@ export const SKY_DOME_FRAG = /* glsl */ `
       grad = mix(uSkyHorizon * 0.68, uSkyTop * 0.32, clamp(-y * 2.2, 0.0, 1.0));
     }
 
-    // Subtle twinkling circular pinpoint starfield peeking through cloud breaks
+    // Subtle twinkling pinpoint starfield only for cool night skies
     float stars = 0.0;
-    if (y > 0.04 && uCelestialMode != 2) {
+    if (y > 0.04 && uCelestialMode != 2 && uCelestialMode != 3) {
       vec2 starGrid = (dir.xz / max(y + 0.25, 0.05)) * 85.0;
       vec2 starUv = floor(starGrid);
       vec2 starLocal = fract(starGrid) - 0.5;
@@ -129,21 +130,33 @@ export const SKY_DOME_FRAG = /* glsl */ `
       celestialDisc = vec3(0.015, 0.004, 0.008) * core;
       scatterCol = vec3(0.98, 0.22, 0.16);
       grad = mix(grad, grad + vec3(0.32, 0.03, 0.05) * bloodHalo, 0.82);
+    } else if (uCelestialMode == 3) {
+      // Soft peaceful warm sunlit sky corona
+      float radius = 0.055;
+      moonDiscMask = 1.0 - smoothstep(radius - 0.008, radius + 0.010, angDist);
+      celestialDisc = vec3(1.0, 0.96, 0.82) * 1.45;
+      float sunHalo = exp(-angDist * 3.8) * 0.45 + exp(-angDist * 11.0) * 0.40;
+      celestialGlow = vec3(1.0, 0.88, 0.62) * sunHalo;
+      scatterCol = vec3(1.0, 0.92, 0.78);
     }
 
     // Add celestial glow & disc behind clouds so storm clouds drift dramatically across it
     vec3 skyCol = grad + celestialGlow;
-    if (uCelestialMode == 1) {
+    if (uCelestialMode == 1 || uCelestialMode == 3) {
       skyCol = mix(skyCol, celestialDisc, moonDiscMask * 0.96);
     } else if (uCelestialMode == 2) {
       float coreMask = 1.0 - smoothstep(0.082, 0.090, angDist);
       skyCol = mix(skyCol, vec3(0.012, 0.003, 0.006), coreMask);
     }
 
-    // Shade drifting clouds: dark heavy bellies + celestial backlit silver/crimson lining
+    // Shade drifting clouds: bright airy cumulus under sunlight vs moody indigo bellies at night
     float sunAlign = pow(max(0.0, cosA), 5.0);
-    vec3 cloudShadow = uSkyTop * 0.46 + uSkyMid * 0.22;
-    vec3 cloudEdgeLit = mix(uSkyHorizon * 1.15, scatterCol * 1.45, 0.35 + sunAlign * 0.65);
+    vec3 cloudShadow = uCelestialMode == 3
+      ? (uSkyTop * 0.35 + vec3(0.55, 0.62, 0.72))
+      : (uSkyTop * 0.46 + uSkyMid * 0.22);
+    vec3 cloudEdgeLit = uCelestialMode == 3
+      ? vec3(1.0, 0.97, 0.90)
+      : mix(uSkyHorizon * 1.15, scatterCol * 1.45, 0.35 + sunAlign * 0.65);
     vec3 cloudCol = mix(cloudShadow, cloudEdgeLit, clamp(cloudRim * 1.15 + sunAlign * 0.32, 0.0, 1.0));
 
     // Distant internal storm sheet-lightning illuminating cloud undersides organically

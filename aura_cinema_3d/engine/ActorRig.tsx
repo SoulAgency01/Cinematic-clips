@@ -1608,7 +1608,7 @@ export const ActorRig: React.FC<ActorRigProps> = ({
               />
             )}
             <mesh position={[0, -0.17, 0]} geometry={geos.upperArm} material={mats.torso} castShadow receiveShadow />
-            <group position={[0, -0.36, 0]} rotation={[pose.leftForearmRot.x, 0, 0]}>
+            <group position={[0, -0.36, 0]} rotation={[pose.leftForearmRot.x, pose.leftForearmRot.y, pose.leftForearmRot.z]}>
               <mesh
                 position={[0, -0.15, 0]}
                 geometry={geos.forearm}
@@ -1637,7 +1637,7 @@ export const ActorRig: React.FC<ActorRigProps> = ({
               />
             )}
             <mesh position={[0, -0.17, 0]} geometry={geos.upperArm} material={mats.torso} castShadow receiveShadow />
-            <group position={[0, -0.36, 0]} rotation={[pose.rightForearmRot.x, 0, 0]}>
+            <group position={[0, -0.36, 0]} rotation={[pose.rightForearmRot.x, pose.rightForearmRot.y, pose.rightForearmRot.z]}>
               <mesh
                 position={[0, -0.15, 0]}
                 geometry={geos.forearm}

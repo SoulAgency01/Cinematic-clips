@@ -2,6 +2,9 @@ import {BiomeDNA} from './types';
 import grandArenaJson from '../biomes/grand_arena.json';
 import arcaneAcademyJson from '../biomes/arcane_academy.json';
 import twilightSquareJson from '../biomes/twilight_square.json';
+import sunlitVillageLaneJson from '../biomes/sunlit_village_lane.json';
+import whisperingWillowBridgeJson from '../biomes/whispering_willow_bridge.json';
+import lanternCourtyardDuskJson from '../biomes/lantern_courtyard_dusk.json';
 // @forge-imports-end
 
 export const DEFAULT_BIOME_ID = 'twilight_square';
@@ -10,6 +13,9 @@ export const BIOME_REGISTRY: Record<string, BiomeDNA> = {
   grand_arena: grandArenaJson as unknown as BiomeDNA,
   arcane_academy: arcaneAcademyJson as unknown as BiomeDNA,
   twilight_square: twilightSquareJson as unknown as BiomeDNA,
+  sunlit_village_lane: sunlitVillageLaneJson as unknown as BiomeDNA,
+  whispering_willow_bridge: whisperingWillowBridgeJson as unknown as BiomeDNA,
+  lantern_courtyard_dusk: lanternCourtyardDuskJson as unknown as BiomeDNA,
   // @forge-entries-end
 };
 

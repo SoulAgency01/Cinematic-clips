@@ -1,0 +1,86 @@
+{
+  "id": "lantern_courtyard_dusk",
+  "name": "Lantern Courtyard Dusk",
+  "archetype": "courtyard",
+  "seed": 6623,
+  "mood": "cozy_amber_dusk",
+  "combatClearRadius": 2.8,
+  "ground": {
+    "surfaceType": "cobblestone",
+    "baseHex": "#413a4c",
+    "accentHex": "#695b70",
+    "fbmScale": 2.5,
+    "puddleCoverage": 0.36,
+    "reflectionStrength": 0.62,
+    "crackIntensity": 0.3,
+    "rippleStrength": 0.14,
+    "size": 44
+  },
+  "architecture": {
+    "layout": "courtyard",
+    "radius": 6.4,
+    "scale": 1.0,
+    "windowGlowHex": "#ffaa3b",
+    "bannerHex": "#8c3238",
+    "stoneHex": "#786d7a",
+    "trimHex": "#5e4332",
+    "structures": [
+      { "id": "lc_house_w0", "kind": "townhouse", "position": [-6.0, 0, 1.4], "rotationY": 1.57, "width": 3.8, "height": 7.8, "depth": 3.2, "colorHex": "#807382", "glowHex": "#ffaa3b", "variant": 0 },
+      { "id": "lc_house_e0", "kind": "townhouse", "position": [6.0, 0, 1.4], "rotationY": -1.57, "width": 3.8, "height": 8.0, "depth": 3.2, "colorHex": "#7a6e7d", "glowHex": "#ffaa3b", "variant": 2 },
+      { "id": "lc_house_nw", "kind": "townhouse", "position": [-5.2, 0, -5.8], "rotationY": 0.45, "width": 3.8, "height": 8.4, "depth": 3.2, "colorHex": "#7d7180", "glowHex": "#ffaa3b", "variant": 1 },
+      { "id": "lc_house_ne", "kind": "townhouse", "position": [5.2, 0, -5.8], "rotationY": -0.45, "width": 3.8, "height": 8.2, "depth": 3.2, "colorHex": "#756a78", "glowHex": "#ffaa3b", "variant": 3 },
+
+      { "id": "lc_parapet_n", "kind": "dais", "position": [0, 0, -5.4], "rotationY": 0, "width": 7.2, "height": 0.85, "depth": 0.45, "colorHex": "#786d7a" },
+      { "id": "lc_tea_table", "kind": "tea_table", "position": [2.25, 0, -2.5], "rotationY": 0.3 },
+      { "id": "lc_bench_w", "kind": "courtyard_bench", "position": [-3.4, 0, -1.6], "rotationY": 0.95 },
+
+      { "id": "lc_lantern_str_1", "kind": "lantern_string", "position": [0, 3.05, -1.6], "rotationY": 0.08, "width": 7.6, "glowHex": "#ffaa3b" },
+      { "id": "lc_lantern_str_2", "kind": "lantern_string", "position": [0, 3.25, -3.8], "rotationY": -0.06, "width": 7.4, "glowHex": "#ffaa3b" },
+
+      { "id": "lc_flower_w", "kind": "flower_box", "position": [-3.6, 0, 1.4], "rotationY": 1.4, "variant": 2 },
+      { "id": "lc_flower_e", "kind": "flower_box", "position": [3.6, 0, 1.4], "rotationY": -1.4, "variant": 3 },
+      { "id": "lc_tree_nw", "kind": "willow_tree", "position": [-4.4, 0, -7.8], "rotationY": 0.2, "width": 2.6, "height": 6.4, "colorHex": "#527858" }
+    ]
+  },
+  "microScatter": {
+    "density": 130,
+    "items": ["cobble_relief", "barrel", "fallen_leaves"],
+    "edgeMargin": 0.55,
+    "maxRadius": 9.8
+  },
+  "atmosphere": {
+    "fogDensity": 0.022,
+    "fogHeightFalloff": 0.16,
+    "fogHex": "#3c3454",
+    "skyTopHex": "#1d2d5c",
+    "skyHorizonHex": "#f29f58",
+    "celestialBody": "none",
+    "stormLightning": false,
+    "godRays": {
+      "enabled": true,
+      "count": 3,
+      "colorHex": "#ffba6b",
+      "intensity": 0.22,
+      "angleDeg": 16
+    },
+    "weather": "warm_fireflies"
+  },
+  "horizon": {
+    "silhouetteType": "gothic_rooftops",
+    "layers": 3,
+    "hazeHex": "#4d3c5e"
+  },
+  "foregroundFraming": {
+    "enabled": false,
+    "elements": []
+  },
+  "cameraPresets": {
+    "establishing": {
+      "fromPos": [-0.4, 1.52, 5.2],
+      "toPos": [0.2, 1.48, 4.4],
+      "fromLook": [0, 1.45, -1.8],
+      "toLook": [0, 1.5, -2.0],
+      "fov": 46
+    }
+  }
+}

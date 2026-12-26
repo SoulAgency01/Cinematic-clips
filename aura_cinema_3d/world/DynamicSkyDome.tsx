@@ -72,6 +72,8 @@ export const DynamicSkyDome: React.FC<DynamicSkyDomeProps> = ({
   midCol.copy(topCol).lerp(horCol, 0.44);
   if (atmosphere.celestialBody === 'crimson_eclipse') {
     midCol.lerp(new THREE.Color('#3b1420'), 0.25);
+  } else if (atmosphere.celestialBody === 'sun') {
+    midCol.lerp(horCol, 0.32);
   } else {
     midCol.lerp(new THREE.Color('#1a2642'), 0.22);
   }
