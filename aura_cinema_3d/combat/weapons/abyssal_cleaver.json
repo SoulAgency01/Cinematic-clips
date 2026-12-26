@@ -1,0 +1,17 @@
+{
+  "id": "abyssal_cleaver",
+  "name": "Abyssal Hellfire Cleaver",
+  "kind": "greatsword",
+  "bladeLength": 1.60,
+  "bladeWidth": 0.28,
+  "handleLength": 0.56,
+  "guardStyle": "winged_cross",
+  "primaryHex": "#191521",
+  "edgeHex": "#ff4e24",
+  "accentHex": "#c95b1e",
+  "socket": "handSocketR",
+  "holsterSocket": "backSocket",
+  "defaultElement": "crimson_flame",
+  "twoHanded": true,
+  "offhandMesh": false
+}

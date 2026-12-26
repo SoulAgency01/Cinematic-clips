@@ -1,0 +1,59 @@
+{
+  "id": "vaelen_grandmaster",
+  "displayName": "Grandmaster Vaelen",
+  "scale": 1.05,
+  "proportions": {
+    "headWidth": 0.66,
+    "headHeight": 0.62,
+    "headDepth": 0.60,
+    "torsoWidth": 0.84,
+    "torsoHeight": 0.90,
+    "torsoDepth": 0.48,
+    "handScale": 0.68,
+    "shoulderWidth": 0.56
+  },
+  "palette": {
+    "skin": "#f2dfd2",
+    "torso": "#151e3b",
+    "pants": "#11172c",
+    "boot": "#141824",
+    "accent": "#8b1b32",
+    "accentDark": "#3e4b73",
+    "gold": "#e2b652",
+    "hair": "#e8f1ff",
+    "eyePrimary": "#5cd8ff",
+    "eyeSecondary": "#e8fcff",
+    "brow": "#8996ad",
+    "forearmSkin": false
+  },
+  "hairPreset": "swept_wavy",
+  "hatPreset": "none",
+  "outfitPreset": "knit_scarf_casual",
+  "accessories": {
+    "scarfBrooch": true,
+    "wheatStraw": false
+  },
+  "faceStyle": "anime_cool",
+  "materialProfile": {
+    "torsoFabric": "wovenLinen",
+    "torsoRoughness": 0.74,
+    "torsoBumpScale": 0.018,
+    "skinRoughness": 0.56,
+    "accentFabric": "wovenLinen",
+    "rimColor": "#4596f5",
+    "rimStrength": 0.36,
+    "warmBounceStrength": 0.14
+  },
+  "sockets": {
+    "headSocketOffset": [0, 0.36, 0],
+    "leftHandSocketOffset": [0, -0.32, 0.04],
+    "rightHandSocketOffset": [0, -0.32, 0.04],
+    "mouthAnchorLocal": [0.055, -0.145, 0.310]
+  },
+  "v3Extensions": {
+    "hornStyle": "none",
+    "robeHemStyle": "martial_split",
+    "pauldronStyle": "none",
+    "sideLockLength": 0.42
+  }
+}

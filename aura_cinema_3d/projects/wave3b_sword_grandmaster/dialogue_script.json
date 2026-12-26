@@ -1,0 +1,78 @@
+{
+  "projectId": "wave3b_sword_grandmaster",
+  "title": "Shadow Sovereign vs. Azure Sword Grandmaster",
+  "fps": 30,
+  "durationFrames": 1350,
+  "durationSec": 45.0,
+  "sampleRate": 48000,
+  "masterWavPath": "renders/aura_v_3d_test/wave3b_master_45s.wav",
+  "publicAudioSrc": "aura_3d_test/wave3b_master_45s.wav",
+  "envelopePath": "aura_cinema_3d/projects/wave3b_sword_grandmaster/wave3b_audio_envelope.json",
+  "dialogueCues": [
+    {
+      "id": "line_01",
+      "speakerId": "malakor",
+      "voiceProfile": "demon_king",
+      "startFrame": 48,
+      "endFrame": 126,
+      "startSec": 1.6,
+      "endSec": 4.2,
+      "text": "The sword era dies with you.",
+      "wavPath": "renders/aura_v_3d_test/wave3b_voices/line_01.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave3b_sword_grandmaster/lipsync/line_01.lipsync.json",
+      "captionAccentHex": "#ff5324"
+    },
+    {
+      "id": "line_02",
+      "speakerId": "vaelen",
+      "voiceProfile": "grandmaster",
+      "startFrame": 168,
+      "endFrame": 252,
+      "startSec": 5.6,
+      "endSec": 8.4,
+      "text": "A broken vessel... yet enough to bury a demon.",
+      "wavPath": "renders/aura_v_3d_test/wave3b_voices/line_02.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave3b_sword_grandmaster/lipsync/line_02.lipsync.json",
+      "captionAccentHex": "#5cd8ff"
+    },
+    {
+      "id": "line_03",
+      "speakerId": "malakor",
+      "voiceProfile": "demon_king",
+      "startFrame": 552,
+      "endFrame": 624,
+      "startSec": 18.4,
+      "endSec": 20.8,
+      "text": "Impossible—that ancient sword intent!",
+      "wavPath": "renders/aura_v_3d_test/wave3b_voices/line_03.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave3b_sword_grandmaster/lipsync/line_03.lipsync.json",
+      "captionAccentHex": "#ff5324"
+    },
+    {
+      "id": "line_04",
+      "speakerId": "vaelen",
+      "voiceProfile": "grandmaster",
+      "startFrame": 876,
+      "endFrame": 930,
+      "startSec": 29.2,
+      "endSec": 31.0,
+      "text": "Watch closely.",
+      "wavPath": "renders/aura_v_3d_test/wave3b_voices/line_04.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave3b_sword_grandmaster/lipsync/line_04.lipsync.json",
+      "captionAccentHex": "#5cd8ff"
+    },
+    {
+      "id": "line_05",
+      "speakerId": "vaelen",
+      "voiceProfile": "grandmaster",
+      "startFrame": 1236,
+      "endFrame": 1308,
+      "startSec": 41.2,
+      "endSec": 43.6,
+      "text": "Next time... bring a real army.",
+      "wavPath": "renders/aura_v_3d_test/wave3b_voices/line_05.wav",
+      "lipsyncPath": "aura_cinema_3d/projects/wave3b_sword_grandmaster/lipsync/line_05.lipsync.json",
+      "captionAccentHex": "#5cd8ff"
+    }
+  ]
+}

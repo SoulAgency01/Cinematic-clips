@@ -40,6 +40,14 @@ export interface CharacterSockets {
   mouthAnchorLocal: [number, number, number];
 }
 
+export interface ActorRigV3DNAExtensions {
+  hornStyle?: 'demon_curved' | 'none';
+  robeHemStyle?: 'martial_split' | 'tattered_cape' | 'none';
+  pauldronStyle?: 'obsidian_spiked' | 'none';
+  magmaCrackHex?: string;
+  sideLockLength?: number;
+}
+
 export interface CharacterDNA {
   id: string;
   displayName: string;
@@ -76,4 +84,5 @@ export interface CharacterDNA {
   faceStyle: FaceStyle;
   materialProfile: CharacterMaterialProfile;
   sockets: CharacterSockets;
+  v3Extensions?: ActorRigV3DNAExtensions;
 }

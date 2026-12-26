@@ -25,6 +25,9 @@ import {
 } from './types';
 import {resolveClashPoint} from './ClashResolver';
 import {getElementTheme, hashString} from './vfx/ElementalThemes';
+import {scratchVec3} from './math/ScratchPool';
+import {CelStyleProfile, Epic45sScript} from '../v3/types';
+import {enforceCombatSpacing, resolveMinCombatSpacing} from '../v3/kinematics/SpacingGuard';
 
 import rennJson from '../characters/renn.json';
 import pipJson from '../characters/pip.json';
@@ -49,6 +52,8 @@ const VALID_WEAPONS = new Set<WeaponId>([
   'royal_greatsword',
   'energy_gauntlets',
   'iron_spear',
+  'celestial_jian',
+  'abyssal_cleaver',
   'unarmed',
 ]);
 
@@ -69,6 +74,9 @@ const AFTERIMAGE_MOVES = new Set<CombatMoveId>([
   'vortex_slash_360',
   'knockback_slide',
   'sword_draw_slash',
+  'shadow_severing_step',
+  'heaven_splitting_crescent',
+  'nine_heavens_void_severance',
 ]);
 
 const EYE_TRAIL_MOVES = new Set<CombatMoveId>([
@@ -78,6 +86,11 @@ const EYE_TRAIL_MOVES = new Set<CombatMoveId>([
   'vortex_slash_360',
   'aura_unleash',
   'beam_cast',
+  'grandmaster_awakening_rise',
+  'shadow_severing_step',
+  'azure_sword_saint_unleash',
+  'heaven_splitting_crescent',
+  'nine_heavens_void_severance',
 ]);
 
 const MELEE_STRIKE_MOVES = new Set<CombatMoveId>([
@@ -89,6 +102,10 @@ const MELEE_STRIKE_MOVES = new Set<CombatMoveId>([
   'vortex_slash_360',
   'ground_slam',
   'parry_counter',
+  'shadow_severing_step',
+  'demon_sovereign_cataclysm',
+  'heaven_splitting_crescent',
+  'nine_heavens_void_severance',
 ]);
 
 function clamp(v: number, min: number, max: number): number {
@@ -236,6 +253,17 @@ interface FighterTrajectoryState {
   element: ElementThemeId;
 }
 
+function evalMovePositionProgress(roleMove: CombatMoveId, motionT: number): number {
+  if (roleMove === 'nine_heavens_void_severance') {
+    return easeOutQuart(clamp01((motionT - 0.24) / 0.28));
+  }
+  if (roleMove === 'shadow_severing_step') {
+    return easeOutQuart(clamp01(motionT / 0.45));
+  }
+  const ease = DASH_MOVES.has(roleMove) ? easeOutQuart : easeInOutCubic;
+  return ease(motionT);
+}
+
 function computeActorPositionAtFrame(
   fighter: CombatFighterConfig,
   beats: CombatBeat[],
@@ -279,9 +307,8 @@ function computeActorPositionAtFrame(
     : isDefender
       ? inferDefaultDefenderMove(beat)
       : 'idle_combat_stance';
-  const ease = DASH_MOVES.has(roleMove) ? easeOutQuart : easeInOutCubic;
 
-  const curPos = lerpVec3(startPos, endPos, ease(motionT));
+  const curPos = lerpVec3(startPos, endPos, evalMovePositionProgress(roleMove, motionT));
 
   // Estimate instantaneous previous-frame motion for velocity vector
   const span = getBeatSpanWeight(beat);
@@ -289,7 +316,7 @@ function computeActorPositionAtFrame(
     rawFrame <= beat.startFrame
       ? 0
       : clamp01(motionT - 1 / span);
-  const prevPos = lerpVec3(startPos, endPos, ease(prevT));
+  const prevPos = lerpVec3(startPos, endPos, evalMovePositionProgress(roleMove, prevT));
 
   return {position: curPos, prevPosition: prevPos, startPos, endPos};
 }
@@ -362,10 +389,25 @@ function computeHitFlashIntensity(
   fighterId: string,
   beats: CombatBeat[],
   rawFrame: number,
+  celProfile?: CelStyleProfile,
 ): number {
-  const cleanCurve = [0.74, 0.44, 0.18];
-  const parryCurve = [0.08, 0.03, 0.0];
-  const blockCurve = [0.14, 0.05, 0.0];
+  let cleanCurve = [0.74, 0.44, 0.18];
+  let parryCurve = [0.08, 0.03, 0.0];
+  let blockCurve = [0.14, 0.05, 0.0];
+
+  if (celProfile?.enabled) {
+    if (celProfile.hitFlashMode === 'rim_preserved') {
+      const maxTint = clamp(celProfile.maxVfxTintBlend ?? 0.28, 0.12, 0.28);
+      cleanCurve = [maxTint, maxTint * 0.52, maxTint * 0.18];
+      parryCurve = [0.06, 0.02, 0.0];
+      blockCurve = [0.10, 0.04, 0.0];
+    } else {
+      cleanCurve = [0.44, 0.22, 0.08];
+      parryCurve = [0.07, 0.025, 0.0];
+      blockCurve = [0.11, 0.04, 0.0];
+    }
+  }
+
   let best = 0;
 
   for (const b of beats) {
@@ -390,6 +432,72 @@ function computeHitFlashIntensity(
   return clamp01(best);
 }
 
+function computeAwakeningPulse(
+  move: CombatMoveId,
+  rawFrame: number,
+  awakeningPulseFrame: number | undefined,
+  beatMotionT: number,
+): number {
+  if (move !== 'grandmaster_awakening_rise') {
+    return 0;
+  }
+  if (typeof awakeningPulseFrame === 'number' && Number.isFinite(awakeningPulseFrame)) {
+    const delta = rawFrame - awakeningPulseFrame;
+    if (delta >= -4 && delta <= 0) {
+      const u = (delta + 4) / 4;
+      return u * u * (3 - 2 * u);
+    }
+    if (delta > 0 && delta <= 18) {
+      return clamp01(Math.exp(-delta / 5.5) * (1 - delta / 22));
+    }
+    return 0;
+  }
+  // Fallback pulse right on the head-snap eruption window (0.25..0.52)
+  if (beatMotionT >= 0.25 && beatMotionT <= 0.56) {
+    return clamp01(Math.sin(((beatMotionT - 0.25) / 0.31) * Math.PI) * 0.65);
+  }
+  return 0;
+}
+
+function applyVoidSeveranceBypassOffset(
+  pos: Vec3Tuple,
+  startPos: Vec3Tuple,
+  endPos: Vec3Tuple,
+  defPos: Vec3Tuple,
+  motionT: number,
+  crossClearance: number,
+): Vec3Tuple {
+  if (motionT <= 0.20 || motionT >= 0.56) {
+    return pos;
+  }
+  const seg = scratchVec3(12).set(endPos[0] - startPos[0], 0, endPos[2] - startPos[2]);
+  const segLen = seg.length();
+  if (segLen < 0.25) {
+    return pos;
+  }
+  seg.divideScalar(segLen);
+  const toDef = scratchVec3(13).set(defPos[0] - startPos[0], 0, defPos[2] - startPos[2]);
+  const proj = toDef.dot(seg);
+  if (proj <= 0 || proj >= segLen) {
+    return pos;
+  }
+  const perp = scratchVec3(14).set(-seg.z, 0, seg.x);
+  const signedLateral = toDef.dot(perp);
+  const minAbsLateral = Math.abs(signedLateral);
+  if (minAbsLateral >= crossClearance) {
+    return pos;
+  }
+  // Smooth lateral flank arc away from defender's chest center during the flash-past window
+  const sideSign = signedLateral >= 0 ? -1 : 1;
+  const needed = crossClearance - minAbsLateral + 0.08;
+  const envelope = Math.sin(((motionT - 0.20) / 0.36) * Math.PI);
+  return [
+    pos[0] + perp.x * sideSign * needed * envelope,
+    pos[1],
+    pos[2] + perp.z * sideSign * needed * envelope,
+  ];
+}
+
 function computeExpression(
   move: CombatMoveId,
   isAttacker: boolean,
@@ -404,13 +512,21 @@ function computeExpression(
   if (weaponState === 'sheathing') {
     return 'smirk_half';
   }
+  if (move === 'nine_heavens_void_severance' && motionT >= 0.56) {
+    return 'smirk_half';
+  }
   if (
     move === 'power_up_charge' ||
     move === 'aura_unleash' ||
     move === 'beam_cast' ||
-    move === 'judgment_cut'
+    move === 'judgment_cut' ||
+    move === 'azure_sword_saint_unleash' ||
+    move === 'demon_sovereign_cataclysm'
   ) {
     return 'battle_snarl';
+  }
+  if (move === 'grandmaster_awakening_rise' && motionT >= 0.25 && motionT < 0.62) {
+    return 'grit_teeth';
   }
   if (move === 'guard_block' || move === 'parry_counter') {
     return 'grit_teeth';
@@ -706,6 +822,134 @@ export function evaluateCombatFrame(
   const subBass = sampleAudioSubBass(audioEnvelope, rawFrame);
   const audioSpike = sampleAudioSpike(audioEnvelope, rawFrame);
 
+  const epicScript = script as Partial<Epic45sScript>;
+  const spacingRule = epicScript.spacingRule;
+  const celProfile = epicScript.celProfile;
+  const awakeningPulseFrame = epicScript.awakeningPulseFrame;
+
+  // Enforce SpacingGuard whenever spacingRule is present (Wave 2B untouched when omitted)
+  if (spacingRule && script.fighters.length >= 2) {
+    const prevMotionT = activeBeat
+      ? rawFrame <= activeBeat.startFrame
+        ? 0
+        : clamp01(beatMotionT - 1 / getBeatSpanWeight(activeBeat))
+      : 0;
+
+    const primaryAttId = activeBeat?.attackerId ?? script.fighters[0].id;
+    const primaryDefId =
+      activeBeat?.defenderId ??
+      script.fighters.find((f) => f.id !== primaryAttId)?.id;
+
+    if (primaryAttId && primaryDefId && primaryAttId !== primaryDefId) {
+      const attPosRes = posResultById.get(primaryAttId);
+      const defPosRes = posResultById.get(primaryDefId);
+      const attWRes = weaponResultById.get(primaryAttId);
+      const defWRes = weaponResultById.get(primaryDefId);
+      const activeMove = activeBeat?.move ?? 'idle_combat_stance';
+
+      if (attPosRes && defPosRes && attWRes && defWRes) {
+        const minDist = resolveMinCombatSpacing(
+          attWRes.weapon,
+          defWRes.weapon,
+          activeMove,
+          spacingRule,
+          beatMotionT,
+        );
+        const prevMinDist = resolveMinCombatSpacing(
+          attWRes.weapon,
+          defWRes.weapon,
+          activeMove,
+          spacingRule,
+          prevMotionT,
+        );
+
+        let rawAttPos = attPosRes.position;
+        let rawAttPrevPos = attPosRes.prevPosition;
+        if (activeMove === 'nine_heavens_void_severance') {
+          const crossClear = resolveMinCombatSpacing(
+            attWRes.weapon,
+            defWRes.weapon,
+            activeMove,
+            spacingRule,
+            0.38,
+          );
+          rawAttPos = applyVoidSeveranceBypassOffset(
+            rawAttPos,
+            attPosRes.startPos,
+            attPosRes.endPos,
+            defPosRes.position,
+            beatMotionT,
+            crossClear,
+          );
+          rawAttPrevPos = applyVoidSeveranceBypassOffset(
+            rawAttPrevPos,
+            attPosRes.startPos,
+            attPosRes.endPos,
+            defPosRes.prevPosition,
+            prevMotionT,
+            crossClear,
+          );
+        }
+
+        const guardedCur = enforceCombatSpacing(
+          rawAttPos,
+          defPosRes.position,
+          minDist,
+          spacingRule,
+        );
+        const guardedPrev = enforceCombatSpacing(
+          rawAttPrevPos,
+          defPosRes.prevPosition,
+          prevMinDist,
+          spacingRule,
+        );
+
+        attPosRes.position = guardedCur.attPos;
+        defPosRes.position = guardedCur.defPos;
+        attPosRes.prevPosition = guardedPrev.attPos;
+        defPosRes.prevPosition = guardedPrev.defPos;
+
+        const attTraj = trajectoryById.get(primaryAttId);
+        const defTraj = trajectoryById.get(primaryDefId);
+        if (attTraj) attTraj.position = guardedCur.attPos;
+        if (defTraj) defTraj.position = guardedCur.defPos;
+      }
+    }
+
+    // Safety pass for >2 fighters so no additional fighter pair clips
+    if (script.fighters.length > 2) {
+      for (let i = 0; i < script.fighters.length; i++) {
+        for (let j = i + 1; j < script.fighters.length; j++) {
+          const fA = script.fighters[i];
+          const fB = script.fighters[j];
+          if (
+            (fA.id === primaryAttId && fB.id === primaryDefId) ||
+            (fB.id === primaryAttId && fA.id === primaryDefId)
+          ) {
+            continue;
+          }
+          const pA = posResultById.get(fA.id)!;
+          const pB = posResultById.get(fB.id)!;
+          const wA = weaponResultById.get(fA.id)!.weapon;
+          const wB = weaponResultById.get(fB.id)!.weapon;
+          const movePair: CombatMoveId =
+            activeBeat?.attackerId === fA.id || activeBeat?.attackerId === fB.id
+              ? activeBeat.move
+              : 'idle_combat_stance';
+          const pairMin = resolveMinCombatSpacing(wA, wB, movePair, spacingRule, beatMotionT);
+          const sep = enforceCombatSpacing(pA.position, pB.position, pairMin, spacingRule);
+          pA.position = sep.attPos;
+          pB.position = sep.defPos;
+          const sepPrev = enforceCombatSpacing(pA.prevPosition, pB.prevPosition, pairMin, spacingRule);
+          pA.prevPosition = sepPrev.attPos;
+          pB.prevPosition = sepPrev.defPos;
+          trajectoryById.get(fA.id)!.position = sep.attPos;
+          trajectoryById.get(fB.id)!.position = sep.defPos;
+        }
+      }
+    }
+  }
+
   // Build dynamic element rim tint from active beat
   const secondaryTheme = getElementTheme(
     activeBeat?.secondaryElement ?? activeBeat?.element ?? script.fighters[0]?.element,
@@ -713,6 +957,7 @@ export function evaluateCombatFrame(
 
   // Build complete CombatActorFrameState per fighter
   const actorStates: Record<string, CombatActorFrameState> = {};
+  const awakeningLightMap = new Map<string, {intensity: number; colorHex: string; pos: Vec3Tuple}>();
   for (const fighter of script.fighters) {
     const posRes = posResultById.get(fighter.id)!;
     const wRes = weaponResultById.get(fighter.id)!;
@@ -755,7 +1000,7 @@ export function evaluateCombatFrame(
     const velZ = isHitstop ? 0 : (posRes.position[2] - posRes.prevPosition[2]) * fps;
     const speed = Math.hypot(velX, velZ);
 
-    const hitFlashIntensity = computeHitFlashIntensity(fighter.id, beats, rawFrame);
+    const hitFlashIntensity = computeHitFlashIntensity(fighter.id, beats, rawFrame, celProfile);
     const expression = computeExpression(
       move,
       isAttacker,
@@ -765,9 +1010,20 @@ export function evaluateCombatFrame(
       activeBeatIndex,
     );
 
+    const awakeningPulse = computeAwakeningPulse(
+      move,
+      rawFrame,
+      awakeningPulseFrame,
+      beatMotionT,
+    );
+
     const hasEyeTrailCue = Boolean(activeBeat?.vfxCues?.includes('eye_trails'));
     const eyeTrailActive =
-      EYE_TRAIL_MOVES.has(move) || speed > 1.85 || (isAttacker && hasEyeTrailCue) || isHitstop;
+      EYE_TRAIL_MOVES.has(move) ||
+      speed > 1.85 ||
+      (isAttacker && hasEyeTrailCue) ||
+      isHitstop ||
+      awakeningPulse > 0.08;
 
     const afterimageIntensity = AFTERIMAGE_MOVES.has(move)
       ? clamp01(0.55 + Math.sin(beatMotionT * Math.PI) * 0.4 + (isHitstop ? 0.15 : 0))
@@ -794,32 +1050,55 @@ export function evaluateCombatFrame(
       move === 'aura_unleash' ||
       move === 'beam_cast' ||
       move === 'judgment_cut' ||
-      move === 'vortex_slash_360'
+      move === 'vortex_slash_360' ||
+      move === 'azure_sword_saint_unleash' ||
+      move === 'heaven_splitting_crescent' ||
+      move === 'demon_sovereign_cataclysm'
         ? 0.92
         : isAttacker && wRes.drawProgress > 0.3
           ? 0.62
           : wRes.drawProgress > 0.3
             ? 0.32
             : 0.18;
-    const elementCharge = clamp01(baseCharge + subBass * 0.12 + (isHitstop ? 0.18 : 0));
+    const elementCharge = clamp01(
+      Math.max(baseCharge + subBass * 0.12 + (isHitstop ? 0.18 : 0), awakeningPulse > 0 ? 0.35 + awakeningPulse * 0.65 : 0),
+    );
 
     const fighterTheme = getElementTheme(traj.element);
     const rimTintHex = isAttacker ? fighterTheme.primaryHex : secondaryTheme.primaryHex;
-    const rimTintIntensity = clamp01(
+    const rawRimIntensity = clamp01(
       0.34 + elementCharge * 0.42 + (isHitstop ? 0.28 : 0) + audioSpike * 0.14,
     );
+    let rimTintIntensity = rawRimIntensity;
+    if (celProfile?.enabled) {
+      const rimGain = clamp(celProfile.rimStrength ?? 0.65, 0.15, 1.4) / 0.65;
+      const tintFloorCeil = clamp((celProfile.maxVfxTintBlend ?? 0.28) / 0.28, 0.4, 1.0);
+      rimTintIntensity = clamp01(rawRimIntensity * rimGain * tintFloorCeil);
+    }
+    if (awakeningPulse > 0) {
+      rimTintIntensity = clamp01(Math.max(rimTintIntensity, 0.42) + awakeningPulse * 0.55);
+      awakeningLightMap.set(fighter.id, {
+        intensity: awakeningPulse * 3.0,
+        colorHex: fighterTheme.primaryHex,
+        pos: [posRes.position[0], posRes.position[1] + 1.45, posRes.position[2]],
+      });
+    }
 
-    const eyeGlowIntensity = clamp(
+    const baseEyeGlow =
       0.85 +
-        elementCharge * 0.75 +
-        (eyeTrailActive ? 0.35 : 0) +
-        (isHitstop ? 0.3 : 0) +
-        subBass * 0.2,
-      0.5,
-      2.3,
-    );
+      elementCharge * 0.75 +
+      (eyeTrailActive ? 0.35 : 0) +
+      (isHitstop ? 0.3 : 0) +
+      subBass * 0.2;
+    const eyeGlowIntensity =
+      awakeningPulse > 0
+        ? clamp(baseEyeGlow + awakeningPulse * 1.15, 0.5, 3.0)
+        : clamp(baseEyeGlow, 0.5, 2.3);
 
-    const grounded = move !== 'uppercut_launch' || beatMotionT < 0.18 || beatMotionT > 0.85;
+    const grounded =
+      (move !== 'uppercut_launch' || beatMotionT < 0.18 || beatMotionT > 0.85) &&
+      (move !== 'demon_sovereign_cataclysm' || beatMotionT < 0.22 || beatMotionT > 0.70) &&
+      (move !== 'ground_slam' || beatMotionT >= 0.62);
 
     actorStates[fighter.id] = {
       id: fighter.id,
@@ -1080,6 +1359,18 @@ export function evaluateCombatFrame(
     });
   }
 
+  for (const [fId, aw] of awakeningLightMap.entries()) {
+    if (aw.intensity <= 0.1) continue;
+    candidateLights.push({
+      id: `light_awakening_${fId}`,
+      position: aw.pos,
+      colorHex: aw.colorHex,
+      intensity: aw.intensity,
+      distance: 10.0,
+      decay: 1.75,
+    });
+  }
+
   candidateLights.sort((a, b) => b.intensity - a.intensity);
   const dynamicLights = candidateLights.slice(0, 6);
 
@@ -1116,7 +1407,14 @@ export function evaluateCombatFrame(
     if (activeBeat.vfxCues?.includes('speed_lines')) {
       speedLineIntensity = Math.max(speedLineIntensity, 0.58 + Math.sin(beatRawProgress * Math.PI) * 0.34);
     }
-    if (activeBeat.move === 'dash_blitz' || activeBeat.move === 'judgment_cut' || activeBeat.move === 'beam_cast') {
+    if (
+      activeBeat.move === 'dash_blitz' ||
+      activeBeat.move === 'judgment_cut' ||
+      activeBeat.move === 'beam_cast' ||
+      activeBeat.move === 'shadow_severing_step' ||
+      activeBeat.move === 'heaven_splitting_crescent' ||
+      activeBeat.move === 'nine_heavens_void_severance'
+    ) {
       speedLineIntensity = Math.max(speedLineIntensity, 0.72);
     }
     if (isHitstop) {

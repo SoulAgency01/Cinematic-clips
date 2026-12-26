@@ -12,6 +12,8 @@ export type WeaponId =
   | 'royal_greatsword'
   | 'energy_gauntlets'
   | 'iron_spear'
+  | 'celestial_jian'
+  | 'abyssal_cleaver'
   | 'unarmed';
 
 export type WeaponKind = 'katana' | 'greatsword' | 'gauntlets' | 'spear' | 'unarmed';
@@ -60,7 +62,13 @@ export type CombatMoveId =
   | 'ground_slam'
   | 'power_up_charge'
   | 'beam_cast'
-  | 'aura_unleash';
+  | 'aura_unleash'
+  | 'grandmaster_awakening_rise'
+  | 'shadow_severing_step'
+  | 'demon_sovereign_cataclysm'
+  | 'azure_sword_saint_unleash'
+  | 'heaven_splitting_crescent'
+  | 'nine_heavens_void_severance';
 
 export const ALL_COMBAT_MOVES: CombatMoveId[] = [
   'idle_combat_stance',
@@ -80,6 +88,12 @@ export const ALL_COMBAT_MOVES: CombatMoveId[] = [
   'power_up_charge',
   'beam_cast',
   'aura_unleash',
+  'grandmaster_awakening_rise',
+  'shadow_severing_step',
+  'demon_sovereign_cataclysm',
+  'azure_sword_saint_unleash',
+  'heaven_splitting_crescent',
+  'nine_heavens_void_severance',
 ];
 
 export type CombatExpressionId =

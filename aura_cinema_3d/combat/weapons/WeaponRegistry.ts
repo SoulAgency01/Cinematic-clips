@@ -3,6 +3,8 @@ import katanaAzureJson from './katana_azure.json';
 import royalGreatswordJson from './royal_greatsword.json';
 import energyGauntletsJson from './energy_gauntlets.json';
 import ironSpearJson from './iron_spear.json';
+import celestialJianJson from './celestial_jian.json';
+import abyssalCleaverJson from './abyssal_cleaver.json';
 
 const UNARMED_WEAPON: WeaponDNA = {
   id: 'unarmed',
@@ -27,6 +29,8 @@ export const WEAPON_REGISTRY: Record<WeaponId, WeaponDNA> = {
   royal_greatsword: royalGreatswordJson as unknown as WeaponDNA,
   energy_gauntlets: energyGauntletsJson as unknown as WeaponDNA,
   iron_spear: ironSpearJson as unknown as WeaponDNA,
+  celestial_jian: celestialJianJson as unknown as WeaponDNA,
+  abyssal_cleaver: abyssalCleaverJson as unknown as WeaponDNA,
   unarmed: UNARMED_WEAPON,
 };
 

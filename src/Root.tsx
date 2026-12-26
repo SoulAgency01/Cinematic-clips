@@ -18,6 +18,7 @@ import {BiomeTurntablePreview} from '../aura_cinema_3d/world/BiomeStudio';
 import {Wave2BCombatShowcase} from '../aura_cinema_3d/projects/wave2b_combat_showcase/Wave2BCombatShowcase';
 import {CombatMovePreview} from '../aura_cinema_3d/combat/CombatStudio';
 import type {CombatMovePreviewProps} from '../aura_cinema_3d/combat/types';
+import {Wave3BEpic45s} from '../aura_cinema_3d/projects/wave3b_sword_grandmaster/Wave3BEpic45s';
 
 const CombatMovePreviewEntry: React.FC<Partial<CombatMovePreviewProps>> = (props) => (
   <CombatMovePreview
@@ -234,6 +235,19 @@ export const RemotionRoot: React.FC = () => {
           biomeId: 'grand_arena',
           characterId: 'renn',
           qualityProfile: 'studio_laptop' as const,
+        }}
+      />
+
+      <Composition
+        id="Wave3BEpic45s"
+        component={Wave3BEpic45s}
+        durationInFrames={1350}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          qualityProfile: 'studio_laptop' as const,
+          muteAudio: false,
         }}
       />
     </>

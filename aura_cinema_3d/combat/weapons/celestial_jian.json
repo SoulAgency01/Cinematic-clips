@@ -1,0 +1,17 @@
+{
+  "id": "celestial_jian",
+  "name": "Celestial Starfall Jian",
+  "kind": "katana",
+  "bladeLength": 1.32,
+  "bladeWidth": 0.072,
+  "handleLength": 0.38,
+  "guardStyle": "tsuba_round",
+  "primaryHex": "#1c2b4a",
+  "edgeHex": "#e4faff",
+  "accentHex": "#e2b652",
+  "socket": "handSocketR",
+  "holsterSocket": "hipScabbard",
+  "defaultElement": "lightning_cyan",
+  "twoHanded": false,
+  "offhandMesh": false
+}

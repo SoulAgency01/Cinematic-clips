@@ -1,0 +1,59 @@
+{
+  "id": "malakor_demon_king",
+  "displayName": "Malakor",
+  "scale": 1.36,
+  "proportions": {
+    "headWidth": 0.72,
+    "headHeight": 0.66,
+    "headDepth": 0.64,
+    "torsoWidth": 0.98,
+    "torsoHeight": 0.95,
+    "torsoDepth": 0.58,
+    "handScale": 0.74,
+    "shoulderWidth": 0.66
+  },
+  "palette": {
+    "skin": "#29242c",
+    "torso": "#181620",
+    "pants": "#14111a",
+    "boot": "#100d14",
+    "accent": "#a61d14",
+    "accentDark": "#36090c",
+    "gold": "#e0862b",
+    "gem": "#ff3818",
+    "hair": "#110e16",
+    "eyePrimary": "#ff3b18",
+    "eyeSecondary": "#ffcf5c",
+    "brow": "#151018",
+    "forearmSkin": false
+  },
+  "hairPreset": "royal_short",
+  "hatPreset": "none",
+  "outfitPreset": "royal_velvet_robe",
+  "accessories": {
+    "royalBeard": false,
+    "royalPendant": true
+  },
+  "faceStyle": "stern_glow",
+  "materialProfile": {
+    "torsoFabric": "royalVelvet",
+    "torsoRoughness": 0.58,
+    "torsoBumpScale": 0.020,
+    "skinRoughness": 0.58,
+    "rimColor": "#ff5324",
+    "rimStrength": 0.48,
+    "warmBounceStrength": 0.26
+  },
+  "sockets": {
+    "headSocketOffset": [0, 0.42, 0],
+    "leftHandSocketOffset": [0, -0.34, 0.04],
+    "rightHandSocketOffset": [0, -0.34, 0.04],
+    "mouthAnchorLocal": [0.0, -0.115, 0.324]
+  },
+  "v3Extensions": {
+    "hornStyle": "demon_curved",
+    "robeHemStyle": "tattered_cape",
+    "pauldronStyle": "obsidian_spiked",
+    "magmaCrackHex": "#ff4218"
+  }
+}

@@ -447,9 +447,50 @@ const SculptedHand: React.FC<{
 };
 
 /**
- * Multi-layered swept wavy hair sculpture (TubeGeometry Bezier ribbons matching cast_renn.png).
+ * Builds a smoothly tapered TubeGeometry along a 3D spline with optional ridge corrugation,
+ * keeping triangle areas non-degenerate and vertex normals freshly recomputed.
  */
-const SweptWavyHair: React.FC<{material: THREE.Material}> = ({material}) => {
+function createTaperedTubeGeometry(
+  curve: THREE.CatmullRomCurve3,
+  tubularSegments: number,
+  baseRadius: number,
+  radialSegments: number,
+  taperFn: (u: number) => number,
+): THREE.BufferGeometry {
+  const geo = new THREE.TubeGeometry(curve, tubularSegments, baseRadius, radialSegments, false);
+  const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+  const center = new THREE.Vector3();
+  const vertex = new THREE.Vector3();
+  const ringStride = radialSegments + 1;
+
+  for (let i = 0; i <= tubularSegments; i++) {
+    const u = i / tubularSegments;
+    curve.getPointAt(u, center);
+    const scale = Math.max(0.02, taperFn(u));
+    const baseIdx = i * ringStride;
+    for (let j = 0; j < ringStride; j++) {
+      const idx = baseIdx + j;
+      vertex.fromBufferAttribute(pos, idx);
+      vertex.sub(center).multiplyScalar(scale).add(center);
+      pos.setXYZ(idx, vertex.x, vertex.y, vertex.z);
+    }
+  }
+
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  geo.computeBoundingBox();
+  geo.computeBoundingSphere();
+  return geo;
+}
+
+/**
+ * Multi-layered swept wavy hair sculpture (TubeGeometry Bezier ribbons matching cast_renn.png),
+ * with optional V3 cheek-framing tapered side locks (sideLockLength).
+ */
+const SweptWavyHair: React.FC<{
+  material: THREE.Material;
+  sideLockLength?: number;
+}> = ({material, sideLockLength}) => {
   const locks = useMemo(() => {
     const curves = [
       // Crown dome volume sweeping left-to-right
@@ -511,6 +552,38 @@ const SweptWavyHair: React.FC<{material: THREE.Material}> = ({material}) => {
     return () => locks.forEach((l) => l.geo.dispose());
   }, [locks]);
 
+  const sideLocks = useMemo(() => {
+    const len = sideLockLength ?? 0;
+    if (len <= 0.01) return [];
+    const buildSideLock = (side: -1 | 1, radius: number, lengthFactor: number, zShift: number) => {
+      const drop = len * lengthFactor;
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.28, 0.21, 0.10 + zShift * 0.5),
+        new THREE.Vector3(side * (0.345 - zShift * 0.4), 0.06, 0.185 + zShift),
+        new THREE.Vector3(side * (0.32 - zShift * 0.5), 0.16 - drop * 0.56, 0.195 + zShift),
+        new THREE.Vector3(side * (0.265 - zShift * 0.6), 0.16 - drop, 0.165 + zShift),
+      ]);
+      const geo = createTaperedTubeGeometry(
+        curve,
+        18,
+        radius,
+        10,
+        (u) => Math.max(0.08, (1.0 - u * 0.90) * (0.94 + 0.14 * Math.sin(u * Math.PI))),
+      );
+      return {geo, r: radius, start: curve.getPointAt(0)};
+    };
+    return [
+      buildSideLock(-1, 0.052, 1.0, 0.0),
+      buildSideLock(1, 0.052, 1.0, 0.0),
+      buildSideLock(-1, 0.032, 0.80, 0.035),
+      buildSideLock(1, 0.032, 0.80, 0.035),
+    ];
+  }, [sideLockLength]);
+
+  useEffect(() => {
+    return () => sideLocks.forEach((l) => l.geo.dispose());
+  }, [sideLocks]);
+
   return (
     <group>
       {/* Solid inner hair cap closing all scalp gaps */}
@@ -535,6 +608,608 @@ const SweptWavyHair: React.FC<{material: THREE.Material}> = ({material}) => {
           </mesh>
         </group>
       ))}
+      {sideLocks.map((l, i) => (
+        <group key={`sidelock_${i}`}>
+          <mesh geometry={l.geo} material={material} castShadow />
+          <mesh position={[l.start.x, l.start.y, l.start.z]} material={material} castShadow>
+            <sphereGeometry args={[l.r * 0.95, 10, 8]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
+/**
+ * V3 Demon King curved obsidian horns with sculpted tapered ridges and crimson magma base glow rings.
+ */
+const DemonCurvedHorns: React.FC<{magmaHex: string}> = ({magmaHex}) => {
+  const assets = useMemo(() => {
+    const hornMat = new THREE.MeshStandardMaterial({
+      color: '#130f1a',
+      roughness: 0.34,
+      metalness: 0.30,
+    });
+    const ridgeMat = new THREE.MeshStandardMaterial({
+      color: '#1e1828',
+      roughness: 0.42,
+      metalness: 0.24,
+    });
+    const glowColor = new THREE.Color(magmaHex).multiplyScalar(1.65);
+    const magmaGlowMat = new THREE.MeshBasicMaterial({
+      color: glowColor,
+      toneMapped: false,
+    });
+
+    const baseRadius = 0.096;
+    const taperAt = (u: number) =>
+      Math.max(
+        0.03,
+        Math.pow(1.0 - u, 0.72) * (1.0 + 0.075 * Math.sin(u * Math.PI * 16) * (1.0 - u * 0.85)),
+      );
+
+    const zAxis = new THREE.Vector3(0, 0, 1);
+    const horns = ([-1, 1] as const).map((side) => {
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.21, 0.23, 0.07),
+        new THREE.Vector3(side * 0.34, 0.36, 0.02),
+        new THREE.Vector3(side * 0.46, 0.51, -0.07),
+        new THREE.Vector3(side * 0.47, 0.69, -0.01),
+        new THREE.Vector3(side * 0.37, 0.83, 0.12),
+      ]);
+      const hornGeo = createTaperedTubeGeometry(curve, 32, baseRadius, 14, taperAt);
+
+      const baseU = 0.19;
+      const basePt = curve.getPointAt(baseU);
+      const baseTan = curve.getTangentAt(baseU).normalize();
+      const baseQuat = new THREE.Quaternion().setFromUnitVectors(zAxis, baseTan);
+      const baseGlowGeo = new THREE.TorusGeometry(baseRadius * taperAt(baseU) * 1.05, 0.016, 8, 20);
+
+      const ridges = [0.34, 0.50, 0.66].map((ru) => {
+        const pt = curve.getPointAt(ru);
+        const tan = curve.getTangentAt(ru).normalize();
+        const quat = new THREE.Quaternion().setFromUnitVectors(zAxis, tan);
+        const geo = new THREE.TorusGeometry(baseRadius * taperAt(ru) * 1.03, 0.013 * (1 - ru * 0.42), 8, 18);
+        return {
+          geo,
+          pos: [pt.x, pt.y, pt.z] as [number, number, number],
+          quat: [quat.x, quat.y, quat.z, quat.w] as [number, number, number, number],
+        };
+      });
+
+      return {
+        hornGeo,
+        baseGlowGeo,
+        basePos: [basePt.x, basePt.y, basePt.z] as [number, number, number],
+        baseQuat: [baseQuat.x, baseQuat.y, baseQuat.z, baseQuat.w] as [number, number, number, number],
+        ridges,
+      };
+    });
+
+    return {hornMat, ridgeMat, magmaGlowMat, horns};
+  }, [magmaHex]);
+
+  useEffect(() => {
+    return () => {
+      assets.hornMat.dispose();
+      assets.ridgeMat.dispose();
+      assets.magmaGlowMat.dispose();
+      assets.horns.forEach((h) => {
+        h.hornGeo.dispose();
+        h.baseGlowGeo.dispose();
+        h.ridges.forEach((r) => r.geo.dispose());
+      });
+    };
+  }, [assets]);
+
+  return (
+    <group>
+      {assets.horns.map((h, idx) => (
+        <group key={idx}>
+          <mesh geometry={h.hornGeo} material={assets.hornMat} castShadow receiveShadow />
+          <mesh
+            name="horn_magma_glow_ring"
+            geometry={h.baseGlowGeo}
+            material={assets.magmaGlowMat}
+            position={h.basePos}
+            quaternion={h.baseQuat}
+            userData={{__skipOutline: true, __skipCelOutline: true}}
+          />
+          {h.ridges.map((r, rIdx) => (
+            <mesh
+              key={rIdx}
+              geometry={r.geo}
+              material={assets.ridgeMat}
+              position={r.pos}
+              quaternion={r.quat}
+              castShadow
+            />
+          ))}
+        </group>
+      ))}
+    </group>
+  );
+};
+
+/**
+ * V3 heavy beveled obsidian shoulder pauldron with sweeping upward dark blades and glowing magma seam.
+ */
+const ObsidianSpikedPauldron: React.FC<{
+  side: 'left' | 'right';
+  armorMat: THREE.Material;
+  goldMat: THREE.Material;
+  magmaHex: string;
+}> = ({side, armorMat, goldMat, magmaHex}) => {
+  const s = side === 'left' ? -1 : 1;
+  const assets = useMemo(() => {
+    const mainPlateGeo = new RoundedBoxGeometry(0.36, 0.21, 0.38, 4, 0.045);
+    const lowerLameGeo = new RoundedBoxGeometry(0.31, 0.13, 0.34, 3, 0.035);
+    const collarTrimGeo = new RoundedBoxGeometry(0.14, 0.055, 0.36, 2, 0.015);
+
+    const makeSweptBladeGeo = (reachX: number, reachY: number, baseW: number) => {
+      const shape = new THREE.Shape();
+      shape.moveTo(0.02, 0.0);
+      shape.quadraticCurveTo(reachX * 0.62, reachY * 0.24, reachX, reachY);
+      shape.quadraticCurveTo(reachX * 0.56, reachY * 0.68, baseW, reachY * 0.36);
+      shape.lineTo(0.0, reachY * 0.14);
+      shape.closePath();
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: 0.032,
+        bevelEnabled: true,
+        bevelThickness: 0.012,
+        bevelSize: 0.009,
+        bevelSegments: 2,
+      });
+      geo.translate(0, 0, -0.016);
+      return geo;
+    };
+
+    const primaryBladeGeo = makeSweptBladeGeo(0.31, 0.36, 0.09);
+    const sideBladeGeo = makeSweptBladeGeo(0.22, 0.24, 0.065);
+
+    const bladeMat = new THREE.MeshStandardMaterial({
+      color: '#12101a',
+      roughness: 0.34,
+      metalness: 0.42,
+    });
+
+    const seamCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(s * 0.02, 0.115, -0.14),
+      new THREE.Vector3(s * 0.10, 0.125, -0.05),
+      new THREE.Vector3(s * 0.14, 0.108, 0.06),
+      new THREE.Vector3(s * 0.19, 0.072, 0.15),
+    ]);
+    const magmaSeamGeo = new THREE.TubeGeometry(seamCurve, 14, 0.011, 6, false);
+    const magmaMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(magmaHex).multiplyScalar(1.65),
+      toneMapped: false,
+    });
+
+    return {
+      mainPlateGeo,
+      lowerLameGeo,
+      collarTrimGeo,
+      primaryBladeGeo,
+      sideBladeGeo,
+      bladeMat,
+      magmaSeamGeo,
+      magmaMat,
+    };
+  }, [magmaHex, s]);
+
+  useEffect(() => {
+    return () => {
+      assets.mainPlateGeo.dispose();
+      assets.lowerLameGeo.dispose();
+      assets.collarTrimGeo.dispose();
+      assets.primaryBladeGeo.dispose();
+      assets.sideBladeGeo.dispose();
+      assets.bladeMat.dispose();
+      assets.magmaSeamGeo.dispose();
+      assets.magmaMat.dispose();
+    };
+  }, [assets]);
+
+  const bladeMirrorRotY = side === 'left' ? Math.PI : 0;
+
+  return (
+    <group>
+      {/* Main beveled obsidian shoulder plate */}
+      <group position={[s * 0.045, 0.02, 0]} rotation={[0, 0, -s * 0.22]}>
+        <mesh geometry={assets.mainPlateGeo} material={armorMat} castShadow receiveShadow />
+        <mesh position={[-s * 0.12, 0.095, 0]} geometry={assets.collarTrimGeo} material={goldMat} castShadow />
+        <mesh
+          name="pauldron_magma_glow_seam"
+          geometry={assets.magmaSeamGeo}
+          material={assets.magmaMat}
+          userData={{__skipOutline: true, __skipCelOutline: true}}
+        />
+      </group>
+
+      {/* Tiered lower armor lame */}
+      <mesh
+        position={[s * 0.095, -0.09, 0]}
+        rotation={[0, 0, -s * 0.36]}
+        geometry={assets.lowerLameGeo}
+        material={armorMat}
+        castShadow
+        receiveShadow
+      />
+
+      {/* Sweeping upward obsidian blades (positive-determinant mirror via Y rotation) */}
+      <group position={[s * 0.07, 0.06, 0]} rotation={[0, bladeMirrorRotY, 0]}>
+        <mesh geometry={assets.primaryBladeGeo} material={assets.bladeMat} castShadow />
+        <mesh position={[0.02, -0.01, -0.105]} rotation={[-0.16, 0.22, 0]} geometry={assets.sideBladeGeo} material={assets.bladeMat} castShadow />
+        <mesh position={[0.02, -0.01, 0.105]} rotation={[0.16, -0.22, 0]} geometry={assets.sideBladeGeo} material={assets.bladeMat} castShadow />
+      </group>
+    </group>
+  );
+};
+
+/**
+ * V3 thin glowing volcanic magma fissure strips hugging Malakor's obsidian chest & back armor.
+ */
+const MalakorMagmaVeins: React.FC<{
+  torsoWidth: number;
+  torsoHeight: number;
+  torsoDepth: number;
+  magmaHex: string;
+}> = ({torsoWidth, torsoHeight, torsoDepth, magmaHex}) => {
+  const assets = useMemo(() => {
+    const hx = torsoWidth * 0.5;
+    const hy = torsoHeight * 0.5;
+    const hz = torsoDepth * 0.5;
+    const bevelR = 0.095;
+
+    const chestPt = (xNorm: number, yNorm: number, zSign: 1 | -1) => {
+      const x = xNorm * hx;
+      const y = yNorm * torsoHeight;
+      const dx = Math.max(0, Math.abs(x) - (hx - bevelR));
+      const dy = Math.max(0, Math.abs(y - hy) - (hy - bevelR));
+      const cornerSq = Math.max(0, bevelR * bevelR - dx * dx - dy * dy);
+      const z = zSign * (hz - bevelR + Math.sqrt(cornerSq) + 0.006);
+      return new THREE.Vector3(x, y, z);
+    };
+
+    const paths: THREE.Vector3[][] = [
+      // Upper chest center fissures above pendant
+      [-1, 1].map((s) => [
+        chestPt(s * 0.04, 0.85, 1),
+        chestPt(s * 0.12, 0.77, 1),
+        chestPt(s * 0.07, 0.70, 1),
+        chestPt(s * 0.17, 0.63, 1),
+      ]),
+      // Lower abdomen center fissures below pendant
+      [-1, 1].map((s) => [
+        chestPt(s * 0.05, 0.34, 1),
+        chestPt(s * 0.14, 0.27, 1),
+        chestPt(s * 0.08, 0.21, 1),
+        chestPt(s * 0.18, 0.15, 1),
+      ]),
+      // Outer rib cage magma veins flanking gold lapels
+      [-1, 1].map((s) => [
+        chestPt(s * 0.68, 0.78, 1),
+        chestPt(s * 0.82, 0.67, 1),
+        chestPt(s * 0.74, 0.55, 1),
+        chestPt(s * 0.90, 0.42, 1),
+        chestPt(s * 0.84, 0.28, 1),
+      ]),
+      // Back armor symmetrical volcanic fissures
+      [-1, 1].map((s) => [
+        chestPt(s * 0.06, 0.84, -1),
+        chestPt(s * 0.28, 0.71, -1),
+        chestPt(s * 0.44, 0.56, -1),
+        chestPt(s * 0.30, 0.41, -1),
+        chestPt(s * 0.58, 0.24, -1),
+      ]),
+    ].flat();
+
+    const veinGeos = paths.map((pts) => {
+      const curve = new THREE.CatmullRomCurve3(pts);
+      return new THREE.TubeGeometry(curve, 16, 0.0095, 6, false);
+    });
+
+    const magmaMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(magmaHex).multiplyScalar(1.65),
+      toneMapped: false,
+    });
+
+    return {veinGeos, magmaMat};
+  }, [torsoWidth, torsoHeight, torsoDepth, magmaHex]);
+
+  useEffect(() => {
+    return () => {
+      assets.veinGeos.forEach((g) => g.dispose());
+      assets.magmaMat.dispose();
+    };
+  }, [assets]);
+
+  return (
+    <group name="chest_magma_glow_veins" userData={{__skipOutline: true, __skipCelOutline: true}}>
+      {assets.veinGeos.map((geo, i) => (
+        <mesh
+          key={i}
+          name="magma_glow_vein"
+          geometry={geo}
+          material={assets.magmaMat}
+          userData={{__skipOutline: true, __skipCelOutline: true}}
+        />
+      ))}
+    </group>
+  );
+};
+
+/**
+ * Builds a flared beveled robe panel shape hanging downward along -Y.
+ */
+function buildFlaredRobePanelGeo(
+  topWidth: number,
+  botWidth: number,
+  length: number,
+  thickness = 0.026,
+): THREE.BufferGeometry {
+  const s = new THREE.Shape();
+  s.moveTo(-topWidth * 0.5, 0);
+  s.lineTo(topWidth * 0.5, 0);
+  s.lineTo(botWidth * 0.5, -length);
+  s.quadraticCurveTo(0, -length - 0.025, -botWidth * 0.5, -length);
+  s.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(s, {
+    depth: thickness,
+    bevelEnabled: true,
+    bevelThickness: 0.008,
+    bevelSize: 0.007,
+    bevelSegments: 2,
+  });
+  geo.translate(0, 0, -thickness * 0.5);
+  return geo;
+}
+
+/**
+ * V3 flared left/right/back midnight-indigo martial lower robe panels with brushed-gold hems
+ * hanging cleanly from the hips pivot and swaying subtly with pose.scarfSway.
+ */
+const VaelenMartialRobeHem: React.FC<{
+  torsoWidth: number;
+  torsoDepth: number;
+  torsoMat: THREE.Material;
+  accentMat: THREE.Material;
+  accentDarkHex: string;
+  goldMat: THREE.Material;
+  scarfSway: {x: number; y: number; z: number};
+}> = ({torsoWidth, torsoDepth, torsoMat, accentMat, accentDarkHex, goldMat, scarfSway}) => {
+  const assets = useMemo(() => {
+    const sideLen = 0.60;
+    const sideBotW = 0.38;
+    const backLen = 0.66;
+    const backBotW = 0.41;
+
+    const waistSashGeo = new RoundedBoxGeometry(torsoWidth * 1.00, 0.115, torsoDepth * 1.00, 3, 0.032);
+    const sidePanelGeo = buildFlaredRobePanelGeo(0.27, sideBotW, sideLen, 0.024);
+    sidePanelGeo.rotateY(Math.PI / 2);
+
+    const backPanelGeo = buildFlaredRobePanelGeo(0.30, backBotW, backLen, 0.024);
+
+    const sideGoldHemGeo = new THREE.BoxGeometry(0.038, 0.044, sideBotW + 0.014);
+    const sideAccentLineGeo = new THREE.BoxGeometry(0.034, 0.020, sideBotW - 0.012);
+    const backGoldHemGeo = new THREE.BoxGeometry(backBotW + 0.014, 0.046, 0.038);
+    const backAccentLineGeo = new THREE.BoxGeometry(backBotW - 0.012, 0.020, 0.034);
+
+    const sashMat = new THREE.MeshStandardMaterial({
+      color: accentDarkHex,
+      roughness: 0.80,
+      metalness: 0.08,
+    });
+
+    return {
+      sideLen,
+      backLen,
+      waistSashGeo,
+      sidePanelGeo,
+      backPanelGeo,
+      sideGoldHemGeo,
+      sideAccentLineGeo,
+      backGoldHemGeo,
+      backAccentLineGeo,
+      sashMat,
+    };
+  }, [torsoWidth, torsoDepth, accentDarkHex]);
+
+  useEffect(() => {
+    return () => {
+      assets.waistSashGeo.dispose();
+      assets.sidePanelGeo.dispose();
+      assets.backPanelGeo.dispose();
+      assets.sideGoldHemGeo.dispose();
+      assets.sideAccentLineGeo.dispose();
+      assets.backGoldHemGeo.dispose();
+      assets.backAccentLineGeo.dispose();
+      assets.sashMat.dispose();
+    };
+  }, [assets]);
+
+  const sidePitch = scarfSway.x * 0.30;
+  const sideYaw = scarfSway.y * 0.18;
+  const sideFlare = 0.15 + Math.abs(scarfSway.z) * 0.18 + Math.max(0, scarfSway.x) * 0.08;
+  const backPitch = 0.21 + scarfSway.x * 0.52;
+
+  return (
+    <group>
+      {/* Waist martial obi sash & brushed-gold buckle */}
+      <mesh position={[0, 0.085, 0]} geometry={assets.waistSashGeo} material={assets.sashMat} castShadow receiveShadow />
+      <mesh position={[0, 0.085, torsoDepth * 0.50 + 0.012]} material={goldMat} castShadow>
+        <boxGeometry args={[0.14, 0.095, 0.032]} />
+      </mesh>
+
+      {/* Left flared martial robe panel + gold hem */}
+      <group
+        position={[-torsoWidth * 0.475, 0.055, -0.02]}
+        rotation={[sidePitch, sideYaw, -sideFlare]}
+      >
+        <mesh geometry={assets.sidePanelGeo} material={torsoMat} castShadow receiveShadow />
+        <mesh position={[0, -assets.sideLen + 0.012, 0]} geometry={assets.sideGoldHemGeo} material={goldMat} castShadow />
+        <mesh position={[0, -assets.sideLen + 0.050, 0]} geometry={assets.sideAccentLineGeo} material={accentMat} />
+      </group>
+
+      {/* Right flared martial robe panel + gold hem */}
+      <group
+        position={[torsoWidth * 0.475, 0.055, -0.02]}
+        rotation={[sidePitch, sideYaw, sideFlare]}
+      >
+        <mesh geometry={assets.sidePanelGeo} material={torsoMat} castShadow receiveShadow />
+        <mesh position={[0, -assets.sideLen + 0.012, 0]} geometry={assets.sideGoldHemGeo} material={goldMat} castShadow />
+        <mesh position={[0, -assets.sideLen + 0.050, 0]} geometry={assets.sideAccentLineGeo} material={accentMat} />
+      </group>
+
+      {/* Split back martial coattail panels + gold hems */}
+      <group
+        position={[-0.19, 0.055, -torsoDepth * 0.46]}
+        rotation={[backPitch, 0.10, -0.06 + scarfSway.z * 0.20]}
+      >
+        <mesh geometry={assets.backPanelGeo} material={torsoMat} castShadow receiveShadow />
+        <mesh position={[0, -assets.backLen + 0.012, 0]} geometry={assets.backGoldHemGeo} material={goldMat} castShadow />
+        <mesh position={[0, -assets.backLen + 0.052, 0]} geometry={assets.backAccentLineGeo} material={accentMat} />
+      </group>
+      <group
+        position={[0.19, 0.055, -torsoDepth * 0.46]}
+        rotation={[backPitch, -0.10, 0.06 + scarfSway.z * 0.20]}
+      >
+        <mesh geometry={assets.backPanelGeo} material={torsoMat} castShadow receiveShadow />
+        <mesh position={[0, -assets.backLen + 0.012, 0]} geometry={assets.backGoldHemGeo} material={goldMat} castShadow />
+        <mesh position={[0, -assets.backLen + 0.052, 0]} geometry={assets.backAccentLineGeo} material={accentMat} />
+      </group>
+    </group>
+  );
+};
+
+/**
+ * Builds a solid beveled ragged tattered demon cape geometry with longitudinal billow curve.
+ */
+function buildRaggedCapePanelGeo(
+  topWidth: number,
+  botWidth: number,
+  length: number,
+  notchCount: number,
+  phaseOffset: number,
+): THREE.BufferGeometry {
+  const s = new THREE.Shape();
+  s.moveTo(-topWidth * 0.5, 0);
+  s.lineTo(topWidth * 0.5, 0);
+  s.lineTo(botWidth * 0.5, -length * 0.86);
+
+  const steps = notchCount * 2;
+  for (let i = 0; i <= steps; i++) {
+    const u = i / steps;
+    const x = botWidth * 0.5 - u * botWidth;
+    const isPeak = i % 2 === 1;
+    const jitter = Math.sin(i * 2.1 + phaseOffset) * 0.04;
+    const y = -length * (isPeak ? 1.0 + jitter : 0.80 + jitter * 0.5);
+    s.lineTo(x, y);
+  }
+
+  s.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(s, {
+    depth: 0.022,
+    bevelEnabled: true,
+    bevelThickness: 0.007,
+    bevelSize: 0.005,
+    bevelSegments: 1,
+  });
+  geo.translate(0, 0, -0.011);
+
+  // Subtle S-curve billow along cape length so silhouette flows in 3D space
+  const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    const u = Math.min(1, Math.max(0, -y / length));
+    const zWave = Math.sin(u * Math.PI) * 0.055 + Math.sin(u * Math.PI * 2.2 + phaseOffset) * 0.022;
+    pos.setZ(i, pos.getZ(i) + zWave);
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  geo.computeBoundingBox();
+  geo.computeBoundingSphere();
+  return geo;
+}
+
+/**
+ * V3 dark ragged demon cape billowing behind the shoulders (chest pivot).
+ */
+const MalakorTatteredCape: React.FC<{
+  torsoHeight: number;
+  torsoDepth: number;
+  capeHex: string;
+  accentDarkHex: string;
+  scarfSway: {x: number; y: number; z: number};
+}> = ({torsoHeight, torsoDepth, capeHex, accentDarkHex, scarfSway}) => {
+  const assets = useMemo(() => {
+    const mantleBridgeGeo = new RoundedBoxGeometry(0.84, 0.11, 0.24, 3, 0.03);
+    const centerCapeGeo = buildRaggedCapePanelGeo(0.62, 0.96, 1.38, 5, 0.4);
+    const sideWingGeo = buildRaggedCapePanelGeo(0.34, 0.56, 1.24, 3, 1.6);
+
+    const capeColor = new THREE.Color(capeHex).lerp(new THREE.Color(accentDarkHex), 0.18);
+    const capeMat = new THREE.MeshStandardMaterial({
+      color: capeColor,
+      roughness: 0.90,
+      metalness: 0.06,
+    });
+    const wingMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(capeHex).lerp(new THREE.Color('#09070d'), 0.25),
+      roughness: 0.92,
+      metalness: 0.04,
+    });
+
+    return {mantleBridgeGeo, centerCapeGeo, sideWingGeo, capeMat, wingMat};
+  }, [capeHex, accentDarkHex]);
+
+  useEffect(() => {
+    return () => {
+      assets.mantleBridgeGeo.dispose();
+      assets.centerCapeGeo.dispose();
+      assets.sideWingGeo.dispose();
+      assets.capeMat.dispose();
+      assets.wingMat.dispose();
+    };
+  }, [assets]);
+
+  const backZ = -torsoDepth * 0.5;
+  const topY = torsoHeight - 0.04;
+
+  return (
+    <group>
+      {/* Shoulder mantle cowl arching cleanly past backSocket */}
+      <mesh
+        position={[0, topY + 0.01, backZ - 0.07]}
+        rotation={[0.28, 0, 0]}
+        geometry={assets.mantleBridgeGeo}
+        material={assets.capeMat}
+        castShadow
+        receiveShadow
+      />
+
+      {/* Center tattered demon mantle */}
+      <group
+        position={[0, topY - 0.02, backZ - 0.14]}
+        rotation={[0.22 + scarfSway.x * 0.52, scarfSway.y * 0.20, scarfSway.z * 0.22]}
+      >
+        <mesh geometry={assets.centerCapeGeo} material={assets.capeMat} castShadow receiveShadow />
+      </group>
+
+      {/* Left & Right billowing ragged shoulder cape wings */}
+      <group
+        position={[-0.34, topY - 0.04, backZ - 0.08]}
+        rotation={[0.25 + scarfSway.x * 0.60, 0.22, -0.13 + scarfSway.z * 0.18]}
+      >
+        <mesh geometry={assets.sideWingGeo} material={assets.wingMat} castShadow receiveShadow />
+      </group>
+      <group
+        position={[0.34, topY - 0.04, backZ - 0.08]}
+        rotation={[0.25 + scarfSway.x * 0.60, -0.22, 0.13 + scarfSway.z * 0.18]}
+      >
+        <mesh geometry={assets.sideWingGeo} material={assets.wingMat} castShadow receiveShadow />
+      </group>
     </group>
   );
 };
@@ -666,14 +1341,14 @@ export const ActorRig: React.FC<ActorRigProps> = ({
     });
     const gem = new THREE.MeshStandardMaterial({
       color: pal.gem || '#d41826',
-      emissive: '#58070d',
-      emissiveIntensity: 0.65,
+      emissive: dna.v3Extensions?.magmaCrackHex ?? '#58070d',
+      emissiveIntensity: dna.v3Extensions?.magmaCrackHex ? 0.95 : 0.65,
       roughness: 0.14,
       metalness: 0.18,
     });
 
     return {torso, accent, skin, hair, gold, pants, boot, hat, gem};
-  }, [dna.id, pal, mp, maps]);
+  }, [dna.id, dna.v3Extensions?.magmaCrackHex, pal, mp, maps]);
 
   useEffect(() => {
     return () => Object.values(mats).forEach((m) => m.dispose());
@@ -697,6 +1372,8 @@ export const ActorRig: React.FC<ActorRigProps> = ({
 
   // Exact mouth-locked wheat straw anchor for Renn
   const straw = getWheatStrawAnchor(mouth);
+  const v3 = dna.v3Extensions;
+  const royalDepthPad = (pr.torsoDepth - 0.54) * 0.5;
 
   return (
     <group position={position} rotation={[0, rotationY, 0]} scale={[dna.scale, dna.scale, dna.scale]}>
@@ -706,6 +1383,19 @@ export const ActorRig: React.FC<ActorRigProps> = ({
         rotation={[pose.hipsRot.x, pose.hipsRot.y, pose.hipsRot.z]}
       >
         <mesh geometry={geos.hips} material={mats.pants} castShadow receiveShadow />
+
+        {/* V3 Martial Lower Robe Split Panels */}
+        {v3?.robeHemStyle === 'martial_split' && (
+          <VaelenMartialRobeHem
+            torsoWidth={pr.torsoWidth}
+            torsoDepth={pr.torsoDepth}
+            torsoMat={mats.torso}
+            accentMat={mats.accent}
+            accentDarkHex={pal.accentDark}
+            goldMat={mats.gold}
+            scarfSway={pose.scarfSway}
+          />
+        )}
 
         {/* Left Leg */}
         <group position={[-0.20, -0.06, 0]} rotation={[pose.leftHipRot.x, pose.leftHipRot.y, pose.leftHipRot.z]}>
@@ -847,17 +1537,17 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 <boxGeometry args={[0.18, 0.26, 0.08]} />
               </mesh>
               {/* Sculpted beveled gold robe lapels */}
-              <mesh position={[-0.27, 0.49, 0.275]} rotation={[0, 0, 0.16]} material={mats.gold} castShadow>
+              <mesh position={[-0.27, 0.49, 0.275 + royalDepthPad]} rotation={[0, 0, 0.16]} material={mats.gold} castShadow>
                 <boxGeometry args={[0.15, 0.80, 0.045]} />
               </mesh>
-              <mesh position={[0.27, 0.49, 0.275]} rotation={[0, 0, -0.16]} material={mats.gold} castShadow>
+              <mesh position={[0.27, 0.49, 0.275 + royalDepthPad]} rotation={[0, 0, -0.16]} material={mats.gold} castShadow>
                 <boxGeometry args={[0.15, 0.80, 0.045]} />
               </mesh>
               {/* Heavy multi-link royal gold chain */}
               {[-0.22, -0.14, -0.05, 0.05, 0.14, 0.22].map((cx, i) => (
                 <mesh
                   key={i}
-                  position={[cx, 0.72 + Math.abs(cx) * 0.28, 0.275 + (1 - Math.abs(cx) * 2) * 0.035]}
+                  position={[cx, 0.72 + Math.abs(cx) * 0.28, 0.275 + royalDepthPad + (1 - Math.abs(cx) * 2) * 0.035]}
                   rotation={[0.2, cx * 1.4, (i % 2) * 0.8]}
                   material={mats.gold}
                   castShadow
@@ -866,7 +1556,7 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 </mesh>
               ))}
               {dna.accessories.royalPendant && (
-                <group position={[0, 0.50, 0.32]} rotation={[0, 0, Math.PI / 4]}>
+                <group position={[0, 0.50, 0.32 + royalDepthPad]} rotation={[0, 0, Math.PI / 4]}>
                   <mesh material={mats.gold} castShadow>
                     <boxGeometry args={[0.20, 0.20, 0.05]} />
                   </mesh>
@@ -885,11 +1575,38 @@ export const ActorRig: React.FC<ActorRigProps> = ({
             </>
           )}
 
+          {/* V3 Malakor Magma Chest Fissures & Tattered Demon Cape */}
+          {v3?.magmaCrackHex && (
+            <MalakorMagmaVeins
+              torsoWidth={pr.torsoWidth}
+              torsoHeight={pr.torsoHeight}
+              torsoDepth={pr.torsoDepth}
+              magmaHex={v3.magmaCrackHex}
+            />
+          )}
+          {v3?.robeHemStyle === 'tattered_cape' && (
+            <MalakorTatteredCape
+              torsoHeight={pr.torsoHeight}
+              torsoDepth={pr.torsoDepth}
+              capeHex={pal.torso}
+              accentDarkHex={pal.accentDark}
+              scarfSway={pose.scarfSway}
+            />
+          )}
+
           {/* Left Arm -> Forearm -> Wrist -> Sculpted Chiral Hand + Socket */}
           <group
             position={[-pr.shoulderWidth, 0.72, 0]}
             rotation={[pose.leftShoulderRot.x, pose.leftShoulderRot.y, pose.leftShoulderRot.z]}
           >
+            {v3?.pauldronStyle === 'obsidian_spiked' && (
+              <ObsidianSpikedPauldron
+                side="left"
+                armorMat={mats.torso}
+                goldMat={mats.gold}
+                magmaHex={v3.magmaCrackHex || pal.accent}
+              />
+            )}
             <mesh position={[0, -0.17, 0]} geometry={geos.upperArm} material={mats.torso} castShadow receiveShadow />
             <group position={[0, -0.36, 0]} rotation={[pose.leftForearmRot.x, 0, 0]}>
               <mesh
@@ -911,6 +1628,14 @@ export const ActorRig: React.FC<ActorRigProps> = ({
             position={[pr.shoulderWidth, 0.72, 0]}
             rotation={[pose.rightShoulderRot.x, pose.rightShoulderRot.y, pose.rightShoulderRot.z]}
           >
+            {v3?.pauldronStyle === 'obsidian_spiked' && (
+              <ObsidianSpikedPauldron
+                side="right"
+                armorMat={mats.torso}
+                goldMat={mats.gold}
+                magmaHex={v3.magmaCrackHex || pal.accent}
+              />
+            )}
             <mesh position={[0, -0.17, 0]} geometry={geos.upperArm} material={mats.torso} castShadow receiveShadow />
             <group position={[0, -0.36, 0]} rotation={[pose.rightForearmRot.x, 0, 0]}>
               <mesh
@@ -945,7 +1670,14 @@ export const ActorRig: React.FC<ActorRigProps> = ({
               {emissiveEyes?.enabled && <BlazingEmissiveEyes dna={dna} spec={emissiveEyes} />}
 
               {/* Hair Presets */}
-              {dna.hairPreset === 'swept_wavy' && <SweptWavyHair material={mats.hair} />}
+              {dna.hairPreset === 'swept_wavy' && (
+                <SweptWavyHair material={mats.hair} sideLockLength={v3?.sideLockLength} />
+              )}
+
+              {/* V3 Demon Curved Horns */}
+              {v3?.hornStyle === 'demon_curved' && (
+                <DemonCurvedHorns magmaHex={v3.magmaCrackHex || pal.accent} />
+              )}
 
               {dna.hairPreset === 'short_side_locks' && (
                 <>
