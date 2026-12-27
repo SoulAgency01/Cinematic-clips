@@ -40,6 +40,7 @@ export interface CelActorRigProps {
   mouth: MouthCue;
   gaze?: [number, number];
   handPose?: HandPose;
+  emissiveEyes?: {enabled: boolean; colorHex: string; intensity: number};
   visible?: boolean;
   celProfile?: CelStyleProfile;
   warmRimHex?: string;
@@ -71,6 +72,7 @@ export const CelActorRig: React.FC<CelActorRigProps> = ({
   mouth,
   gaze = [0, 0],
   handPose = 'relaxed',
+  emissiveEyes,
   visible = true,
   celProfile = PEACEFUL_STORY_CEL_PROFILE,
   warmRimHex = '#ffe2a6',
@@ -189,6 +191,7 @@ export const CelActorRig: React.FC<CelActorRigProps> = ({
           mouth={mouth}
           gaze={gaze}
           handPose={handPose}
+          emissiveEyes={emissiveEyes}
           headSocketChild={headSocketChild}
           leftHandSocketChild={leftHandSocketChild}
           rightHandSocketChild={rightHandSocketChild}

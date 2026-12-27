@@ -12,6 +12,8 @@ import {
   MouthCue,
 } from './FaceDecalSystem';
 import {ActorPose} from './MotionEngine';
+import {ModularHair} from './hair/ModularHairCatalog';
+import {getOrCreateOutfitUVTexture} from './materials/UvOutfitPainter';
 
 interface EmissiveEyesSpec {
   enabled: boolean;
@@ -296,6 +298,53 @@ function buildCurvedWrapGeometry(
   geo.translate(0, height / 2, 0);
   return geo;
 }
+
+/**
+ * Classic cinema Roblox R15 beveled cylindrical head (smooth chamfered rim, crisp 28 segs).
+ */
+function buildR15BeveledHeadGeometry(width: number, height: number): THREE.BufferGeometry {
+  const r = width * 0.50;
+  const hh = height * 0.50;
+  const chamfer = Math.min(r * 0.24, hh * 0.26, 0.105);
+  const pts: THREE.Vector2[] = [new THREE.Vector2(0.0, -hh), new THREE.Vector2(r - chamfer, -hh)];
+  // Smooth 6-step rounded bottom & top chamfer arc for porcelain R15 highlights
+  for (let i = 1; i <= 5; i++) {
+    const a = -Math.PI * 0.5 + (i / 6) * (Math.PI * 0.5);
+    pts.push(new THREE.Vector2(r - chamfer + Math.cos(a) * chamfer, -hh + chamfer + Math.sin(a) * chamfer));
+  }
+  pts.push(new THREE.Vector2(r, -hh + chamfer));
+  pts.push(new THREE.Vector2(r, hh - chamfer));
+  for (let i = 1; i <= 5; i++) {
+    const a = (i / 6) * (Math.PI * 0.5);
+    pts.push(new THREE.Vector2(r - chamfer + Math.cos(a) * chamfer, hh - chamfer + Math.sin(a) * chamfer));
+  }
+  pts.push(new THREE.Vector2(r - chamfer, hh));
+  pts.push(new THREE.Vector2(0.0, hh));
+  const geo = new THREE.LatheGeometry(pts, 44);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/**
+ * Optional blocky-cuff hand style for clean R15 cinema silhouettes (weapon-grip ready).
+ */
+const BlockyCuffHand: React.FC<{
+  skinMat: THREE.Material;
+  scale: number;
+  pose: HandPose;
+}> = ({skinMat, scale, pose}) => {
+  const curlTilt = pose === 'fist_brace' || pose === 'sword_grip' ? 0.16 : pose === 'point_accuse' ? -0.10 : 0.04;
+  return (
+    <group scale={[scale, scale, scale]} rotation={[curlTilt, 0, 0]}>
+      <mesh position={[0, -0.02, 0]} material={skinMat} castShadow>
+        <boxGeometry args={[0.205, 0.175, 0.205]} />
+      </mesh>
+      <mesh position={[0, -0.105, 0.032]} material={skinMat} castShadow>
+        <boxGeometry args={[0.19, 0.075, 0.145]} />
+      </mesh>
+    </group>
+  );
+};
 
 /**
  * Anatomically chiral sculpted stylized hand:
@@ -1231,26 +1280,58 @@ export const ActorRig: React.FC<ActorRigProps> = ({
   backSocketChild,
 }) => {
   const {proportions: pr, palette: pal, materialProfile: mp} = dna;
+  const isR15 = dna.bodyPreset === 'r15_cinema';
+  const useBlockyCuff = dna.handStyle === 'blocky_cuff';
 
   // Shared smooth beveled geometries
   const geos = useMemo(() => {
+    const head = isR15
+      ? buildR15BeveledHeadGeometry(pr.headWidth, pr.headHeight)
+      : new RoundedBoxGeometry(pr.headWidth, pr.headHeight, pr.headDepth, 5, 0.12);
+    const torso = isR15
+      ? new RoundedBoxGeometry(pr.torsoWidth, pr.torsoHeight, pr.torsoDepth, 4, 0.068)
+      : new RoundedBoxGeometry(pr.torsoWidth, pr.torsoHeight, pr.torsoDepth, 5, 0.095);
+    const upperArm = isR15
+      ? new RoundedBoxGeometry(0.265, 0.41, 0.265, 3, 0.055)
+      : new RoundedBoxGeometry(0.28, 0.40, 0.28, 4, 0.09);
+    const forearm = isR15
+      ? new RoundedBoxGeometry(0.24, 0.36, 0.24, 3, 0.052)
+      : new RoundedBoxGeometry(0.25, 0.35, 0.25, 4, 0.08);
+    const thigh = isR15
+      ? new RoundedBoxGeometry(0.335, 0.45, 0.335, 3, 0.055)
+      : new RoundedBoxGeometry(0.35, 0.44, 0.35, 4, 0.085);
+    const shin = isR15
+      ? new RoundedBoxGeometry(0.315, 0.39, 0.315, 3, 0.050)
+      : new RoundedBoxGeometry(0.33, 0.38, 0.33, 4, 0.075);
+    const rFace = Math.max(pr.headWidth, pr.headDepth) * 0.5 + 0.005;
+    const faceArc = isR15
+      ? new THREE.CylinderGeometry(rFace, rFace, pr.headHeight * 0.80, 24, 1, true, -0.78, 1.56)
+      : null;
     return {
-      head: new RoundedBoxGeometry(pr.headWidth, pr.headHeight, pr.headDepth, 5, 0.12),
-      torso: new RoundedBoxGeometry(pr.torsoWidth, pr.torsoHeight, pr.torsoDepth, 5, 0.095),
-      hips: new RoundedBoxGeometry(pr.torsoWidth * 0.95, 0.24, pr.torsoDepth * 0.95, 4, 0.07),
-      upperArm: new RoundedBoxGeometry(0.28, 0.40, 0.28, 4, 0.09),
-      forearm: new RoundedBoxGeometry(0.25, 0.35, 0.25, 4, 0.08),
-      thigh: new RoundedBoxGeometry(0.35, 0.44, 0.35, 4, 0.085),
-      shin: new RoundedBoxGeometry(0.33, 0.38, 0.33, 4, 0.075),
-      boot: new RoundedBoxGeometry(0.36, 0.23, 0.48, 4, 0.08),
+      head,
+      faceArc,
+      torso,
+      hips: new RoundedBoxGeometry(pr.torsoWidth * 0.95, 0.24, pr.torsoDepth * 0.95, 4, isR15 ? 0.052 : 0.07),
+      upperArm,
+      forearm,
+      thigh,
+      shin,
+      boot: new RoundedBoxGeometry(0.36, 0.23, 0.48, 4, isR15 ? 0.058 : 0.08),
       apronWrap: buildCurvedWrapGeometry(pr.torsoWidth * 0.44, pr.torsoDepth * 0.47, pr.torsoHeight * 0.86, 0.96, 0.036),
       scarfTail: new RoundedBoxGeometry(0.17, 0.46, 0.048, 3, 0.02),
     };
-  }, [pr]);
+  }, [isR15, pr]);
 
   useEffect(() => {
-    return () => Object.values(geos).forEach((g) => g.dispose());
+    return () => {
+      Object.values(geos).forEach((g) => g?.dispose());
+    };
   }, [geos]);
+
+  // Cached 1024x1024 procedural 2D UV outfit overlay texture (shared across unique students)
+  const outfitUvTex = useMemo(() => {
+    return dna.outfitUV ? getOrCreateOutfitUVTexture(dna.outfitUV) : null;
+  }, [dna.outfitUV]);
 
   // Procedural 512x512 PBR Fabric & Skin maps + dual-tone Fresnel rim boost
   const maps = useMemo(() => {
@@ -1310,6 +1391,7 @@ export const ActorRig: React.FC<ActorRigProps> = ({
       mp.warmBounceStrength * 0.8,
       `${dna.id}_skin`,
     );
+    skin.userData.__isSkin = true;
 
     const hair = applyFresnelRim(
       new THREE.MeshStandardMaterial({
@@ -1425,10 +1507,22 @@ export const ActorRig: React.FC<ActorRigProps> = ({
             castShadow
             receiveShadow
           />
+          {outfitUvTex && (
+            <mesh position={[0, pr.torsoHeight * 0.5, pr.torsoDepth * 0.5 + 0.004]}>
+              <planeGeometry args={[pr.torsoWidth * 0.88, pr.torsoHeight * 0.90]} />
+              <meshStandardMaterial
+                map={outfitUvTex}
+                roughness={mp.torsoRoughness}
+                metalness={0.04}
+                polygonOffset
+                polygonOffsetFactor={-1}
+              />
+            </mesh>
+          )}
           {backSocketChild}
 
           {/* === RENN: Chunky Layered Crimson Scarf + Embossed Gold Brooch === */}
-          {dna.outfitPreset === 'knit_scarf_casual' && (
+          {dna.outfitPreset === 'knit_scarf_casual' && !dna.outfitUV && (
             <>
               <mesh position={[0, 0.85, 0.02]} rotation={[Math.PI / 2, 0, 0]} material={mats.accent} castShadow>
                 <torusGeometry args={[0.32, 0.108, 16, 32]} />
@@ -1617,7 +1711,11 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 receiveShadow
               />
               <group position={[0, -0.33, 0.02]} rotation={[pose.leftWristRot.x, pose.leftWristRot.y, pose.leftWristRot.z]}>
-                <SculptedHand side="left" pose={pose.leftHandPose ?? handPose} skinMat={mats.skin} scale={pr.handScale} />
+                {useBlockyCuff ? (
+                  <BlockyCuffHand skinMat={mats.skin} scale={pr.handScale} pose={pose.leftHandPose ?? handPose} />
+                ) : (
+                  <SculptedHand side="left" pose={pose.leftHandPose ?? handPose} skinMat={mats.skin} scale={pr.handScale} />
+                )}
                 {leftHandSocketChild}
               </group>
             </group>
@@ -1646,7 +1744,11 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 receiveShadow
               />
               <group position={[0, -0.33, 0.02]} rotation={[pose.rightWristRot.x, pose.rightWristRot.y, pose.rightWristRot.z]}>
-                <SculptedHand side="right" pose={pose.rightHandPose ?? handPose} skinMat={mats.skin} scale={pr.handScale} />
+                {useBlockyCuff ? (
+                  <BlockyCuffHand skinMat={mats.skin} scale={pr.handScale} pose={pose.rightHandPose ?? handPose} />
+                ) : (
+                  <SculptedHand side="right" pose={pose.rightHandPose ?? handPose} skinMat={mats.skin} scale={pr.handScale} />
+                )}
                 {rightHandSocketChild}
               </group>
             </group>
@@ -1660,17 +1762,35 @@ export const ActorRig: React.FC<ActorRigProps> = ({
             <group position={dna.sockets.headSocketOffset}>
               <mesh geometry={geos.head} material={mats.skin} castShadow receiveShadow />
 
-              {/* Gently fitted 1024x1024 FaceDecalPlane 2.5mm off head front */}
-              <mesh position={[0, -0.01, pr.headDepth * 0.5 + 0.004]}>
-                <planeGeometry args={[pr.headWidth * 0.90, pr.headHeight * 0.90]} />
-                <meshBasicMaterial map={faceObj.texture} transparent depthWrite={false} />
-              </mesh>
+              {/* Gently fitted 1024x1024 FaceDecalPlane (curved cylinder arc on r15_cinema!) */}
+              {isR15 && geos.faceArc ? (
+                <mesh position={[0, -0.01, 0]} geometry={geos.faceArc} userData={{__skipOutline: true, __skipCelOutline: true}}>
+                  <meshBasicMaterial map={faceObj.texture} transparent depthWrite={false} />
+                </mesh>
+              ) : (
+                <mesh position={[0, -0.01, pr.headDepth * 0.5 + 0.004]} userData={{__skipOutline: true, __skipCelOutline: true}}>
+                  <planeGeometry args={[pr.headWidth * 0.90, pr.headHeight * 0.90]} />
+                  <meshBasicMaterial map={faceObj.texture} transparent depthWrite={false} />
+                </mesh>
+              )}
 
               {/* Optional blazing emissive eyes slicing cleanly through fog */}
               {emissiveEyes?.enabled && <BlazingEmissiveEyes dna={dna} spec={emissiveEyes} />}
 
-              {/* Hair Presets */}
-              {dna.hairPreset === 'swept_wavy' && (
+              {/* Optional Modular 10-Style Hair Catalog (never forces spiky_polygonal!) */}
+              {dna.modularHairStyle && (
+                <ModularHair
+                  style={dna.modularHairStyle}
+                  baseHex={pal.hair}
+                  tipHex={dna.modularHairTipHex}
+                  headWidth={pr.headWidth}
+                  headHeight={pr.headHeight}
+                  headDepth={pr.headDepth}
+                />
+              )}
+
+              {/* Legacy Hair Presets (suppressed when modularHairStyle is specified) */}
+              {!dna.modularHairStyle && dna.hairPreset === 'swept_wavy' && (
                 <SweptWavyHair material={mats.hair} sideLockLength={v3?.sideLockLength} />
               )}
 
@@ -1679,7 +1799,7 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 <DemonCurvedHorns magmaHex={v3.magmaCrackHex || pal.accent} />
               )}
 
-              {dna.hairPreset === 'short_side_locks' && (
+              {!dna.modularHairStyle && dna.hairPreset === 'short_side_locks' && (
                 <>
                   {/* Soft rounded side locks hugging Pip's rounded head (zero square earmuff slabs!) */}
                   <mesh position={[-0.315, 0.07, -0.05]} rotation={[0.08, 0, 0.12]} material={mats.hair} castShadow>
@@ -1694,7 +1814,7 @@ export const ActorRig: React.FC<ActorRigProps> = ({
                 </>
               )}
 
-              {dna.hairPreset === 'royal_short' && (
+              {!dna.modularHairStyle && dna.hairPreset === 'royal_short' && (
                 <mesh position={[0, 0.22, -0.05]} scale={[1.05, 0.52, 0.98]} material={mats.hair} castShadow>
                   <sphereGeometry args={[0.34, 18, 12]} />
                 </mesh>

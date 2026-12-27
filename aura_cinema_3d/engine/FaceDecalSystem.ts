@@ -3,6 +3,13 @@ import {CharacterDNA} from './types/characterDNA';
 import {CombatExpressionId} from '../combat/types';
 
 export type ActorId = 'renn' | 'pip' | 'king' | string;
+export type FaceExpressionV4 =
+  | 'screaming_rage'
+  | 'gritting_strain'
+  | 'eye_flare_awakening'
+  | 'shocked_counter'
+  | 'cold_smirk_rival';
+
 export type EyeMode =
   | 'neutral'
   | 'half_lidded'
@@ -15,7 +22,9 @@ export type EyeMode =
   | 'smug_closed_eyes'
   | 'shy_softened_eyes'
   | 'stunned_jaw_drop'
-  | 'suspicious_squint';
+  | 'suspicious_squint'
+  | 'eye_flare_awakening'
+  | 'shocked_counter';
 export type BrowMode =
   | 'neutral'
   | 'raised'
@@ -38,7 +47,32 @@ export type MouthCue =
   | 'grit_teeth'
   | 'hit_shock'
   | 'stunned_jaw_drop'
-  | 'smug_smile';
+  | 'smug_smile'
+  | 'screaming_rage'
+  | 'gritting_strain';
+
+/**
+ * Resolves declarative FaceDecalSystem v4 high-intensity cinema combat expressions
+ * while preserving every v1-v3 face expression untouched.
+ */
+export function resolveFaceExpressionV4(expr: FaceExpressionV4): {
+  eye: EyeMode;
+  brow: BrowMode;
+  mouth: MouthCue;
+} {
+  switch (expr) {
+    case 'screaming_rage':
+      return {eye: 'focused_glare', brow: 'intense_snarl', mouth: 'screaming_rage'};
+    case 'gritting_strain':
+      return {eye: 'focused_glare', brow: 'intense_snarl', mouth: 'gritting_strain'};
+    case 'eye_flare_awakening':
+      return {eye: 'eye_flare_awakening', brow: 'furrowed', mouth: 'A'};
+    case 'shocked_counter':
+      return {eye: 'shocked_counter', brow: 'raised', mouth: 'hit_shock'};
+    case 'cold_smirk_rival':
+      return {eye: 'half_lidded', brow: 'skeptical', mouth: 'smirk_half'};
+  }
+}
 
 /**
  * Maps declarative CombatExpressionId into FaceDecalSystem v2 + combat modes.
@@ -388,6 +422,90 @@ export function drawFaceToCanvasV2(
       const ox = gx * 18;
       const oy = gy * 12;
 
+      if (eye === 'shocked_counter') {
+        // Pinpoint contracted anime pupils + sweat drop on cheek
+        const buildSc = () => {
+          ctx.beginPath();
+          ctx.ellipse(cx, eyeY + 8, 92, 74, 0, 0, Math.PI * 2);
+        };
+        buildSc();
+        ctx.fillStyle = '#faf8f2';
+        ctx.fill();
+        ctx.save();
+        buildSc();
+        ctx.clip();
+        const ix = cx + gx * 8;
+        const iy = eyeY + 12 + gy * 6;
+        ctx.strokeStyle = dna.palette.eyePrimary;
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(ix, iy, 22, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#0c0d12';
+        ctx.beginPath();
+        ctx.arc(ix, iy, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ix - 5, iy - 6, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.strokeStyle = '#141012';
+        ctx.lineWidth = 15;
+        buildSc();
+        ctx.stroke();
+        if (isRight) {
+          // Crisp anime cheek sweat drop
+          ctx.fillStyle = '#8ad8ff';
+          ctx.strokeStyle = '#20557a';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(cx + 124, eyeY - 36);
+          ctx.quadraticCurveTo(cx + 150, eyeY + 12, cx + 124, eyeY + 26);
+          ctx.quadraticCurveTo(cx + 98, eyeY + 12, cx + 124, eyeY - 36);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+        return;
+      }
+
+      if (eye === 'eye_flare_awakening') {
+        // Razor-narrow predatory eyes emitting horizontal glowing anime flare streaks
+        const outerY = eyeY - 6;
+        const innerY = eyeY + 12;
+        const buildFl = () => {
+          ctx.beginPath();
+          ctx.moveTo(cx - (isRight ? 88 : 108), isRight ? innerY : outerY);
+          ctx.quadraticCurveTo(cx, eyeY - 8, cx + (isRight ? 108 : 88), isRight ? outerY : innerY);
+          ctx.quadraticCurveTo(cx + 76, eyeY + 26, cx, eyeY + 28);
+          ctx.quadraticCurveTo(cx - 76, eyeY + 26, cx - (isRight ? 88 : 108), isRight ? innerY : outerY);
+          ctx.closePath();
+        };
+        buildFl();
+        ctx.fillStyle = '#120f18';
+        ctx.fill();
+        // Horizontal glowing anime streak beaming across eye
+        const flareG = ctx.createLinearGradient(cx - 175, eyeY + 8, cx + 175, eyeY + 8);
+        flareG.addColorStop(0.0, 'rgba(255,255,255,0)');
+        flareG.addColorStop(0.32, dna.palette.eyePrimary);
+        flareG.addColorStop(0.50, '#ffffff');
+        flareG.addColorStop(0.68, dna.palette.eyePrimary);
+        flareG.addColorStop(1.0, 'rgba(255,255,255,0)');
+        ctx.fillStyle = flareG;
+        ctx.fillRect(cx - 175, eyeY + 1, 350, 14);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(cx + gx * 12, eyeY + 8, 22, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#09090d';
+        ctx.lineWidth = 14;
+        buildFl();
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
       if (eye === 'hit_shock' || eye === 'stunned_jaw_drop') {
         // Wide anime shock sclera + shrunk trembling pinpoint pupil
         ctx.fillStyle = '#f8f5f0';
@@ -513,6 +631,90 @@ export function drawFaceToCanvasV2(
       }
     } else {
       // Renn: Cinema-2D cool half-lidded anime eyes with upper-eyelid shadow & iris depth
+      if (eye === 'shocked_counter') {
+        // Pinpoint contracted anime pupils + sweat drop on cheek
+        const buildSc = () => {
+          ctx.beginPath();
+          ctx.ellipse(cx, eyeY + 8, 92, 74, 0, 0, Math.PI * 2);
+        };
+        buildSc();
+        ctx.fillStyle = '#faf8f2';
+        ctx.fill();
+        ctx.save();
+        buildSc();
+        ctx.clip();
+        const ix = cx + gx * 8;
+        const iy = eyeY + 12 + gy * 6;
+        ctx.strokeStyle = dna.palette.eyePrimary;
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(ix, iy, 22, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#0c0d12';
+        ctx.beginPath();
+        ctx.arc(ix, iy, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ix - 5, iy - 6, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.strokeStyle = '#141012';
+        ctx.lineWidth = 15;
+        buildSc();
+        ctx.stroke();
+        if (isRight) {
+          // Crisp anime cheek sweat drop
+          ctx.fillStyle = '#8ad8ff';
+          ctx.strokeStyle = '#20557a';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(cx + 124, eyeY - 36);
+          ctx.quadraticCurveTo(cx + 150, eyeY + 12, cx + 124, eyeY + 26);
+          ctx.quadraticCurveTo(cx + 98, eyeY + 12, cx + 124, eyeY - 36);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+        return;
+      }
+
+      if (eye === 'eye_flare_awakening') {
+        // Razor-narrow predatory eyes emitting horizontal glowing anime flare streaks
+        const outerY = eyeY - 6;
+        const innerY = eyeY + 12;
+        const buildFl = () => {
+          ctx.beginPath();
+          ctx.moveTo(cx - (isRight ? 88 : 108), isRight ? innerY : outerY);
+          ctx.quadraticCurveTo(cx, eyeY - 8, cx + (isRight ? 108 : 88), isRight ? outerY : innerY);
+          ctx.quadraticCurveTo(cx + 76, eyeY + 26, cx, eyeY + 28);
+          ctx.quadraticCurveTo(cx - 76, eyeY + 26, cx - (isRight ? 88 : 108), isRight ? innerY : outerY);
+          ctx.closePath();
+        };
+        buildFl();
+        ctx.fillStyle = '#120f18';
+        ctx.fill();
+        // Horizontal glowing anime streak beaming across eye
+        const flareG = ctx.createLinearGradient(cx - 175, eyeY + 8, cx + 175, eyeY + 8);
+        flareG.addColorStop(0.0, 'rgba(255,255,255,0)');
+        flareG.addColorStop(0.32, dna.palette.eyePrimary);
+        flareG.addColorStop(0.50, '#ffffff');
+        flareG.addColorStop(0.68, dna.palette.eyePrimary);
+        flareG.addColorStop(1.0, 'rgba(255,255,255,0)');
+        ctx.fillStyle = flareG;
+        ctx.fillRect(cx - 175, eyeY + 1, 350, 14);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(cx + gx * 12, eyeY + 8, 22, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#09090d';
+        ctx.lineWidth = 14;
+        buildFl();
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
       if (eye === 'hit_shock' || eye === 'stunned_jaw_drop') {
         // Wide startled sclera + contracted pinpoint anime shock pupil
         const buildShock = () => {
@@ -944,6 +1146,77 @@ export function drawFaceToCanvasV2(
       ctx.stroke();
       ctx.restore();
       ctx.lineWidth = 15;
+      buildGrit();
+      ctx.stroke();
+      break;
+    }
+    case 'screaming_rage': {
+      // Wide roaring anime mouth with upper/lower bared clenched teeth & deep throat cavity
+      const buildRage = () => {
+        ctx.beginPath();
+        ctx.moveTo(392, mY - 22);
+        ctx.quadraticCurveTo(512, mY - 56, 632, mY - 22);
+        ctx.lineTo(618, mY + 74);
+        ctx.quadraticCurveTo(512, mY + 98, 406, mY + 74);
+        ctx.closePath();
+      };
+      buildRage();
+      ctx.fillStyle = '#2d060b';
+      ctx.fill();
+      ctx.save();
+      buildRage();
+      ctx.clip();
+      ctx.fillStyle = '#c43e48';
+      ctx.beginPath();
+      ctx.ellipse(512, mY + 62, 74, 48, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fcf9f2';
+      ctx.fillRect(386, mY - 52, 252, 34);
+      ctx.fillRect(398, mY + 54, 228, 30);
+      ctx.strokeStyle = '#180c0d';
+      ctx.lineWidth = 6;
+      for (let i = 0; i < 6; i++) {
+        const tx = 428 + i * 33;
+        ctx.beginPath();
+        ctx.moveTo(tx, mY - 50);
+        ctx.lineTo(tx, mY - 18);
+        ctx.moveTo(tx, mY + 54);
+        ctx.lineTo(tx, mY + 84);
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.strokeStyle = '#140b0c';
+      ctx.lineWidth = 15;
+      buildRage();
+      ctx.stroke();
+      break;
+    }
+    case 'gritting_strain': {
+      // Tightly clenched grinning/gritting anime teeth with crisp vertical dividers
+      const buildGrit = () => {
+        ctx.beginPath();
+        ctx.roundRect(408, mY - 18, 208, 56, 18);
+      };
+      buildGrit();
+      ctx.fillStyle = '#fcfaf4';
+      ctx.fill();
+      ctx.save();
+      buildGrit();
+      ctx.clip();
+      ctx.strokeStyle = '#180e0e';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(408, mY + 10);
+      ctx.lineTo(616, mY + 10);
+      for (let i = 1; i <= 5; i++) {
+        const tx = 408 + i * 34;
+        ctx.moveTo(tx, mY - 18);
+        ctx.lineTo(tx, mY + 38);
+      }
+      ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = '#140b0c';
+      ctx.lineWidth = 14;
       buildGrit();
       ctx.stroke();
       break;

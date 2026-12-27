@@ -1,3 +1,8 @@
+import type {ModularHairStyleId} from '../hair/ModularHairCatalog';
+import type {OutfitUVSpec} from '../materials/UvOutfitPainter';
+
+export type BodyPreset = 'classic' | 'r15_cinema';
+export type HandStyle = 'articulated' | 'blocky_cuff';
 export type HairPreset = 'swept_wavy' | 'short_side_locks' | 'royal_short';
 export type HatPreset = 'none' | 'bakers_toque' | 'royal_crown';
 export type OutfitPreset = 'knit_scarf_casual' | 'baker_apron_satchel' | 'royal_velvet_robe';
@@ -85,4 +90,14 @@ export interface CharacterDNA {
   materialProfile: CharacterMaterialProfile;
   sockets: CharacterSockets;
   v3Extensions?: ActorRigV3DNAExtensions;
+  /** Optional body silhouette preset ('classic' default keeps Waves 1-4B untouched). */
+  bodyPreset?: BodyPreset;
+  /** Optional hand silhouette style ('articulated' default, 'blocky_cuff' for cinema R15). */
+  handStyle?: HandStyle;
+  /** Optional ModularHairCatalog style (spiky_polygonal is strictly optional!). */
+  modularHairStyle?: ModularHairStyleId;
+  /** Optional root-to-tip gradient tip hex for modular hair. */
+  modularHairTipHex?: string;
+  /** Optional procedural 1024x1024 2D UV outfit painter specification. */
+  outfitUV?: OutfitUVSpec;
 }
