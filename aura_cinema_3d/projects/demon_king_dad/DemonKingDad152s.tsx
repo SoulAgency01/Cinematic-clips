@@ -12,6 +12,7 @@ import type {ActId, ActRenderOutput, ActSceneProps, DkdDialogueCue, DkdSpeakerId
 import {DKD_TOTAL_FRAMES, getActAtFrame, ACT_RANGES} from './timeline';
 import {WordPopCaptions} from './hud/WordPopCaptions';
 import dialogueScript from './dialogue_script.json';
+import {DKD_DEFAULT_ENVELOPE, DKD_DEFAULT_LIPSYNC_MAP} from './lipsyncIndex';
 
 import {Act01Scene, evaluateAct01} from './acts/Act01Scene';
 import {Act02Scene, evaluateAct02} from './acts/Act02Scene';
@@ -101,8 +102,8 @@ function evaluateActiveAct(actId: ActId, props: ActSceneProps): ActRenderOutput 
 
 export const DemonKingDad152s: React.FC<DemonKingDad152sProps> = ({
   muteAudio = false,
-  envelopeFrames,
-  lipsyncMap,
+  envelopeFrames = DKD_DEFAULT_ENVELOPE,
+  lipsyncMap = DKD_DEFAULT_LIPSYNC_MAP,
 }) => {
   const rawFrame = useCurrentFrame();
   const {width, height, fps} = useVideoConfig();

@@ -20,17 +20,17 @@ import {GiantCarrot} from '../props/FarmAndHomeProps';
 const LUCAS_DNA = lucasJson as CharacterDNA;
 
 const TOWN_NIGHT_LIGHTING: DkdLightingMood = {
-  bgHex: '#0b0e1f',
-  fogHex: '#18132d',
-  fogDensity: 0.022,
+  bgHex: '#121836',
+  fogHex: '#20193c',
+  fogDensity: 0.018,
   keyColor: '#a6baff',
-  keyIntensity: 0.95,
+  keyIntensity: 1.15,
   keyPos: [6, 10, 5],
-  hemiSky: '#31407c',
-  hemiGround: '#4a2118',
-  hemiIntensity: 0.68,
+  hemiSky: '#42569e',
+  hemiGround: '#5e241b',
+  hemiIntensity: 0.82,
   rimColor: '#ff2b40',
-  rimIntensity: 2.15,
+  rimIntensity: 3.4,
 };
 
 const SUNNY_FARM_LIGHTING: DkdLightingMood = {
@@ -271,7 +271,7 @@ export const Act01Scene: React.FC<ActSceneProps> = ({
         <WantedPosterWall visible={showWall} tSec={tSec} />
         <CelActorRig
           dna={LUCAS_DNA}
-          position={[1.05, 0, 0.4]}
+          position={[1.42, 0, 0.46]}
           rotationY={-0.36}
           pose={lucasWallPose}
           eye={lucasEye}

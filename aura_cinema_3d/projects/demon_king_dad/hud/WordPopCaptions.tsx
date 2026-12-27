@@ -114,12 +114,17 @@ export const WordPopCaptions: React.FC<WordPopCaptionsProps> = ({
   );
   const {activeIndex, wordProgress} = computeActiveWordIndex(words, timeProgress);
 
+  // Rolling 7-word window so long cues stay crisp at 1-2 lines max (never covering the frame).
+  const CHUNK_SIZE = 7;
+  const chunkStart = Math.floor(activeIndex / CHUNK_SIZE) * CHUNK_SIZE;
+  const visibleWords = words.slice(chunkStart, chunkStart + CHUNK_SIZE);
+
   const badge =
     cue.speakerId === 'narrator' ? null : SPEAKER_BADGES[cue.speakerId] ?? null;
 
-  // Slight deterministic settle peaking cleanly at scale(1.12).
+  // Smooth crisp pop peaking at scale(1.08) with generous horizontal breathing room.
   const popLift = Math.min(1, wordProgress * 3.5);
-  const activeScale = 1.0 + 0.12 * (0.65 + 0.35 * popLift);
+  const activeScale = 1.0 + 0.08 * (0.65 + 0.35 * popLift);
 
   return (
     <div
@@ -190,16 +195,17 @@ export const WordPopCaptions: React.FC<WordPopCaptionsProps> = ({
             flexWrap: 'wrap',
             justifyContent: 'center',
             alignItems: 'baseline',
-            columnGap: '0.28em',
-            rowGap: '0.16em',
+            columnGap: 18,
+            rowGap: 10,
             textAlign: 'center',
-            padding: '10px 20px',
+            padding: '12px 26px',
             borderRadius: 16,
-            backgroundColor: 'rgba(6, 7, 13, 0.36)',
-            boxShadow: '0 6px 22px rgba(0, 0, 0, 0.32)',
+            backgroundColor: 'rgba(6, 7, 13, 0.44)',
+            boxShadow: '0 6px 22px rgba(0, 0, 0, 0.36)',
           }}
         >
-          {words.map((word, idx) => {
+          {visibleWords.map((word, localIdx) => {
+            const idx = chunkStart + localIdx;
             const isActive = idx === activeIndex;
             const isPast = idx < activeIndex;
             return (
@@ -207,18 +213,20 @@ export const WordPopCaptions: React.FC<WordPopCaptionsProps> = ({
                 key={`${cue.id}-w-${idx}`}
                 style={{
                   display: 'inline-block',
+                  paddingLeft: 3,
+                  paddingRight: 3,
                   fontFamily:
                     "'Inter', 'Segoe UI', 'Montserrat', 'Arial Black', system-ui, -apple-system, sans-serif",
-                  fontSize: 'clamp(28px, 4.4vw, 52px)',
+                  fontSize: 'clamp(30px, 4.4vw, 48px)',
                   fontWeight: 900,
-                  lineHeight: 1.18,
-                  letterSpacing: '-0.015em',
+                  lineHeight: 1.22,
+                  letterSpacing: '0.015em',
                   color: isActive
                     ? cue.captionAccentHex
                     : isPast
                       ? '#ffffff'
                       : '#e3e8f2',
-                  opacity: isActive ? 1 : isPast ? 0.96 : 0.86,
+                  opacity: isActive ? 1 : isPast ? 0.96 : 0.88,
                   transform: isActive
                     ? `scale(${activeScale.toFixed(3)})`
                     : 'scale(1)',
