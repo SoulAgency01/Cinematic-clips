@@ -222,14 +222,15 @@ export const FrictionZeroEp01: React.FC<FrictionZeroEp01Props> = ({
           <DariusWristThruster active frame={f} side="left" />
         ) : undefined;
 
-      // Head socket: icy-cyan eye-flare for Soren
+      // Head socket: icy-cyan eye-flare for Soren (guaranteed live on 70mm Beat 10 ignition zoom!)
+      const forceThermalFlare = isSoren && !isDay && f >= 2790 && f < 3140;
       const headSocketChild: React.ReactNode =
-        isSoren && st.eyeFlare ? (
+        isSoren && (st.eyeFlare || forceThermalFlare) ? (
           <HorizontalEyeFlare3D
             visible
             colorHex="#00f0ff"
             streakWidth={1.38}
-            intensity={st.eyeFlareIntensity ?? 1.15}
+            intensity={forceThermalFlare ? 1.25 : st.eyeFlareIntensity ?? 1.15}
             headDepth={dna.proportions.headDepth}
           />
         ) : undefined;
