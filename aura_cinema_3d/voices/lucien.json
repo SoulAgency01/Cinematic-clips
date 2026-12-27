@@ -1,0 +1,31 @@
+{
+  "characterId": "lucien",
+  "displayName": "Lucian",
+  "archetype": "Smug Aristocratic Noble Rival",
+  "voiceDesignPrompt": "Snobby dramatic teenage noble, crisp aristocratic mid-high voice dripping with effortless self-importance.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/lucien_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": { "exaggeration": 0.72, "cfgWeight": 0.48, "temperature": 0.76, "seed": 5404 },
+  "qwen3Tts": { "instruct": "Speak pompously and smugly.", "pace": 1.0 },
+  "voiceStudioLocal": { "model": "chatterbox", "voice": "lucien", "speed": 1.0 },
+  "localFallback": {
+    "voiceId": "bm_fable",
+    "edgeTtsVoice": "en-GB-RyanNeural",
+    "edgeRate": "+6%",
+    "edgePitch": "+10Hz",
+    "speed": 1.0,
+    "pitchSemitones": 1.2,
+    "formantShift": 1.04,
+    "pan": 0.16
+  },
+  "acousticChain": {
+    "highpassHz": 110,
+    "lowShelfDb": -0.5,
+    "lowShelfHz": 140,
+    "presenceDb": 3.0,
+    "presenceHz": 3600,
+    "reverbMix": 0.06,
+    "reverbDecayMs": 180,
+    "compressorRatio": 2.9
+  }
+}

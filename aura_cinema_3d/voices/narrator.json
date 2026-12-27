@@ -1,0 +1,31 @@
+{
+  "characterId": "narrator",
+  "displayName": "Narrator (Lucas Storytelling)",
+  "archetype": "Wry First-Person Anime Storyteller",
+  "voiceDesignPrompt": "Clear expressive young adult male storyteller with crisp dry comedic timing, warm close-mic studio presence, subtle wonder during fantasy beats and deadpan understatement on punchlines.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/narrator_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": { "exaggeration": 0.48, "cfgWeight": 0.52, "temperature": 0.70, "seed": 5303 },
+  "qwen3Tts": { "instruct": "Narrate crisply with dry deadpan comedic timing and cinematic wonder.", "pace": 1.04 },
+  "voiceStudioLocal": { "model": "chatterbox", "voice": "narrator", "speed": 1.04 },
+  "localFallback": {
+    "voiceId": "am_onyx",
+    "edgeTtsVoice": "en-US-AndrewMultilingualNeural",
+    "edgeRate": "+4%",
+    "edgePitch": "-2Hz",
+    "speed": 1.04,
+    "pitchSemitones": 0.0,
+    "formantShift": 1.0,
+    "pan": 0.0
+  },
+  "acousticChain": {
+    "highpassHz": 88,
+    "lowShelfDb": 2.0,
+    "lowShelfHz": 120,
+    "presenceDb": 2.6,
+    "presenceHz": 3200,
+    "reverbMix": 0.03,
+    "reverbDecayMs": 120,
+    "compressorRatio": 3.2
+  }
+}

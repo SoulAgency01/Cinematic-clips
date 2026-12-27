@@ -1,0 +1,383 @@
+{
+  "metadata": {
+    "soundFile": "C:\\cinematic_clips\\renders\\aura_v_3d_test\\dkd_voices\\dkd_39.wav",
+    "duration": 13.32
+  },
+  "mouthCues": [
+    {
+      "start": 0.0,
+      "end": 0.1,
+      "value": "B"
+    },
+    {
+      "start": 0.1,
+      "end": 0.24,
+      "value": "C"
+    },
+    {
+      "start": 0.24,
+      "end": 0.31,
+      "value": "E"
+    },
+    {
+      "start": 0.31,
+      "end": 0.44,
+      "value": "A"
+    },
+    {
+      "start": 0.44,
+      "end": 0.51,
+      "value": "B"
+    },
+    {
+      "start": 0.51,
+      "end": 0.65,
+      "value": "F"
+    },
+    {
+      "start": 0.65,
+      "end": 0.86,
+      "value": "E"
+    },
+    {
+      "start": 0.86,
+      "end": 0.94,
+      "value": "A"
+    },
+    {
+      "start": 0.94,
+      "end": 1.02,
+      "value": "F"
+    },
+    {
+      "start": 1.02,
+      "end": 1.23,
+      "value": "E"
+    },
+    {
+      "start": 1.23,
+      "end": 1.31,
+      "value": "A"
+    },
+    {
+      "start": 1.31,
+      "end": 1.52,
+      "value": "F"
+    },
+    {
+      "start": 1.52,
+      "end": 2.04,
+      "value": "B"
+    },
+    {
+      "start": 2.04,
+      "end": 2.37,
+      "value": "C"
+    },
+    {
+      "start": 2.37,
+      "end": 2.92,
+      "value": "B"
+    },
+    {
+      "start": 2.92,
+      "end": 3.12,
+      "value": "F"
+    },
+    {
+      "start": 3.12,
+      "end": 3.54,
+      "value": "B"
+    },
+    {
+      "start": 3.54,
+      "end": 3.84,
+      "value": "X"
+    },
+    {
+      "start": 3.84,
+      "end": 3.93,
+      "value": "B"
+    },
+    {
+      "start": 3.93,
+      "end": 4.14,
+      "value": "F"
+    },
+    {
+      "start": 4.14,
+      "end": 4.23,
+      "value": "A"
+    },
+    {
+      "start": 4.23,
+      "end": 4.57,
+      "value": "E"
+    },
+    {
+      "start": 4.57,
+      "end": 4.71,
+      "value": "G"
+    },
+    {
+      "start": 4.71,
+      "end": 4.78,
+      "value": "C"
+    },
+    {
+      "start": 4.78,
+      "end": 4.85,
+      "value": "B"
+    },
+    {
+      "start": 4.85,
+      "end": 5.06,
+      "value": "E"
+    },
+    {
+      "start": 5.06,
+      "end": 5.2,
+      "value": "C"
+    },
+    {
+      "start": 5.2,
+      "end": 5.41,
+      "value": "B"
+    },
+    {
+      "start": 5.41,
+      "end": 5.48,
+      "value": "E"
+    },
+    {
+      "start": 5.48,
+      "end": 5.55,
+      "value": "F"
+    },
+    {
+      "start": 5.55,
+      "end": 5.76,
+      "value": "C"
+    },
+    {
+      "start": 5.76,
+      "end": 5.97,
+      "value": "D"
+    },
+    {
+      "start": 5.97,
+      "end": 6.04,
+      "value": "B"
+    },
+    {
+      "start": 6.04,
+      "end": 6.23,
+      "value": "X"
+    },
+    {
+      "start": 6.23,
+      "end": 6.6,
+      "value": "B"
+    },
+    {
+      "start": 6.6,
+      "end": 6.81,
+      "value": "C"
+    },
+    {
+      "start": 6.81,
+      "end": 7.02,
+      "value": "B"
+    },
+    {
+      "start": 7.02,
+      "end": 7.09,
+      "value": "E"
+    },
+    {
+      "start": 7.09,
+      "end": 7.17,
+      "value": "A"
+    },
+    {
+      "start": 7.17,
+      "end": 7.3,
+      "value": "H"
+    },
+    {
+      "start": 7.3,
+      "end": 7.44,
+      "value": "C"
+    },
+    {
+      "start": 7.44,
+      "end": 7.65,
+      "value": "B"
+    },
+    {
+      "start": 7.65,
+      "end": 7.99,
+      "value": "X"
+    },
+    {
+      "start": 7.99,
+      "end": 8.03,
+      "value": "B"
+    },
+    {
+      "start": 8.03,
+      "end": 8.14,
+      "value": "E"
+    },
+    {
+      "start": 8.14,
+      "end": 8.35,
+      "value": "F"
+    },
+    {
+      "start": 8.35,
+      "end": 8.42,
+      "value": "B"
+    },
+    {
+      "start": 8.42,
+      "end": 8.72,
+      "value": "X"
+    },
+    {
+      "start": 8.72,
+      "end": 8.82,
+      "value": "B"
+    },
+    {
+      "start": 8.82,
+      "end": 9.03,
+      "value": "F"
+    },
+    {
+      "start": 9.03,
+      "end": 9.31,
+      "value": "B"
+    },
+    {
+      "start": 9.31,
+      "end": 9.38,
+      "value": "C"
+    },
+    {
+      "start": 9.38,
+      "end": 9.52,
+      "value": "F"
+    },
+    {
+      "start": 9.52,
+      "end": 9.6,
+      "value": "A"
+    },
+    {
+      "start": 9.6,
+      "end": 9.74,
+      "value": "C"
+    },
+    {
+      "start": 9.74,
+      "end": 9.82,
+      "value": "A"
+    },
+    {
+      "start": 9.82,
+      "end": 10.12,
+      "value": "B"
+    },
+    {
+      "start": 10.12,
+      "end": 10.24,
+      "value": "X"
+    },
+    {
+      "start": 10.24,
+      "end": 10.28,
+      "value": "B"
+    },
+    {
+      "start": 10.28,
+      "end": 10.53,
+      "value": "C"
+    },
+    {
+      "start": 10.53,
+      "end": 10.74,
+      "value": "B"
+    },
+    {
+      "start": 10.74,
+      "end": 11.02,
+      "value": "F"
+    },
+    {
+      "start": 11.02,
+      "end": 11.1,
+      "value": "A"
+    },
+    {
+      "start": 11.1,
+      "end": 11.24,
+      "value": "E"
+    },
+    {
+      "start": 11.24,
+      "end": 11.45,
+      "value": "H"
+    },
+    {
+      "start": 11.45,
+      "end": 11.79,
+      "value": "X"
+    },
+    {
+      "start": 11.79,
+      "end": 11.85,
+      "value": "B"
+    },
+    {
+      "start": 11.85,
+      "end": 12.12,
+      "value": "E"
+    },
+    {
+      "start": 12.12,
+      "end": 12.19,
+      "value": "C"
+    },
+    {
+      "start": 12.19,
+      "end": 12.33,
+      "value": "B"
+    },
+    {
+      "start": 12.33,
+      "end": 12.47,
+      "value": "C"
+    },
+    {
+      "start": 12.47,
+      "end": 12.54,
+      "value": "E"
+    },
+    {
+      "start": 12.54,
+      "end": 12.68,
+      "value": "F"
+    },
+    {
+      "start": 12.68,
+      "end": 13.31,
+      "value": "B"
+    },
+    {
+      "start": 13.31,
+      "end": 13.32,
+      "value": "X"
+    }
+  ]
+}

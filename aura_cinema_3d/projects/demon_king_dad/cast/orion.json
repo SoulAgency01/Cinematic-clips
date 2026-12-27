@@ -1,0 +1,59 @@
+{
+  "id": "orion",
+  "displayName": "Orion",
+  "scale": 1.06,
+  "proportions": {
+    "headWidth": 0.67,
+    "headHeight": 0.63,
+    "headDepth": 0.61,
+    "torsoWidth": 0.88,
+    "torsoHeight": 0.90,
+    "torsoDepth": 0.50,
+    "handScale": 0.70,
+    "shoulderWidth": 0.60
+  },
+  "palette": {
+    "skin": "#f2d2b6",
+    "torso": "#e5b842",
+    "pants": "#2b3d35",
+    "boot": "#5c3f1c",
+    "accent": "#2c8c5a",
+    "accentDark": "#1d613e",
+    "gold": "#f5d25c",
+    "gem": "#2fd078",
+    "hair": "#f5d25c",
+    "eyePrimary": "#2b78e4",
+    "eyeSecondary": "#8fd4ff",
+    "brow": "#b58e28",
+    "forearmSkin": false
+  },
+  "hairPreset": "swept_wavy",
+  "hatPreset": "none",
+  "outfitPreset": "royal_velvet_robe",
+  "accessories": {
+    "royalPendant": true
+  },
+  "faceStyle": "anime_cool",
+  "materialProfile": {
+    "torsoFabric": "royalVelvet",
+    "torsoRoughness": 0.36,
+    "torsoBumpScale": 0.012,
+    "skinRoughness": 0.58,
+    "accentFabric": "wovenLinen",
+    "rimColor": "#ffe596",
+    "rimStrength": 0.46,
+    "warmBounceStrength": 0.24
+  },
+  "sockets": {
+    "headSocketOffset": [0, 0.38, 0],
+    "leftHandSocketOffset": [0, -0.32, 0.04],
+    "rightHandSocketOffset": [0, -0.32, 0.04],
+    "mouthAnchorLocal": [0.05, -0.14, 0.312]
+  },
+  "v3Extensions": {
+    "hornStyle": "none",
+    "robeHemStyle": "martial_split",
+    "pauldronStyle": "none",
+    "sideLockLength": 0.28
+  }
+}

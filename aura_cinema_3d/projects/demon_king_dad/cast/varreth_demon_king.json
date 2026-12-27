@@ -1,0 +1,61 @@
+{
+  "id": "varreth_demon_king",
+  "displayName": "Demon King Varreth",
+  "scale": 1.28,
+  "proportions": {
+    "headWidth": 0.70,
+    "headHeight": 0.65,
+    "headDepth": 0.62,
+    "torsoWidth": 0.94,
+    "torsoHeight": 0.94,
+    "torsoDepth": 0.54,
+    "handScale": 0.74,
+    "shoulderWidth": 0.63
+  },
+  "palette": {
+    "skin": "#edd2c2",
+    "torso": "#1d1822",
+    "pants": "#17131c",
+    "boot": "#130f18",
+    "accent": "#9e1a28",
+    "accentDark": "#590b15",
+    "gold": "#d8a642",
+    "gem": "#ff2030",
+    "hair": "#e6edf8",
+    "eyePrimary": "#ff2030",
+    "eyeSecondary": "#ffb0b8",
+    "brow": "#c8d2e2",
+    "forearmSkin": false
+  },
+  "hairPreset": "swept_wavy",
+  "hatPreset": "none",
+  "outfitPreset": "royal_velvet_robe",
+  "accessories": {
+    "royalBeard": false,
+    "royalPendant": true
+  },
+  "faceStyle": "stern_glow",
+  "materialProfile": {
+    "torsoFabric": "royalVelvet",
+    "torsoRoughness": 0.64,
+    "torsoBumpScale": 0.022,
+    "skinRoughness": 0.54,
+    "accentFabric": "royalVelvet",
+    "rimColor": "#ff3b4a",
+    "rimStrength": 0.52,
+    "warmBounceStrength": 0.24
+  },
+  "sockets": {
+    "headSocketOffset": [0, 0.37, 0],
+    "leftHandSocketOffset": [0, -0.33, 0.04],
+    "rightHandSocketOffset": [0, -0.33, 0.04],
+    "mouthAnchorLocal": [0.0, -0.125, 0.318]
+  },
+  "v3Extensions": {
+    "hornStyle": "none",
+    "robeHemStyle": "none",
+    "pauldronStyle": "obsidian_spiked",
+    "magmaCrackHex": "#9e1a28",
+    "sideLockLength": 0.24
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "biscuit_cerberus",
+  "displayName": "Biscuit",
+  "species": "cerberus_hound",
+  "description": "Fluffy dark black-indigo three-headed Cerberus family pet with green, yellow, and red collars, glowing yellow eyes, and boundless puppy energy.",
+  "palette": {
+    "furPrimary": "#1c1d33",
+    "furFluff": "#292c4d",
+    "furDark": "#111220",
+    "eyeGlow": "#ffe042",
+    "eyePupil": "#161218",
+    "tongue": "#eb6780",
+    "collarLeft": "#44c855",
+    "collarCenter": "#f5cc38",
+    "collarRight": "#e03e42",
+    "tagGold": "#e6bc45",
+    "stickBark": "#8b5d36",
+    "stickInner": "#b08253",
+    "cakeCrumb": "#f7a8be"
+  },
+  "heads": [
+    { "id": "left", "collarHex": "#44c855", "collarName": "green", "offsetX": -0.34, "yawRad": 0.26, "phaseOffset": 0.0 },
+    { "id": "center", "collarHex": "#f5cc38", "collarName": "yellow", "offsetX": 0.0, "yawRad": 0.0, "phaseOffset": 0.19 },
+    { "id": "right", "collarHex": "#e03e42", "collarName": "red", "offsetX": 0.34, "yawRad": -0.26, "phaseOffset": 0.37 }
+  ],
+  "modes": ["idle", "fetch_run", "cake_chomp", "watch"],
+  "defaultScale": 1.0
+}

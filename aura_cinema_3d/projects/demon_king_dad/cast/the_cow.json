@@ -1,0 +1,38 @@
+{
+  "id": "the_cow_and_friends",
+  "the_cow": {
+    "displayName": "The Mountain Cow",
+    "hideTexture": "makeCowHideTexture",
+    "palette": {
+      "snout": "#f2a8b4",
+      "cowbell": "#e6b83e",
+      "strap": "#6b3426",
+      "horn": "#eadcb8",
+      "hoof": "#221e24",
+      "udder": "#f5b0c0"
+    },
+    "blinkPeriodSec": 4.2,
+    "blinkDurationSec": 0.16,
+    "defaultScale": 1.0
+  },
+  "shoulder_chick": {
+    "displayName": "Shoulder Chick",
+    "palette": {
+      "body": "#ffd842",
+      "belly": "#fff099",
+      "beakAndFeet": "#ff9824",
+      "cheek": "#ff9bb0",
+      "eye": "#1c1518"
+    }
+  },
+  "farm_ox": {
+    "displayName": "Farm Ox",
+    "palette": {
+      "coat": "#6d472e",
+      "cream": "#eadbc0",
+      "horn": "#dfd0b2",
+      "noseRing": "#d6a642",
+      "yoke": "#4e331f"
+    }
+  }
+}

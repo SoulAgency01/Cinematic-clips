@@ -21,6 +21,7 @@ import type {CombatMovePreviewProps} from '../aura_cinema_3d/combat/types';
 import {Wave3BEpic45s} from '../aura_cinema_3d/projects/wave3b_sword_grandmaster/Wave3BEpic45s';
 import {Wave4AEverydayStory20s} from '../aura_cinema_3d/projects/wave4a_everyday_story/Wave4AEverydayStory20s';
 import {Wave4BPremiumStory20s} from '../aura_cinema_3d/projects/wave4b_premium_story/Wave4BPremiumStory20s';
+import {DemonKingDad152s} from '../aura_cinema_3d/projects/demon_king_dad/DemonKingDad152s';
 
 const CombatMovePreviewEntry: React.FC<Partial<CombatMovePreviewProps>> = (props) => (
   <CombatMovePreview
@@ -270,6 +271,19 @@ export const RemotionRoot: React.FC = () => {
         id="Wave4BPremiumStory20s"
         component={Wave4BPremiumStory20s}
         durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          qualityProfile: 'studio_laptop' as const,
+          muteAudio: false,
+        }}
+      />
+
+      <Composition
+        id="DemonKingDad152s"
+        component={DemonKingDad152s}
+        durationInFrames={4555}
         fps={30}
         width={1080}
         height={1920}

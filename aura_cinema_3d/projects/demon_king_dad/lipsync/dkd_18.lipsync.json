@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "soundFile": "C:\\cinematic_clips\\renders\\aura_v_3d_test\\dkd_voices\\dkd_18.wav",
+    "duration": 2.53
+  },
+  "mouthCues": [
+    {
+      "start": 0.0,
+      "end": 0.07,
+      "value": "B"
+    },
+    {
+      "start": 0.07,
+      "end": 0.27,
+      "value": "F"
+    },
+    {
+      "start": 0.27,
+      "end": 0.62,
+      "value": "B"
+    },
+    {
+      "start": 0.62,
+      "end": 0.69,
+      "value": "F"
+    },
+    {
+      "start": 0.69,
+      "end": 0.76,
+      "value": "G"
+    },
+    {
+      "start": 0.76,
+      "end": 0.83,
+      "value": "B"
+    },
+    {
+      "start": 0.83,
+      "end": 0.92,
+      "value": "A"
+    },
+    {
+      "start": 0.92,
+      "end": 1.28,
+      "value": "B"
+    },
+    {
+      "start": 1.28,
+      "end": 1.84,
+      "value": "X"
+    },
+    {
+      "start": 1.84,
+      "end": 1.96,
+      "value": "B"
+    },
+    {
+      "start": 1.96,
+      "end": 2.17,
+      "value": "F"
+    },
+    {
+      "start": 2.17,
+      "end": 2.31,
+      "value": "B"
+    },
+    {
+      "start": 2.31,
+      "end": 2.38,
+      "value": "G"
+    },
+    {
+      "start": 2.38,
+      "end": 2.52,
+      "value": "B"
+    },
+    {
+      "start": 2.52,
+      "end": 2.53,
+      "value": "X"
+    }
+  ]
+}

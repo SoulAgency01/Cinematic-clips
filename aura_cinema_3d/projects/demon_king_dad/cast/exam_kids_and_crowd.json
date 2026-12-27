@@ -1,0 +1,35 @@
+{
+  "id": "exam_kids_and_crowd",
+  "examKids": {
+    "kid1_red": {
+      "displayName": "Exam Kid 1 (Rock Thrower)",
+      "hair": "#c43828",
+      "skin": "#f1ccb0",
+      "tunic": "#3e5c7a",
+      "accent": "#c98c3e",
+      "scale": 0.90
+    },
+    "kid2_yellow": {
+      "displayName": "Exam Kid 2 (One-Minute Spell)",
+      "hair": "#1e1410",
+      "skin": "#7a4b2d",
+      "tunic": "#4a5b50",
+      "accent": "#f0c438",
+      "scale": 0.88
+    }
+  },
+  "crowdPool": {
+    "maxFigures": 24,
+    "modes": ["terrified", "stare", "cheer", "shock"],
+    "palettes": {
+      "town": {
+        "tunics": ["#6b5239", "#4f6246", "#46546a", "#8c523e", "#69516b", "#9a7c45"],
+        "accents": ["#a67e52", "#c8b596", "#8c3b36", "#5c4a3a"]
+      },
+      "academy": {
+        "tunics": ["#243558", "#265848", "#6b2638", "#3d3460", "#2f5766", "#4c3b30"],
+        "accents": ["#d9b44a", "#e8dfc8", "#8f2c3c", "#3fa37a"]
+      }
+    }
+  }
+}

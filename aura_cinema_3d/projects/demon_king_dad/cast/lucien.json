@@ -1,0 +1,59 @@
+{
+  "id": "lucien",
+  "displayName": "Lucian",
+  "scale": 1.02,
+  "proportions": {
+    "headWidth": 0.66,
+    "headHeight": 0.62,
+    "headDepth": 0.60,
+    "torsoWidth": 0.84,
+    "torsoHeight": 0.90,
+    "torsoDepth": 0.48,
+    "handScale": 0.68,
+    "shoulderWidth": 0.56
+  },
+  "palette": {
+    "skin": "#f0d8ce",
+    "torso": "#212848",
+    "pants": "#1b2038",
+    "boot": "#1d1624",
+    "accent": "#8f2030",
+    "accentDark": "#5a121d",
+    "gold": "#e5be54",
+    "gem": "#c42234",
+    "hair": "#6b4299",
+    "eyePrimary": "#703ec4",
+    "eyeSecondary": "#c39bff",
+    "brow": "#432666",
+    "forearmSkin": false
+  },
+  "hairPreset": "short_side_locks",
+  "hatPreset": "none",
+  "outfitPreset": "royal_velvet_robe",
+  "accessories": {
+    "royalPendant": false
+  },
+  "faceStyle": "anime_cool",
+  "materialProfile": {
+    "torsoFabric": "royalVelvet",
+    "torsoRoughness": 0.72,
+    "torsoBumpScale": 0.018,
+    "skinRoughness": 0.56,
+    "accentFabric": "royalVelvet",
+    "rimColor": "#cfa8ff",
+    "rimStrength": 0.42,
+    "warmBounceStrength": 0.16
+  },
+  "sockets": {
+    "headSocketOffset": [0, 0.37, 0],
+    "leftHandSocketOffset": [0, -0.32, 0.04],
+    "rightHandSocketOffset": [0, -0.32, 0.04],
+    "mouthAnchorLocal": [0.05, -0.14, 0.308]
+  },
+  "v3Extensions": {
+    "hornStyle": "none",
+    "robeHemStyle": "martial_split",
+    "pauldronStyle": "none",
+    "sideLockLength": 0.34
+  }
+}

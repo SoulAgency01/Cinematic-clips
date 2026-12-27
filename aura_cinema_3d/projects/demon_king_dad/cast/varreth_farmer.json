@@ -1,0 +1,58 @@
+{
+  "id": "varreth_farmer",
+  "displayName": "Varreth",
+  "scale": 1.18,
+  "proportions": {
+    "headWidth": 0.69,
+    "headHeight": 0.64,
+    "headDepth": 0.61,
+    "torsoWidth": 0.88,
+    "torsoHeight": 0.90,
+    "torsoDepth": 0.51,
+    "handScale": 0.72,
+    "shoulderWidth": 0.59
+  },
+  "palette": {
+    "skin": "#efd2be",
+    "torso": "#dfd5c2",
+    "pants": "#2e2a30",
+    "boot": "#261c17",
+    "accent": "#c8a578",
+    "accentDark": "#9c7a4f",
+    "gold": "#d8a642",
+    "hair": "#e6edf8",
+    "eyePrimary": "#e02030",
+    "eyeSecondary": "#ff7e8a",
+    "brow": "#bcc6d8",
+    "forearmSkin": true
+  },
+  "hairPreset": "swept_wavy",
+  "hatPreset": "none",
+  "outfitPreset": "baker_apron_satchel",
+  "accessories": {
+    "flourDust": false,
+    "apronTools": false,
+    "satchel": false
+  },
+  "faceStyle": "anime_cool",
+  "materialProfile": {
+    "torsoFabric": "wovenLinen",
+    "torsoRoughness": 0.90,
+    "torsoBumpScale": 0.028,
+    "skinRoughness": 0.58,
+    "accentFabric": "wovenLinen",
+    "rimColor": "#ffe4b5",
+    "rimStrength": 0.34,
+    "warmBounceStrength": 0.22
+  },
+  "sockets": {
+    "headSocketOffset": [0, 0.36, 0],
+    "leftHandSocketOffset": [0, -0.32, 0.04],
+    "rightHandSocketOffset": [0, -0.32, 0.04],
+    "mouthAnchorLocal": [0.0, -0.145, 0.312]
+  },
+  "v3Extensions": {
+    "hornStyle": "none",
+    "sideLockLength": 0.22
+  }
+}

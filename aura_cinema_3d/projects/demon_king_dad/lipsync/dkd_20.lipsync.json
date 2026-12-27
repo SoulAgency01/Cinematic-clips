@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "soundFile": "C:\\cinematic_clips\\renders\\aura_v_3d_test\\dkd_voices\\dkd_20.wav",
+    "duration": 0.51
+  },
+  "mouthCues": [
+    {
+      "start": 0.0,
+      "end": 0.14,
+      "value": "F"
+    },
+    {
+      "start": 0.14,
+      "end": 0.49,
+      "value": "E"
+    },
+    {
+      "start": 0.49,
+      "end": 0.51,
+      "value": "X"
+    }
+  ]
+}

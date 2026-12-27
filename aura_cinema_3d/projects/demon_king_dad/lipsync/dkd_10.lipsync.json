@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "soundFile": "C:\\cinematic_clips\\renders\\aura_v_3d_test\\dkd_voices\\dkd_10.wav",
+    "duration": 2.08
+  },
+  "mouthCues": [
+    {
+      "start": 0.0,
+      "end": 0.07,
+      "value": "C"
+    },
+    {
+      "start": 0.07,
+      "end": 0.27,
+      "value": "B"
+    },
+    {
+      "start": 0.27,
+      "end": 0.35,
+      "value": "A"
+    },
+    {
+      "start": 0.35,
+      "end": 0.52,
+      "value": "B"
+    },
+    {
+      "start": 0.52,
+      "end": 0.66,
+      "value": "G"
+    },
+    {
+      "start": 0.66,
+      "end": 0.73,
+      "value": "B"
+    },
+    {
+      "start": 0.73,
+      "end": 0.87,
+      "value": "F"
+    },
+    {
+      "start": 0.87,
+      "end": 1.11,
+      "value": "E"
+    },
+    {
+      "start": 1.11,
+      "end": 1.29,
+      "value": "B"
+    },
+    {
+      "start": 1.29,
+      "end": 1.5,
+      "value": "F"
+    },
+    {
+      "start": 1.5,
+      "end": 1.57,
+      "value": "B"
+    },
+    {
+      "start": 1.57,
+      "end": 1.85,
+      "value": "E"
+    },
+    {
+      "start": 1.85,
+      "end": 1.99,
+      "value": "F"
+    },
+    {
+      "start": 1.99,
+      "end": 2.06,
+      "value": "B"
+    },
+    {
+      "start": 2.06,
+      "end": 2.08,
+      "value": "X"
+    }
+  ]
+}

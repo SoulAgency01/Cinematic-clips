@@ -1,0 +1,31 @@
+{
+  "characterId": "lucas",
+  "displayName": "Lucas",
+  "archetype": "Earnest Deadpan Teen Hero",
+  "voiceDesignPrompt": "Seventeen-year-old boy, warm earnest clear tenor voice, slightly wide-eyed innocent sincerity mixed with effortless accidental comedy, natural conversational pacing.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/lucas_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": { "exaggeration": 0.56, "cfgWeight": 0.50, "temperature": 0.74, "seed": 5202 },
+  "qwen3Tts": { "instruct": "Speak earnestly and sincerely like an innocent teenager.", "pace": 1.02 },
+  "voiceStudioLocal": { "model": "chatterbox", "voice": "lucas", "speed": 1.02 },
+  "localFallback": {
+    "voiceId": "am_puck",
+    "edgeTtsVoice": "en-US-BrianMultilingualNeural",
+    "edgeRate": "+4%",
+    "edgePitch": "+6Hz",
+    "speed": 1.02,
+    "pitchSemitones": 0.8,
+    "formantShift": 1.03,
+    "pan": 0.08
+  },
+  "acousticChain": {
+    "highpassHz": 105,
+    "lowShelfDb": 0.8,
+    "lowShelfHz": 135,
+    "presenceDb": 2.8,
+    "presenceHz": 3400,
+    "reverbMix": 0.05,
+    "reverbDecayMs": 150,
+    "compressorRatio": 2.8
+  }
+}

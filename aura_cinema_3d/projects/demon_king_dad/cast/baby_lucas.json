@@ -1,0 +1,31 @@
+{
+  "id": "baby_lucas",
+  "displayName": "Baby Lucas",
+  "type": "infant_swaddle_rig",
+  "scale": 1.0,
+  "palette": {
+    "blanket": "#8cc4ec",
+    "blanketLight": "#b2dcf8",
+    "blanketDark": "#5f98c2",
+    "ribbon": "#eef5fb",
+    "skin": "#f7d9c4",
+    "cheek": "#ef9096",
+    "hair": "#18181f",
+    "eye": "#243140",
+    "mouthInner": "#922e36",
+    "tongue": "#e4727a",
+    "tear": "#7fe4ff"
+  },
+  "dimensions": {
+    "height": 0.48,
+    "width": 0.30,
+    "depth": 0.28,
+    "headRadius": 0.125
+  },
+  "features": {
+    "swaddled": true,
+    "hairTuft": true,
+    "cryingTears": true,
+    "reachingRightArm": true
+  }
+}

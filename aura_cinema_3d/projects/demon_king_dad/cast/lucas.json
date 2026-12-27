@@ -1,0 +1,53 @@
+{
+  "id": "lucas",
+  "displayName": "Lucas",
+  "scale": 0.96,
+  "proportions": {
+    "headWidth": 0.68,
+    "headHeight": 0.63,
+    "headDepth": 0.61,
+    "torsoWidth": 0.80,
+    "torsoHeight": 0.84,
+    "torsoDepth": 0.46,
+    "handScale": 0.68,
+    "shoulderWidth": 0.54
+  },
+  "palette": {
+    "skin": "#f0cdb0",
+    "torso": "#2d7262",
+    "pants": "#3a2d24",
+    "boot": "#4a3222",
+    "accent": "#52a38a",
+    "accentDark": "#1f4d42",
+    "gold": "#d4be86",
+    "hair": "#18181f",
+    "eyePrimary": "#3e5468",
+    "eyeSecondary": "#7c9ab4",
+    "brow": "#18181f",
+    "forearmSkin": true
+  },
+  "hairPreset": "swept_wavy",
+  "hatPreset": "none",
+  "outfitPreset": "knit_scarf_casual",
+  "accessories": {
+    "wheatStraw": false,
+    "scarfBrooch": false
+  },
+  "faceStyle": "anime_cool",
+  "materialProfile": {
+    "torsoFabric": "wovenLinen",
+    "torsoRoughness": 0.86,
+    "torsoBumpScale": 0.024,
+    "skinRoughness": 0.60,
+    "accentFabric": "wovenLinen",
+    "rimColor": "#7ad6c4",
+    "rimStrength": 0.36,
+    "warmBounceStrength": 0.20
+  },
+  "sockets": {
+    "headSocketOffset": [0, 0.36, 0],
+    "leftHandSocketOffset": [0, -0.32, 0.04],
+    "rightHandSocketOffset": [0, -0.32, 0.04],
+    "mouthAnchorLocal": [0.0, -0.145, 0.308]
+  }
+}

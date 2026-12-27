@@ -1,0 +1,31 @@
+{
+  "characterId": "varreth",
+  "displayName": "Varreth",
+  "archetype": "Deadpan Demon King & Farmer Dad",
+  "voiceDesignPrompt": "Mature commanding man in his forties, deep velvety bass-baritone with quiet dry deadpan humor, unhurried effortless gravitas that makes apocalyptic magic sound like gardening chores, crisp close-mic warmth.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/varreth_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": { "exaggeration": 0.34, "cfgWeight": 0.60, "temperature": 0.62, "seed": 5101 },
+  "qwen3Tts": { "instruct": "Speak deeply, calmly, and deadpan with understated paternal authority.", "pace": 0.88 },
+  "voiceStudioLocal": { "model": "chatterbox", "voice": "varreth", "speed": 0.88 },
+  "localFallback": {
+    "voiceId": "bm_george",
+    "edgeTtsVoice": "en-GB-RyanNeural",
+    "edgeRate": "-8%",
+    "edgePitch": "-18Hz",
+    "speed": 0.88,
+    "pitchSemitones": -2.4,
+    "formantShift": 0.91,
+    "pan": -0.10
+  },
+  "acousticChain": {
+    "highpassHz": 68,
+    "lowShelfDb": 4.2,
+    "lowShelfHz": 95,
+    "presenceDb": 2.0,
+    "presenceHz": 2600,
+    "reverbMix": 0.08,
+    "reverbDecayMs": 220,
+    "compressorRatio": 3.5
+  }
+}

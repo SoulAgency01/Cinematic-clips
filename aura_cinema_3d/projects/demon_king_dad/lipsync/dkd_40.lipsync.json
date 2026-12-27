@@ -1,0 +1,178 @@
+{
+  "metadata": {
+    "soundFile": "C:\\cinematic_clips\\renders\\aura_v_3d_test\\dkd_voices\\dkd_40.wav",
+    "duration": 4.6
+  },
+  "mouthCues": [
+    {
+      "start": 0.0,
+      "end": 0.47,
+      "value": "B"
+    },
+    {
+      "start": 0.47,
+      "end": 0.65,
+      "value": "X"
+    },
+    {
+      "start": 0.65,
+      "end": 0.69,
+      "value": "B"
+    },
+    {
+      "start": 0.69,
+      "end": 0.73,
+      "value": "E"
+    },
+    {
+      "start": 0.73,
+      "end": 0.8,
+      "value": "F"
+    },
+    {
+      "start": 0.8,
+      "end": 0.87,
+      "value": "B"
+    },
+    {
+      "start": 0.87,
+      "end": 1.08,
+      "value": "F"
+    },
+    {
+      "start": 1.08,
+      "end": 1.15,
+      "value": "B"
+    },
+    {
+      "start": 1.15,
+      "end": 1.29,
+      "value": "C"
+    },
+    {
+      "start": 1.29,
+      "end": 1.36,
+      "value": "B"
+    },
+    {
+      "start": 1.36,
+      "end": 1.54,
+      "value": "X"
+    },
+    {
+      "start": 1.54,
+      "end": 1.76,
+      "value": "B"
+    },
+    {
+      "start": 1.76,
+      "end": 1.84,
+      "value": "A"
+    },
+    {
+      "start": 1.84,
+      "end": 2.02,
+      "value": "B"
+    },
+    {
+      "start": 2.02,
+      "end": 2.25,
+      "value": "A"
+    },
+    {
+      "start": 2.25,
+      "end": 2.3,
+      "value": "B"
+    },
+    {
+      "start": 2.3,
+      "end": 2.34,
+      "value": "D"
+    },
+    {
+      "start": 2.34,
+      "end": 2.42,
+      "value": "A"
+    },
+    {
+      "start": 2.42,
+      "end": 2.51,
+      "value": "B"
+    },
+    {
+      "start": 2.51,
+      "end": 2.72,
+      "value": "F"
+    },
+    {
+      "start": 2.72,
+      "end": 2.93,
+      "value": "B"
+    },
+    {
+      "start": 2.93,
+      "end": 3.0,
+      "value": "G"
+    },
+    {
+      "start": 3.0,
+      "end": 3.14,
+      "value": "B"
+    },
+    {
+      "start": 3.14,
+      "end": 3.21,
+      "value": "E"
+    },
+    {
+      "start": 3.21,
+      "end": 3.28,
+      "value": "B"
+    },
+    {
+      "start": 3.28,
+      "end": 3.35,
+      "value": "C"
+    },
+    {
+      "start": 3.35,
+      "end": 3.49,
+      "value": "E"
+    },
+    {
+      "start": 3.49,
+      "end": 3.66,
+      "value": "C"
+    },
+    {
+      "start": 3.66,
+      "end": 3.81,
+      "value": "B"
+    },
+    {
+      "start": 3.81,
+      "end": 3.88,
+      "value": "F"
+    },
+    {
+      "start": 3.88,
+      "end": 3.95,
+      "value": "C"
+    },
+    {
+      "start": 3.95,
+      "end": 4.09,
+      "value": "F"
+    },
+    {
+      "start": 4.09,
+      "end": 4.58,
+      "value": "B"
+    },
+    {
+      "start": 4.58,
+      "end": 4.6,
+      "value": "X"
+    }
+  ]
+}
