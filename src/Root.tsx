@@ -23,6 +23,7 @@ import {Wave4AEverydayStory20s} from '../aura_cinema_3d/projects/wave4a_everyday
 import {Wave4BPremiumStory20s} from '../aura_cinema_3d/projects/wave4b_premium_story/Wave4BPremiumStory20s';
 import {DemonKingDad152s} from '../aura_cinema_3d/projects/demon_king_dad/DemonKingDad152s';
 import {Wave5CinemaProof12s} from '../aura_cinema_3d/projects/wave5_cinema_proof/Wave5CinemaProof12s';
+import {FrictionZeroEp01} from '../aura_cinema_3d/projects/friction_zero/ep01/FrictionZeroEp01';
 
 const CombatMovePreviewEntry: React.FC<Partial<CombatMovePreviewProps>> = (props) => (
   <CombatMovePreview
@@ -298,6 +299,19 @@ export const RemotionRoot: React.FC = () => {
         id="Wave5CinemaProof12s"
         component={Wave5CinemaProof12s}
         durationInFrames={360}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          qualityProfile: 'studio_laptop' as const,
+          muteAudio: false,
+        }}
+      />
+
+      <Composition
+        id="FrictionZeroEp01"
+        component={FrictionZeroEp01}
+        durationInFrames={3360}
         fps={30}
         width={1080}
         height={1920}

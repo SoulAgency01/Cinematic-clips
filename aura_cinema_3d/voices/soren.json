@@ -1,0 +1,43 @@
+{
+  "characterId": "soren",
+  "displayName": "Soren",
+  "archetype": "Calm Deadpan Physics Prodigy",
+  "voiceDesignPrompt": "Seventeen-year-old boy with a calm, low-baritone voice, dry understated deadpan delivery, cool analytical composure even under mortal danger, slight effortless rasp on whispers, crisp close-mic intimacy with zero anime shouting or panic.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/soren_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": {
+    "exaggeration": 0.24,
+    "cfgWeight": 0.62,
+    "temperature": 0.64,
+    "seed": 6101
+  },
+  "qwen3Tts": {
+    "instruct": "Speak calmly and softly in a dry deadpan tone with quiet razor-sharp confidence.",
+    "pace": 0.94
+  },
+  "voiceStudioLocal": {
+    "model": "chatterbox",
+    "voice": "soren",
+    "speed": 0.94
+  },
+  "localFallback": {
+    "voiceId": "am_onyx",
+    "edgeTtsVoice": "en-US-AndrewMultilingualNeural",
+    "edgeRate": "-4%",
+    "edgePitch": "-2Hz",
+    "speed": 0.94,
+    "pitchSemitones": -0.8,
+    "formantShift": 0.97,
+    "pan": -0.14
+  },
+  "acousticChain": {
+    "highpassHz": 82,
+    "lowShelfDb": 2.6,
+    "lowShelfHz": 120,
+    "presenceDb": 1.8,
+    "presenceHz": 3000,
+    "reverbMix": 0.05,
+    "reverbDecayMs": 150,
+    "compressorRatio": 3.2
+  }
+}

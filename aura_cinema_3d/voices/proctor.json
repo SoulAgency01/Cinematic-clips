@@ -1,0 +1,43 @@
+{
+  "characterId": "proctor",
+  "displayName": "Trial Proctor",
+  "archetype": "Crisp Official Academy Examiner",
+  "voiceDesignPrompt": "Stern British academy exam proctor in his late thirties, clipped official mid-baritone voice, brisk unsentimental courtyard projection, dry weary realism like a referee who has seen too many broken ribs.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/proctor_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": {
+    "exaggeration": 0.36,
+    "cfgWeight": 0.58,
+    "temperature": 0.65,
+    "seed": 6505
+  },
+  "qwen3Tts": {
+    "instruct": "Speak briskly and crisply in an official British examiner tone with dry unsentimental warning.",
+    "pace": 0.98
+  },
+  "voiceStudioLocal": {
+    "model": "chatterbox",
+    "voice": "proctor",
+    "speed": 0.98
+  },
+  "localFallback": {
+    "voiceId": "bm_daniel",
+    "edgeTtsVoice": "en-GB-RyanNeural",
+    "edgeRate": "-2%",
+    "edgePitch": "-1Hz",
+    "speed": 0.98,
+    "pitchSemitones": -0.5,
+    "formantShift": 0.98,
+    "pan": 0.08
+  },
+  "acousticChain": {
+    "highpassHz": 95,
+    "lowShelfDb": 1.2,
+    "lowShelfHz": 125,
+    "presenceDb": 2.6,
+    "presenceHz": 3200,
+    "reverbMix": 0.09,
+    "reverbDecayMs": 220,
+    "compressorRatio": 3.3
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "soundFile": "C:\\cinematic_clips\\renders\\aura_v_3d_test\\friction_zero_ep01_voices\\s05.wav",
+    "duration": 1.66
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.08, "value": "C" },
+    { "start": 0.08, "end": 0.15, "value": "E" },
+    { "start": 0.15, "end": 0.22, "value": "F" },
+    { "start": 0.22, "end": 0.50, "value": "B" },
+    { "start": 0.50, "end": 0.89, "value": "X" },
+    { "start": 0.89, "end": 0.94, "value": "B" },
+    { "start": 0.94, "end": 1.05, "value": "E" },
+    { "start": 1.05, "end": 1.13, "value": "A" },
+    { "start": 1.13, "end": 1.37, "value": "C" },
+    { "start": 1.37, "end": 1.58, "value": "E" },
+    { "start": 1.58, "end": 1.65, "value": "B" },
+    { "start": 1.65, "end": 1.66, "value": "X" }
+  ]
+}

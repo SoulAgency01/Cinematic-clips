@@ -1,0 +1,43 @@
+{
+  "characterId": "mina",
+  "displayName": "Mina",
+  "archetype": "Expressive Best-Friend Analyst",
+  "voiceDesignPrompt": "Seventeen-year-old girl, bright expressive alto-soprano anime sidekick voice, quick lively cadence that swings effortlessly between witty exasperated teasing and frantic wide-eyed play-by-play panic, clean bright close-mic tone.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/mina_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": {
+    "exaggeration": 0.72,
+    "cfgWeight": 0.46,
+    "temperature": 0.8,
+    "seed": 6303
+  },
+  "qwen3Tts": {
+    "instruct": "Speak brightly and quickly with lively exasperated humor and urgent alarmed reactions.",
+    "pace": 1.08
+  },
+  "voiceStudioLocal": {
+    "model": "chatterbox",
+    "voice": "mina",
+    "speed": 1.08
+  },
+  "localFallback": {
+    "voiceId": "af_bella",
+    "edgeTtsVoice": "en-US-AriaNeural",
+    "edgeRate": "+6%",
+    "edgePitch": "+2Hz",
+    "speed": 1.08,
+    "pitchSemitones": 0.5,
+    "formantShift": 1.03,
+    "pan": -0.26
+  },
+  "acousticChain": {
+    "highpassHz": 135,
+    "lowShelfDb": -0.8,
+    "lowShelfHz": 160,
+    "presenceDb": 3.0,
+    "presenceHz": 4000,
+    "reverbMix": 0.06,
+    "reverbDecayMs": 170,
+    "compressorRatio": 2.9
+  }
+}

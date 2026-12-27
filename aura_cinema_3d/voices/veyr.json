@@ -1,0 +1,43 @@
+{
+  "characterId": "veyr",
+  "displayName": "Headmaster Veyr",
+  "archetype": "Gravity Sovereign Headmaster",
+  "voiceDesignPrompt": "Imposing silver-haired academy headmaster in his fifties, booming cavernous bass voice heavy with absolute gravitational authority, slow deliberate aristocratic cadence, subtle raspy resonance echoing across stone balconies.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/veyr_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": {
+    "exaggeration": 0.46,
+    "cfgWeight": 0.68,
+    "temperature": 0.58,
+    "seed": 6404
+  },
+  "qwen3Tts": {
+    "instruct": "Speak slowly with booming cavernous bass authority, icy intrigue, and final judgment.",
+    "pace": 0.84
+  },
+  "voiceStudioLocal": {
+    "model": "chatterbox",
+    "voice": "veyr",
+    "speed": 0.84
+  },
+  "localFallback": {
+    "voiceId": "bm_george",
+    "edgeTtsVoice": "en-US-ChristopherNeural",
+    "edgeRate": "-14%",
+    "edgePitch": "-5Hz",
+    "speed": 0.84,
+    "pitchSemitones": -2.4,
+    "formantShift": 0.89,
+    "pan": 0.0
+  },
+  "acousticChain": {
+    "highpassHz": 52,
+    "lowShelfDb": 5.2,
+    "lowShelfHz": 78,
+    "presenceDb": 2.4,
+    "presenceHz": 2300,
+    "reverbMix": 0.18,
+    "reverbDecayMs": 460,
+    "compressorRatio": 4.0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "soundFile": "C:\\cinematic_clips\\renders\\aura_v_3d_test\\friction_zero_ep01_voices\\d05.wav",
+    "duration": 0.35
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.34, "value": "B" },
+    { "start": 0.34, "end": 0.35, "value": "X" }
+  ]
+}

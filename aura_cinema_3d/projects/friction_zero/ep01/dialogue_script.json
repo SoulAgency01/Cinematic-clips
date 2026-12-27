@@ -1,0 +1,252 @@
+{
+  "projectId": "friction_zero_ep01",
+  "title": "FRICTION ZERO — Clip 1: 0.00 -> Infinity (The Placement Trial & The Night Duel)",
+  "seriesName": "Soul Frames",
+  "fps": 30,
+  "durationFrames": 3360,
+  "durationSec": 112.0,
+  "sampleRate": 48000,
+  "masterWavPath": "renders/aura_v_3d_test/friction_zero_ep01_master_112s.wav",
+  "publicAudioSrc": "aura_3d_test/friction_zero_ep01_master_112s.wav",
+  "envelopePath": "aura_cinema_3d/projects/friction_zero/ep01/ep01_audio_envelope.json",
+  "silenceDropFrames": [
+    [1086, 1093],
+    [2886, 2893]
+  ],
+  "dialogueCues": [
+    {
+      "id": "d01",
+      "speaker": "darius",
+      "startSec": 0.4,
+      "endSec": 4.1,
+      "startFrame": 12,
+      "endFrame": 123,
+      "text": "Rank F? Friction? What're you gonna do—warm my hands?",
+      "emotion": "smug"
+    },
+    {
+      "id": "s01",
+      "speaker": "soren",
+      "startSec": 4.8,
+      "endSec": 11.6,
+      "startFrame": 144,
+      "endFrame": 348,
+      "text": "At Veridian Academy, your rank is one law of physics. Everyone wanted lightning or gravity. They laughed when I got friction.",
+      "isVoiceOver": true,
+      "emotion": "deadpan"
+    },
+    {
+      "id": "m01",
+      "speaker": "mina",
+      "startSec": 12.2,
+      "endSec": 14.4,
+      "startFrame": 366,
+      "endFrame": 432,
+      "text": "Tell me you can at least light a campfire.",
+      "emotion": "curious"
+    },
+    {
+      "id": "s02",
+      "speaker": "soren",
+      "startSec": 14.7,
+      "endSec": 15.7,
+      "startFrame": 441,
+      "endFrame": 471,
+      "text": "If I try hard.",
+      "emotion": "deadpan"
+    },
+    {
+      "id": "m02",
+      "speaker": "mina",
+      "startSec": 16.1,
+      "endSec": 18.3,
+      "startFrame": 483,
+      "endFrame": 549,
+      "text": "We're doomed! Darius shatters stone!",
+      "emotion": "panic"
+    },
+    {
+      "id": "p01",
+      "speaker": "proctor",
+      "startSec": 18.5,
+      "endSec": 19.8,
+      "startFrame": 555,
+      "endFrame": 594,
+      "text": "Step out, F-Rank. Save your ribs.",
+      "emotion": "command"
+    },
+    {
+      "id": "d02",
+      "speaker": "darius",
+      "startSec": 20.4,
+      "endSec": 25.6,
+      "startFrame": 612,
+      "endFrame": 768,
+      "text": "The testing crystal must've sneezed. Rub your hands together—maybe you'll make me sweat.",
+      "emotion": "smug"
+    },
+    {
+      "id": "s03",
+      "speaker": "soren",
+      "startSec": 28.8,
+      "endSec": 30.4,
+      "startFrame": 864,
+      "endFrame": 912,
+      "text": "You only get one step.",
+      "emotion": "deadpan"
+    },
+    {
+      "id": "d03",
+      "speaker": "darius",
+      "startSec": 30.8,
+      "endSec": 32.6,
+      "startFrame": 924,
+      "endFrame": 978,
+      "text": "Big words for a statue.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d04",
+      "speaker": "darius",
+      "startSec": 33.2,
+      "endSec": 34.2,
+      "startFrame": 996,
+      "endFrame": 1026,
+      "text": "HYAAH!",
+      "emotion": "scream"
+    },
+    {
+      "id": "s04",
+      "speaker": "soren",
+      "startSec": 43.6,
+      "endSec": 45.6,
+      "startFrame": 1308,
+      "endFrame": 1368,
+      "text": "Careful. Floor's slippery.",
+      "emotion": "deadpan"
+    },
+    {
+      "id": "d05",
+      "speaker": "darius",
+      "startSec": 46.2,
+      "endSec": 47.3,
+      "startFrame": 1386,
+      "endFrame": 1419,
+      "text": "ENOUGH!",
+      "emotion": "scream"
+    },
+    {
+      "id": "s05",
+      "speaker": "soren",
+      "startSec": 55.5,
+      "endSec": 57.6,
+      "startFrame": 1665,
+      "endFrame": 1728,
+      "text": "No grip. No power.",
+      "emotion": "deadpan"
+    },
+    {
+      "id": "v01",
+      "speaker": "veyr",
+      "startSec": 58.4,
+      "endSec": 62.8,
+      "startFrame": 1752,
+      "endFrame": 1884,
+      "text": "Interesting. Put Rank F in the Night Bracket. Give Darius his real blade.",
+      "emotion": "command"
+    },
+    {
+      "id": "d06",
+      "speaker": "darius",
+      "startSec": 66.5,
+      "endSec": 72.6,
+      "startFrame": 1995,
+      "endFrame": 2178,
+      "text": "Learned your parlor trick, Rank F. Can't steal my grip if I never touch your floor!",
+      "emotion": "smug"
+    },
+    {
+      "id": "m03",
+      "speaker": "mina",
+      "startSec": 74.2,
+      "endSec": 79.4,
+      "startFrame": 2226,
+      "endFrame": 2382,
+      "text": "He's floating on pure recoil—he isn't touching the stones! Soren's power is dead!",
+      "emotion": "panic"
+    },
+    {
+      "id": "d07",
+      "speaker": "darius",
+      "startSec": 88.5,
+      "endSec": 92.6,
+      "startFrame": 2655,
+      "endFrame": 2778,
+      "text": "What's wrong, Rank F?! Running out of floor?! NOW BREAK!",
+      "emotion": "scream"
+    },
+    {
+      "id": "s06",
+      "speaker": "soren",
+      "startSec": 93.4,
+      "endSec": 95.9,
+      "startFrame": 2802,
+      "endFrame": 2877,
+      "text": "Smart. No ground... You forgot the air.",
+      "emotion": "whisper"
+    },
+    {
+      "id": "s07",
+      "speaker": "soren",
+      "startSec": 99.2,
+      "endSec": 101.2,
+      "startFrame": 2976,
+      "endFrame": 3036,
+      "text": "All that thruster force has to go somewhere.",
+      "emotion": "deadpan"
+    },
+    {
+      "id": "d08",
+      "speaker": "darius",
+      "startSec": 106.2,
+      "endSec": 107.2,
+      "startFrame": 3186,
+      "endFrame": 3216,
+      "text": "...How?",
+      "emotion": "hoarse"
+    },
+    {
+      "id": "v02",
+      "speaker": "veyr",
+      "startSec": 108.0,
+      "endSec": 111.6,
+      "startFrame": 3240,
+      "endFrame": 3348,
+      "text": "Clever toy, boy. Tomorrow, survive 100x Gravity—or leave this academy.",
+      "emotion": "command"
+    }
+  ],
+  "cueMetadata": {
+    "d01": { "biome": "arcane_academy_day", "accentHex": "#ff6b4a", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/d01.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/d01.lipsync.json" },
+    "s01": { "biome": "arcane_academy_day", "accentHex": "#4de8ff", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/s01.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/s01.lipsync.json" },
+    "m01": { "biome": "arcane_academy_day", "accentHex": "#ffd166", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/m01.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/m01.lipsync.json" },
+    "s02": { "biome": "arcane_academy_day", "accentHex": "#4de8ff", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/s02.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/s02.lipsync.json" },
+    "m02": { "biome": "arcane_academy_day", "accentHex": "#ff9e5e", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/m02.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/m02.lipsync.json" },
+    "p01": { "biome": "arcane_academy_day", "accentHex": "#cbd5e1", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/p01.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/p01.lipsync.json" },
+    "d02": { "biome": "arcane_academy_day", "accentHex": "#ff6b4a", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/d02.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/d02.lipsync.json" },
+    "s03": { "biome": "arcane_academy_day", "accentHex": "#4de8ff", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/s03.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/s03.lipsync.json" },
+    "d03": { "biome": "arcane_academy_day", "accentHex": "#ff6b4a", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/d03.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/d03.lipsync.json" },
+    "d04": { "biome": "arcane_academy_day", "accentHex": "#ff3b30", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/d04.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/d04.lipsync.json" },
+    "s04": { "biome": "arcane_academy_day", "accentHex": "#4de8ff", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/s04.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/s04.lipsync.json" },
+    "d05": { "biome": "arcane_academy_day", "accentHex": "#ff3b30", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/d05.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/d05.lipsync.json" },
+    "s05": { "biome": "arcane_academy_day", "accentHex": "#4de8ff", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/s05.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/s05.lipsync.json" },
+    "v01": { "biome": "arcane_academy_day", "accentHex": "#f5c542", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/v01.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/v01.lipsync.json" },
+    "d06": { "biome": "twilight_square_night", "accentHex": "#ff6b4a", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/d06.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/d06.lipsync.json" },
+    "m03": { "biome": "twilight_square_night", "accentHex": "#ffd166", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/m03.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/m03.lipsync.json" },
+    "d07": { "biome": "twilight_square_night", "accentHex": "#ff3b30", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/d07.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/d07.lipsync.json" },
+    "s06": { "biome": "twilight_square_night", "accentHex": "#4de8ff", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/s06.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/s06.lipsync.json" },
+    "s07": { "biome": "twilight_square_night", "accentHex": "#4de8ff", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/s07.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/s07.lipsync.json" },
+    "d08": { "biome": "twilight_square_night", "accentHex": "#ff9f87", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/d08.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/d08.lipsync.json" },
+    "v02": { "biome": "twilight_square_night", "accentHex": "#f5c542", "wavPath": "renders/aura_v_3d_test/friction_zero_ep01_voices/v02.wav", "lipsyncPath": "aura_cinema_3d/projects/friction_zero/ep01/lipsync/v02.lipsync.json" }
+  }
+}

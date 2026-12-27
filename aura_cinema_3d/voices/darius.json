@@ -1,0 +1,43 @@
+{
+  "characterId": "darius",
+  "displayName": "Darius",
+  "archetype": "Arrogant Noble Duelist Rival",
+  "voiceDesignPrompt": "Eighteen-year-old athletic noble rival, sharp confident tenor-baritone voice dripping with smug condescension that cracks into furious high-energy battle screams and stunned hoarse disbelief, punchy crisp projection.",
+  "refVoicePath": "renders/voice_takes/_cast_refs/darius_ref.wav",
+  "enginePriority": ["cloud_takes", "local_voicestudio", "local_kokoro_dsp"],
+  "chatterbox": {
+    "exaggeration": 0.76,
+    "cfgWeight": 0.48,
+    "temperature": 0.76,
+    "seed": 6202
+  },
+  "qwen3Tts": {
+    "instruct": "Speak sharply with smug noble arrogance, shifting explosively into fierce anger during battle cries.",
+    "pace": 1.05
+  },
+  "voiceStudioLocal": {
+    "model": "chatterbox",
+    "voice": "darius",
+    "speed": 1.05
+  },
+  "localFallback": {
+    "voiceId": "am_fenrir",
+    "edgeTtsVoice": "en-US-BrianNeural",
+    "edgeRate": "+4%",
+    "edgePitch": "+1Hz",
+    "speed": 1.05,
+    "pitchSemitones": 0.4,
+    "formantShift": 1.02,
+    "pan": 0.22
+  },
+  "acousticChain": {
+    "highpassHz": 98,
+    "lowShelfDb": 0.8,
+    "lowShelfHz": 135,
+    "presenceDb": 3.2,
+    "presenceHz": 3400,
+    "reverbMix": 0.08,
+    "reverbDecayMs": 200,
+    "compressorRatio": 3.4
+  }
+}
