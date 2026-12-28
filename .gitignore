@@ -80,3 +80,11 @@ Thumbs.db
 desktop.ini
 *.log
 .vscode/settings.json
+
+# --- Aura Hybrid Studio LTX-2.5 Cloud Pipeline (NEVER COMMIT) ---
+aura_hybrid_ltx/cloud_outputs/
+aura_hybrid_ltx/kaggle_dataset/keyframes/*.png
+aura_hybrid_ltx/kaggle_dataset/keyframes/*.jpg
+aura_hybrid_ltx/kaggle_dataset/audio/*.wav
+public/hybrid_ltx/
+*.safetensors

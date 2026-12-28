@@ -24,6 +24,7 @@ import {Wave4BPremiumStory20s} from '../aura_cinema_3d/projects/wave4b_premium_s
 import {DemonKingDad152s} from '../aura_cinema_3d/projects/demon_king_dad/DemonKingDad152s';
 import {Wave5CinemaProof12s} from '../aura_cinema_3d/projects/wave5_cinema_proof/Wave5CinemaProof12s';
 import {FrictionZeroEp01} from '../aura_cinema_3d/projects/friction_zero/ep01/FrictionZeroEp01';
+import {HybridLtxTemplate} from '../aura_hybrid_ltx/remotion/HybridLtxTemplate';
 
 const CombatMovePreviewEntry: React.FC<Partial<CombatMovePreviewProps>> = (props) => (
   <CombatMovePreview
@@ -317,6 +318,18 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{
           qualityProfile: 'studio_laptop' as const,
+          muteAudio: false,
+        }}
+      />
+
+      <Composition
+        id="HybridLtxTemplate"
+        component={HybridLtxTemplate}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
           muteAudio: false,
         }}
       />
