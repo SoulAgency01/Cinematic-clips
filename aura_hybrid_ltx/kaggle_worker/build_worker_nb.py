@@ -101,7 +101,7 @@ from huggingface_hub import HfApi, hf_hub_download
 
 api = HfApi(token=HF_TOKEN)
 
-def smart_download(repos, matcher, dest_dir: Path, label: str) -> Path:
+def smart_download(repos, matcher, dest_dir: Path, label: str, prefer_order=("int8", "nvfp4", "fp8", "bf16")) -> Path:
     dest_dir.mkdir(parents=True, exist_ok=True)
     last_err = None
     for repo in repos:
@@ -110,6 +110,13 @@ def smart_download(repos, matcher, dest_dir: Path, label: str) -> Path:
             hits = [f for f in files if matcher(f)]
             if not hits:
                 continue
+            def rank(fname: str):
+                fl = fname.lower()
+                for idx, tag in enumerate(prefer_order):
+                    if tag in fl:
+                        return (idx, len(fname))
+                return (len(prefer_order), len(fname))
+            hits.sort(key=rank)
             target = hits[0]
             print(f"FETCH {label}: {repo} :: {target}")
             lp = hf_hub_download(repo_id=repo, filename=target, local_dir=str(dest_dir), token=HF_TOKEN)
@@ -120,21 +127,24 @@ def smart_download(repos, matcher, dest_dir: Path, label: str) -> Path:
             return final_p
         except Exception as exc:
             last_err = exc
-            print(f"  WARN {label} on {repo}: {type(exc).__name__}")
+            print(f"  WARN {label} on {repo}: {type(exc).__name__}: {exc}")
     raise RuntimeError(f"Failed downloading {label}: {last_err}")
 
 DIFF_MODEL = smart_download(
-    ["DeepBeepMeep/LTX-2", "Lightricks/LTX-2.5"],
-    lambda f: f.endswith(".safetensors") and "ltx-2.5" in f.lower() and "distilled" in f.lower() and any(k in f.lower() for k in ("nvfp4", "int8", "fp8", "diffusion_model")),
+    ["Lightricks/LTX-2.5", "DeepBeepMeep/LTX-2"],
+    lambda f: f.endswith(".safetensors") and "ltx-2.5" in f.lower() and "distilled" in f.lower() and any(k in f.lower() for k in ("fp8", "int8", "nvfp4", "diffusion_model", "transformer")),
     MODELS_ROOT / "diffusion_models",
     "LTX25_22B_DISTILLED",
+    prefer_order=("fp8", "int8", "nvfp4", "bf16"),
 )
 
+# Official ComfyUI Gemma 4 12B LTX-2.5 text encoder WITH embedded tokenizer_json!
 TEXT_ENC = smart_download(
-    ["DeepBeepMeep/LTX-2", "Lightricks/LTX-2.5"],
-    lambda f: f.endswith(".safetensors") and "gemma4" in f.lower() and "ltx" in f.lower() and any(k in f.lower() for k in ("int8", "convrot", "bf16", "fp8")),
+    ["Lightricks/LTX-2.5", "DeepBeepMeep/LTX-2"],
+    lambda f: f.endswith(".safetensors") and "gemma" in f.lower() and ("ltx" in f.lower() or "proj" in f.lower()) and any(k in f.lower() for k in ("comfy", "with-proj", "int8", "fp8", "bf16")),
     MODELS_ROOT / "text_encoders",
     "GEMMA4_12B_LTX_ENCODER",
+    prefer_order=("comfy-int8", "with-proj-ltx-2.5-comfy", "comfy", "with-proj", "int8", "fp8", "bf16"),
 )
 
 try:
@@ -158,6 +168,12 @@ AUDIO_VAE = smart_download(
     MODELS_ROOT / "vae",
     "LTX25_AUDIO_VAE",
 )
+
+# Mirror standalone audio VAE into checkpoints/ too for LTXVAudioVAELoader compatibility
+CKPT_DIR = MODELS_ROOT / "checkpoints"
+CKPT_DIR.mkdir(parents=True, exist_ok=True)
+if not (CKPT_DIR / AUDIO_VAE.name).exists():
+    os.symlink(AUDIO_VAE, CKPT_DIR / AUDIO_VAE.name)
 
 SPATIAL_UP = smart_download(
     ["Lightricks/LTX-2.5", "DeepBeepMeep/LTX-2"],
@@ -200,8 +216,8 @@ else:
     raise RuntimeError("ComfyUI server failed to boot within 180s.")
 
 obj_info = requests.get(f"{BASE_URL}/object_info", timeout=15).json()
-has_audio_ref = all(k in obj_info for k in ("LTXVSetAudioRefTokens", "LTXVAudioVAELoader", "LTXVAudioVAEEncode", "LoadAudio"))
-has_av_sep = "LTXVSeparateAVLatent" in obj_info and "LTXVAudioVAEDecode" in obj_info and "LTXVAudioVAELoader" in obj_info
+has_audio_ref = all(k in obj_info for k in ("LTXVSetAudioRefTokens", "VAELoader", "LTXVAudioVAEEncode", "LoadAudio"))
+has_av_sep = "LTXVSeparateAVLatent" in obj_info and "LTXVAudioVAEDecode" in obj_info and "VAELoader" in obj_info
 has_spatial_up = all(k in obj_info for k in ("LTXVLatentUpsampler", "LatentUpscaleModelLoader"))
 print("NODE_CHECK", {"has_audio_ref": has_audio_ref, "has_av_sep": has_av_sep, "has_spatial_up": has_spatial_up})
 
@@ -238,7 +254,7 @@ def build_workflow(shot, w1, h1):
     stage1_latent = ["8", 0]
 
     if mode == "voicedna_frozen_audio" and has_audio_ref and "_wav_24" in shot:
-        wf["20"] = {"class_type": "LTXVAudioVAELoader", "inputs": {"ckpt_name": AUDIO_VAE.name}}
+        wf["20"] = {"class_type": "VAELoader", "inputs": {"vae_name": AUDIO_VAE.name}}
         wf["21"] = {"class_type": "LoadAudio", "inputs": {"audio": shot["_wav_24"].name}}
         wf["22"] = {"class_type": "LTXVAudioVAEEncode", "inputs": {"audio": ["21", 0], "audio_vae": ["20", 0]}}
         wf["23"] = {"class_type": "LTXVSetAudioRefTokens", "inputs": {"positive": pos_ref, "negative": neg_ref, "audio_latent": ["22", 0]}}
@@ -260,7 +276,7 @@ def build_workflow(shot, w1, h1):
         wf["30"] = {"class_type": "LTXVSeparateAVLatent", "inputs": {"av_latent": final_latent}}
         wf["13"]["inputs"]["samples"] = ["30", 0]
         if "20" not in wf:
-            wf["20"] = {"class_type": "LTXVAudioVAELoader", "inputs": {"ckpt_name": AUDIO_VAE.name}}
+            wf["20"] = {"class_type": "VAELoader", "inputs": {"vae_name": AUDIO_VAE.name}}
         wf["31"] = {"class_type": "LTXVAudioVAEDecode", "inputs": {"samples": ["30", 1], "audio_vae": ["20", 0]}}
         wf["32"] = {"class_type": "SaveAudio", "inputs": {"audio": ["31", 0], "filename_prefix": f"{shot['shotId']}_audio"}}
     wf["14"] = {"class_type": "SaveAnimatedWEBP", "inputs": {"images": ["13", 0], "filename_prefix": shot["shotId"], "fps": float(shot.get("fps", 24)), "lossless": False, "quality": 92, "method": "default"}}
