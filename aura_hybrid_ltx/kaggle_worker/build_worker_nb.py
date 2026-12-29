@@ -201,8 +201,9 @@ else:
 
 obj_info = requests.get(f"{BASE_URL}/object_info", timeout=15).json()
 has_audio_ref = all(k in obj_info for k in ("LTXVSetAudioRefTokens", "LTXVAudioVAELoader", "LTXVAudioVAEEncode", "LoadAudio"))
+has_av_sep = "LTXVSeparateAVLatent" in obj_info and "LTXVAudioVAEDecode" in obj_info and "LTXVAudioVAELoader" in obj_info
 has_spatial_up = all(k in obj_info for k in ("LTXVLatentUpsampler", "LatentUpscaleModelLoader"))
-print("NODE_CHECK", {"has_audio_ref": has_audio_ref, "has_spatial_up": has_spatial_up})
+print("NODE_CHECK", {"has_audio_ref": has_audio_ref, "has_av_sep": has_av_sep, "has_spatial_up": has_spatial_up})
 
 def parse_res(res_str: str):
     w, h = res_str.lower().split("x")
@@ -254,6 +255,14 @@ def build_workflow(shot, w1, h1):
         final_latent = stage1_latent
 
     wf["13"] = {"class_type": "VAEDecode", "inputs": {"samples": final_latent, "vae": ["3", 0]}}
+    # Decode genuine LTX-2.5 native audio stream when available
+    if mode in ("ltx_native_dialogue", "ltx_native_sfx") and has_av_sep and "SaveAudio" in obj_info:
+        wf["30"] = {"class_type": "LTXVSeparateAVLatent", "inputs": {"av_latent": final_latent}}
+        wf["13"]["inputs"]["samples"] = ["30", 0]
+        if "20" not in wf:
+            wf["20"] = {"class_type": "LTXVAudioVAELoader", "inputs": {"ckpt_name": AUDIO_VAE.name}}
+        wf["31"] = {"class_type": "LTXVAudioVAEDecode", "inputs": {"samples": ["30", 1], "audio_vae": ["20", 0]}}
+        wf["32"] = {"class_type": "SaveAudio", "inputs": {"audio": ["31", 0], "filename_prefix": f"{shot['shotId']}_audio"}}
     wf["14"] = {"class_type": "SaveAnimatedWEBP", "inputs": {"images": ["13", 0], "filename_prefix": shot["shotId"], "fps": float(shot.get("fps", 24)), "lossless": False, "quality": 92, "method": "default"}}
     return wf
 
@@ -284,7 +293,12 @@ def render_shot(shot, w1, h1):
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp_v), "-i", str(shot["_wav_48"]), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(dst_mp4)], check=True)
         tmp_v.unlink(missing_ok=True)
     else:
-        shutil.move(tmp_v, dst_mp4)
+        aud_hits = sorted((COMFY_DIR / "output").glob(f"{shot['shotId']}_audio*"))
+        if aud_hits:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp_v), "-i", str(aud_hits[-1]), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(dst_mp4)], check=True)
+            tmp_v.unlink(missing_ok=True)
+        else:
+            shutil.move(tmp_v, dst_mp4)
     return {"shotId": shot["shotId"], "audioMode": shot.get("audioMode"), "stage1Res": f"{w1}x{h1}", "stage2Res": f"{w1*2}x{h1*2}", "minutes": round(mins, 2), "peakVramMb": get_peak_vram_mb(), "sizeMb": round(dst_mp4.stat().st_size / (1024**2), 2)}
 
 metrics = {"status": "ok", "clips": [], "errors": []}

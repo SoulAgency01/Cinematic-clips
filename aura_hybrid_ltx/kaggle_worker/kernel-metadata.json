@@ -1,5 +1,5 @@
 {
-  "id": "<YOUR_KAGGLE_USERNAME>/ltx25-cloud-worker",
+  "id": "raziyariyas/ltx25-cloud-worker",
   "title": "Aura Hybrid LTX-2.5 Cloud Worker (2x Spatial Upscale + VoiceDNA)",
   "code_file": "ltx25_cloud_worker.ipynb",
   "language": "python",
@@ -8,7 +8,7 @@
   "enable_gpu": true,
   "enable_internet": true,
   "dataset_sources": [
-    "<YOUR_KAGGLE_USERNAME>/aura-hybrid-ltx-inputs"
+    "raziyariyas/aura-hybrid-ltx-inputs"
   ],
   "competition_sources": [],
   "kernel_sources": []

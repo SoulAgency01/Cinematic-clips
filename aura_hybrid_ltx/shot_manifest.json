@@ -1,36 +1,20 @@
 {
-  "projectId": "aura_hybrid_template",
-  "description": "Declarative manifest (~16 AI motion shots + ~30s zero-GPU Remotion zooms/HUD/impact cuts per episode). Enable shots ONLY after dropping clean drift-free keyframes.",
+  "projectId": "friction_zero_ltx_proof_10s",
+  "description": "Focused 10-second Voice A (LTX native) vs Voice B (VoiceDNA frozen_audio lip-sync) proof run on clean hero keyframe 16689.png.",
   "defaults": {
     "numFrames": 121,
     "fps": 24,
     "stage1Res": "544x960",
     "stage2Res": "1088x1920",
-    "negativePrompt": "blurry, warped face, distorted hands, extra fingers, outfit drift, extra text, watermark, flickering background"
+    "negativePrompt": "blurry, warped face, distorted eyes, distorted hands, extra fingers, outfit drift, extra text, watermark, flickering background"
   },
   "shots": [
     {
-      "shotId": "shot_01_action_sfx",
-      "enabled": false,
-      "keyframeFile": "16675.png",
-      "prompt": "Sunlit gothic academy courtyard, slow cinematic low-angle push-in, pink petals drifting across carved stone arches and glowing emerald runic floor ring, gentle morning breeze stirring banners.",
-      "negativePrompt": "blurry, warped architecture, extra text, watermark, flickering",
-      "audioMode": "ltx_native_sfx",
-      "voiceWavFile": "",
-      "voiceSpeakerId": "",
-      "voiceText": "",
-      "numFrames": 121,
-      "fps": 24,
-      "stage1Res": "544x960",
-      "stage2Res": "1088x1920",
-      "seed": 16675
-    },
-    {
-      "shotId": "shot_02_dialogue_native",
-      "enabled": false,
+      "shotId": "shot_01_16689_ltx_native",
+      "enabled": true,
       "keyframeFile": "16689.png",
-      "prompt": "Tight 70mm cinematic close-up in heavy pouring rain, icy-cyan horizontal eye flare pulsing sharply, cold breath mist rising, sparks erupting across locked blades as the calm young man says in a low dry deadpan voice: Smart. No ground. You forgot the air.",
-      "negativePrompt": "blurry, warped face, extra text, watermark, flickering",
+      "prompt": "Tight 70mm anime cinematic close-up in heavy pouring night rain. The young man with messy black hair and icy-cyan horizontal eye flare keeps intense steady eye contact as cold white breath mist rises from his mouth and blinding white-gold sparks crackle across locked steel and molten-orange blades. In a low dry deadpan young male voice over pouring rain and electric blade crackle, he calmly says: Smart. No ground. You forgot the air.",
+      "negativePrompt": "blurry, warped face, distorted eyes, extra text, watermark, flickering background",
       "audioMode": "ltx_native_dialogue",
       "voiceWavFile": "",
       "voiceSpeakerId": "soren",
@@ -42,11 +26,11 @@
       "seed": 16689
     },
     {
-      "shotId": "shot_03_dialogue_voicedna",
-      "enabled": false,
+      "shotId": "shot_02_16689_voicedna_lipsync",
+      "enabled": true,
       "keyframeFile": "16689.png",
-      "prompt": "Tight 70mm cinematic close-up in heavy pouring rain, icy-cyan horizontal eye flare pulsing sharply, cold breath mist rising, white-gold sparks erupting across locked blades, subtle natural lip movement synced strictly to reference speech.",
-      "negativePrompt": "blurry, warped face, extra text, watermark, flickering",
+      "prompt": "Tight 70mm anime cinematic close-up in heavy pouring night rain. The young man with messy black hair and icy-cyan horizontal eye flare keeps intense steady eye contact as cold white breath mist rises from his mouth and blinding white-gold sparks crackle across locked steel and molten-orange blades, with subtle natural lip movement synchronized strictly to the reference speech.",
+      "negativePrompt": "blurry, warped face, distorted eyes, extra text, watermark, flickering background",
       "audioMode": "voicedna_frozen_audio",
       "voiceWavFile": "soren_forgot_air_24k_mono.wav",
       "voiceSpeakerId": "soren",
