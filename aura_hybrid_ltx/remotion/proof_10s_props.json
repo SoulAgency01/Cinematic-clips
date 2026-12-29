@@ -1,0 +1,69 @@
+{
+  "manifest": {
+    "projectId": "hybrid_ltx25_proof_10s",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 300,
+    "letterboxAmount": 0.16,
+    "slots": [
+      {
+        "id": "voice_a_native",
+        "kind": "cloud_mp4",
+        "startFrame": 0,
+        "durationFrames": 150,
+        "src": "hybrid_ltx/clips/shot_01_16689_ltx_native.mp4",
+        "assetReady": true,
+        "label": "VOICE A: LTX-2.5 NATIVE",
+        "accentHex": "#FFB85C"
+      },
+      {
+        "id": "voice_b_voicedna",
+        "kind": "cloud_mp4",
+        "startFrame": 150,
+        "durationFrames": 150,
+        "src": "hybrid_ltx/clips/shot_02_16689_voicedna_lipsync.mp4",
+        "assetReady": true,
+        "label": "VOICE B: VOICEDNA LIP-SYNC",
+        "accentHex": "#00F0FF"
+      }
+    ],
+    "equations": [
+      {
+        "id": "badge_a",
+        "startFrame": 4,
+        "endFrame": 146,
+        "title": "VOICE TEST A",
+        "formula": "LTX-2.5 NATIVE AUDIO",
+        "accentHex": "#FFB85C"
+      },
+      {
+        "id": "badge_b",
+        "startFrame": 154,
+        "endFrame": 296,
+        "title": "VOICE TEST B",
+        "formula": "VOICEDNA + LTX SFX",
+        "accentHex": "#00F0FF"
+      }
+    ],
+    "captions": [
+      {
+        "id": "cap_a",
+        "startFrame": 8,
+        "endFrame": 144,
+        "speaker": "SOREN (VOICE A · NATIVE)",
+        "text": "Smart. No ground... You forgot the air.",
+        "accentHex": "#FFB85C"
+      },
+      {
+        "id": "cap_b",
+        "startFrame": 158,
+        "endFrame": 294,
+        "speaker": "SOREN (VOICE B · VOICEDNA)",
+        "text": "Smart. No ground... You forgot the air.",
+        "accentHex": "#00F0FF"
+      }
+    ]
+  },
+  "muteAudio": true
+}

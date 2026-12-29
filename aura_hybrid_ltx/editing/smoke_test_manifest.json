@@ -1,0 +1,170 @@
+{
+  "projectId": "hybrid_edit_smoke_12s",
+  "episodeTitle": "Friction Zero — Editing Pillar Smoke Test",
+  "targetMode": "smoke_test",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 360,
+  "letterboxAmount": 0.14,
+  "slots": [
+    {
+      "id": "smoke_01_intro",
+      "kind": "title_sting",
+      "startFrame": 0,
+      "durationFrames": 50,
+      "eyebrow": "SOUL FRAMES STUDIO",
+      "label": "FRICTION ZERO",
+      "subtitle": "Editing Pillar v1.0 Smoke Test",
+      "accentHex": "#00F0FF"
+    },
+    {
+      "id": "smoke_02_ltx",
+      "kind": "ltx_clip",
+      "startFrame": 50,
+      "durationFrames": 80,
+      "label": "LTX-2.5 ACTION CLIP 01",
+      "subtitle": "Speed punch + exploit HUD active",
+      "accentHex": "#00F0FF",
+      "zoomPunch": 0.09,
+      "whipIn": true,
+      "cameraShakeTrauma": 0.25,
+      "assetReady": false
+    },
+    {
+      "id": "smoke_03_still",
+      "kind": "still_ken_burns",
+      "startFrame": 130,
+      "durationFrames": 75,
+      "label": "DARIUS OVERLOAD PLATE",
+      "subtitle": "Zero-GPU Ken Burns + 10G → 100G gauge",
+      "accentHex": "#E11D48",
+      "fromScale": 1.0,
+      "toScale": 1.14,
+      "assetReady": false
+    },
+    {
+      "id": "smoke_04_split",
+      "kind": "split_eye_cut",
+      "startFrame": 205,
+      "durationFrames": 27,
+      "splitLabel": "LOCK ON",
+      "accentHex": "#F59E0B",
+      "splitTopActor": {
+        "label": "SOREN",
+        "irisHex": "#00F0FF",
+        "skinHex": "#E8D1C0",
+        "bgHex": "#1E2B3A",
+        "expression": "cool"
+      },
+      "splitBottomActor": {
+        "label": "DARIUS",
+        "irisHex": "#E11D48",
+        "skinHex": "#D8B49E",
+        "bgHex": "#260B16",
+        "expression": "shock"
+      }
+    },
+    {
+      "id": "smoke_05_climax",
+      "kind": "ltx_clip",
+      "startFrame": 232,
+      "durationFrames": 64,
+      "label": "IMPACT PAYOFF CLIP",
+      "subtitle": "0.13s star-glint + 2f crimson ink flash",
+      "accentHex": "#E11D48",
+      "zoomPunch": 0.12,
+      "cameraShakeTrauma": 0.55,
+      "assetReady": false
+    },
+    {
+      "id": "smoke_06_end",
+      "kind": "end_card",
+      "startFrame": 296,
+      "durationFrames": 64,
+      "eyebrow": "SOUL FRAMES // EP. 01 COMPLETE",
+      "label": "SECOND ZERO",
+      "subtitle": "Next: Shock Compression",
+      "ctaText": "FOLLOW FOR EP. 02",
+      "accentHex": "#00F0FF"
+    }
+  ],
+  "equations": [
+    {
+      "id": "eq_mu_zero",
+      "startFrame": 56,
+      "endFrame": 122,
+      "title": "FIRST EXPLOIT",
+      "formula": "μ = 0.00",
+      "subnote": "STATIC FRICTION CANCELLED",
+      "accentHex": "#00F0FF",
+      "anchor": "top_center"
+    },
+    {
+      "id": "eq_force",
+      "startFrame": 240,
+      "endFrame": 292,
+      "title": "THERMAL LOCK",
+      "formula": "F_f = μ · N → 3,000°C",
+      "subnote": "AIR DRAG = ∞",
+      "accentHex": "#E11D48",
+      "anchor": "top_center"
+    }
+  ],
+  "counters": [
+    {
+      "id": "ctr_gforce",
+      "startFrame": 134,
+      "endFrame": 200,
+      "label": "G-FORCE LOAD",
+      "fromValue": 10,
+      "toValue": 100,
+      "unit": "G",
+      "decimals": 0,
+      "accentHex": "#F59E0B",
+      "milestones": [10, 50, 100]
+    }
+  ],
+  "starGlints": [
+    {
+      "id": "glint_climax",
+      "startFrame": 232,
+      "durationFrames": 4,
+      "center": [0.5, 0.45],
+      "accentHex": "#00F0FF",
+      "seed": 42
+    }
+  ],
+  "impactFlashes": [
+    {
+      "id": "flash_climax",
+      "frame": 236,
+      "durationFrames": 2,
+      "style": "crimson_ink",
+      "accentHex": "#E11D48"
+    }
+  ],
+  "captions": [
+    {"word": "NO", "startFrame": 54, "endFrame": 68, "speaker": "SOREN", "accentHex": "#00F0FF"},
+    {"word": "FRICTION.", "startFrame": 68, "endFrame": 90, "speaker": "SOREN", "accentHex": "#00F0FF", "emphasis": true},
+    {"word": "ZERO", "startFrame": 90, "endFrame": 106, "speaker": "SOREN", "accentHex": "#00F0FF"},
+    {"word": "MERCY.", "startFrame": 106, "endFrame": 124, "speaker": "SOREN", "accentHex": "#00F0FF", "emphasis": true},
+    {"word": "ONE", "startFrame": 140, "endFrame": 158, "speaker": "DARIUS", "accentHex": "#F59E0B"},
+    {"word": "HUNDRED", "startFrame": 158, "endFrame": 178, "speaker": "DARIUS", "accentHex": "#E11D48", "emphasis": true},
+    {"word": "G'S?!", "startFrame": 178, "endFrame": 198, "speaker": "DARIUS", "accentHex": "#E11D48"},
+    {"word": "AIR", "startFrame": 244, "endFrame": 259, "speaker": "SOREN", "accentHex": "#00F0FF"},
+    {"word": "DRAG", "startFrame": 259, "endFrame": 274, "speaker": "SOREN", "accentHex": "#00F0FF"},
+    {"word": "LOCKS!", "startFrame": 274, "endFrame": 292, "speaker": "SOREN", "accentHex": "#E11D48", "emphasis": true}
+  ],
+  "audio": {
+    "silenceDrops": [
+      {
+        "id": "sd_climax",
+        "startSec": 7.5,
+        "durationSec": 0.22,
+        "reason": "Pre-impact dead silence before 0.13s star glint"
+      }
+    ],
+    "beatMarkersSec": [1.67, 4.33, 6.83, 7.73, 9.87]
+  }
+}

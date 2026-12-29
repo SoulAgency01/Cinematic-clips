@@ -24,7 +24,15 @@ import {Wave4BPremiumStory20s} from '../aura_cinema_3d/projects/wave4b_premium_s
 import {DemonKingDad152s} from '../aura_cinema_3d/projects/demon_king_dad/DemonKingDad152s';
 import {Wave5CinemaProof12s} from '../aura_cinema_3d/projects/wave5_cinema_proof/Wave5CinemaProof12s';
 import {FrictionZeroEp01} from '../aura_cinema_3d/projects/friction_zero/ep01/FrictionZeroEp01';
-import {HybridLtxTemplate} from '../aura_hybrid_ltx/remotion/HybridLtxTemplate';
+import {
+  DEFAULT_HYBRID_EDIT_MANIFEST,
+  HybridEditManifest,
+  HybridLtxTemplate,
+  HybridLtxTemplateProps,
+} from '../aura_hybrid_ltx/remotion/HybridLtxTemplate';
+import smokeTestManifestJson from '../aura_hybrid_ltx/editing/smoke_test_manifest.json';
+
+const hybridSmokeManifest = smokeTestManifestJson as HybridEditManifest;
 
 const CombatMovePreviewEntry: React.FC<Partial<CombatMovePreviewProps>> = (props) => (
   <CombatMovePreview
@@ -325,12 +333,56 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="HybridLtxTemplate"
         component={HybridLtxTemplate}
-        durationInFrames={900}
-        fps={30}
-        width={1080}
-        height={1920}
+        durationInFrames={DEFAULT_HYBRID_EDIT_MANIFEST.durationFrames}
+        fps={DEFAULT_HYBRID_EDIT_MANIFEST.fps}
+        width={DEFAULT_HYBRID_EDIT_MANIFEST.width}
+        height={DEFAULT_HYBRID_EDIT_MANIFEST.height}
         defaultProps={{
+          manifest: DEFAULT_HYBRID_EDIT_MANIFEST,
           muteAudio: false,
+        }}
+        calculateMetadata={({props}) => {
+          const typed = props as HybridLtxTemplateProps;
+          const m = typed.manifest ?? DEFAULT_HYBRID_EDIT_MANIFEST;
+          return {
+            durationInFrames: Math.max(30, Math.round(m.durationFrames)),
+            fps: m.fps,
+            width: m.width,
+            height: m.height,
+            props: {
+              ...typed,
+              manifest: m,
+              muteAudio: typed.muteAudio ?? false,
+            },
+          };
+        }}
+      />
+
+      <Composition
+        id="HybridEditSmokeTest"
+        component={HybridLtxTemplate}
+        durationInFrames={hybridSmokeManifest.durationFrames}
+        fps={hybridSmokeManifest.fps}
+        width={hybridSmokeManifest.width}
+        height={hybridSmokeManifest.height}
+        defaultProps={{
+          manifest: hybridSmokeManifest,
+          muteAudio: false,
+        }}
+        calculateMetadata={({props}) => {
+          const typed = props as HybridLtxTemplateProps;
+          const m = typed.manifest ?? hybridSmokeManifest;
+          return {
+            durationInFrames: Math.max(30, Math.round(m.durationFrames)),
+            fps: m.fps,
+            width: m.width,
+            height: m.height,
+            props: {
+              ...typed,
+              manifest: m,
+              muteAudio: typed.muteAudio ?? false,
+            },
+          };
         }}
       />
     </>
