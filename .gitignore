@@ -6,6 +6,7 @@
 *.pem
 *secret*
 *token*
+!aura_hybrid_ltx/editing/editingTokens.ts
 *.p12
 *.pfx
 credentials*.json
