@@ -69,11 +69,59 @@ if not ENABLED_SHOTS:
 HF_TOKEN = None
 try:
     from kaggle_secrets import UserSecretsClient
-    HF_TOKEN = UserSecretsClient().get_secret("HF_TOKEN")
+    raw_secret = UserSecretsClient().get_secret("HF_TOKEN")
+    if raw_secret:
+        HF_TOKEN = raw_secret.strip()
 except Exception:
-    HF_TOKEN = os.environ.get("HF_TOKEN")
+    pass
+if not HF_TOKEN:
+    raw_env = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
+    if raw_env:
+        HF_TOKEN = raw_env.strip()
 
 print("HF_TOKEN_PRESENT=", 1 if (HF_TOKEN and len(HF_TOKEN) > 8) else 0)
+if not HF_TOKEN:
+    print("AUTH_FAST_FAIL=1 (Toggle HF_TOKEN ON in Kaggle UI -> Add-ons -> Secrets -> Save & Run All)")
+    (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "auth_fast_fail_missing_token", "clips": []}, indent=2))
+    raise SystemExit(0)
+
+# Export explicitly to both env vars & verify Lightricks/LTX-2.5 access in <5s BEFORE ComfyUI install
+os.environ["HF_TOKEN"] = HF_TOKEN
+os.environ["HUGGING_FACE_HUB_TOKEN"] = HF_TOKEN
+
+_hf_auth_ok = False
+try:
+    from huggingface_hub import HfApi, login
+    login(token=HF_TOKEN, add_to_git_credential=False)
+    HfApi(token=HF_TOKEN).model_info("Lightricks/LTX-2.5")
+    _hf_auth_ok = True
+except ImportError:
+    import urllib.request, urllib.error
+    req = urllib.request.Request(
+        "https://huggingface.co/api/models/Lightricks/LTX-2.5",
+        headers={"Authorization": f"Bearer {HF_TOKEN}"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            _hf_auth_ok = (resp.status == 200)
+    except urllib.error.HTTPError as he:
+        print(f"AUTH_FAST_FAIL=1 HTTP={he.code} (Toggle HF_TOKEN ON in Kaggle UI -> Add-ons -> Secrets -> Save & Run All)")
+        (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": f"auth_fast_fail_http_{he.code}", "clips": []}, indent=2))
+        raise SystemExit(0)
+except Exception as auth_exc:
+    emsg = str(auth_exc)
+    if "401" in emsg or "403" in emsg or "gated" in emsg.lower():
+        print("AUTH_FAST_FAIL=1 (Toggle HF_TOKEN ON in Kaggle UI -> Add-ons -> Secrets -> Save & Run All)")
+        (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "auth_fast_fail_gated", "clips": []}, indent=2))
+        raise SystemExit(0)
+    raise
+
+if not _hf_auth_ok:
+    print("AUTH_FAST_FAIL=1 (Toggle HF_TOKEN ON in Kaggle UI -> Add-ons -> Secrets -> Save & Run All)")
+    (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "auth_fast_fail_unknown", "clips": []}, indent=2))
+    raise SystemExit(0)
+
+print("HF_GATE_OK=1")
 print("ENABLED_SHOTS=", [s["shotId"] for s in ENABLED_SHOTS])
 subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,memory.free", "--format=csv"], check=False)
 subprocess.run(["df", "-h", "/tmp", "/kaggle/working"], check=False)
@@ -97,8 +145,12 @@ print("COMFYUI_SETUP_OK")
 '''
 
 CELL_3 = '''# Cell 3: Download LTX-2.5 Stack + 2x Latent Spatial Upscaler -> /tmp/ltx2.5 (Temporal OFF)
-from huggingface_hub import HfApi, hf_hub_download
+from huggingface_hub import HfApi, hf_hub_download, login
 
+# Re-assert explicit HF login + token propagation before downloading any weights
+os.environ["HF_TOKEN"] = HF_TOKEN
+os.environ["HUGGING_FACE_HUB_TOKEN"] = HF_TOKEN
+login(token=HF_TOKEN, add_to_git_credential=False)
 api = HfApi(token=HF_TOKEN)
 
 def smart_download(repos, matcher, dest_dir: Path, label: str, prefer_order=("int8", "nvfp4", "fp8", "bf16")) -> Path:
