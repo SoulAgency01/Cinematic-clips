@@ -12,7 +12,7 @@
   "shots": [
     {
       "shotId": "shot_01_16675_courtyard_3s",
-      "enabled": true,
+      "enabled": false,
       "keyframeFile": "16675.png",
       "prompt": "Slow sunlit upward crane inside the Gothic stone Veridian Academy courtyard. Golden morning rays shimmer across sandstone arches, cherry blossom petals drift smoothly across the glowing emerald arena ring, with soft morning wind and distant courtyard ambience.",
       "negativePrompt": "blurry, warped architecture, extra text, watermark, flickering background, outfit drift",
@@ -28,7 +28,7 @@
     },
     {
       "shotId": "shot_02_16681_rain_square_3s",
-      "enabled": true,
+      "enabled": false,
       "keyframeFile": "16681.png",
       "prompt": "Moody midnight push-in across a rain-slick cobblestone town square. Diagonal rain streaks fall steadily, vivid icy-cyan, crimson, and warm amber lantern reflections ripple across wet puddles with crisp rain patter and distant low thunder.",
       "negativePrompt": "blurry, warped architecture, extra text, watermark, flickering background, outfit drift",

@@ -262,28 +262,81 @@ subprocess.run(["df", "-h", "/tmp"], check=False)
 print("WEIGHTS_READY")
 '''
 
-CELL_4 = '''# Cell 4: Self-Healing v2.0 AV Render Loop (ConcatAV + SaveImage PNG->FFmpeg + Strict CUDA OOM + Checkpointing)
+CELL_4 = '''# Cell 4: Self-Healing v2.1 AV Render Loop (ConcatAV + SaveImage PNG->FFmpeg + ComfyUI Watchdog + Checkpointing)
 import requests
 
-comfy_log = open(SCRATCH / "comfyui.log", "w")
-comfy_proc = subprocess.Popen(
-    [sys.executable, "main.py", "--listen", "127.0.0.1", "--port", "8188", "--lowvram", "--preview-method", "none"],
-    cwd=str(COMFY_DIR),
-    stdout=comfy_log,
-    stderr=subprocess.STDOUT,
-)
-
 BASE_URL = "http://127.0.0.1:8188"
-for _ in range(90):
+COMFY_LOG_PATH = SCRATCH / "comfyui.log"
+comfy_proc = None
+comfy_log = None
+
+def read_comfy_log_tail(n=35) -> str:
     try:
-        if requests.get(f"{BASE_URL}/system_stats", timeout=2).status_code == 200:
-            break
+        if COMFY_LOG_PATH.exists():
+            lines = COMFY_LOG_PATH.read_text(encoding="utf-8", errors="replace").splitlines()
+            return "\\n".join(lines[-n:])
     except Exception:
         pass
-    time.sleep(2)
-else:
-    raise RuntimeError("ComfyUI server failed to boot within 180s.")
+    return ""
 
+def stop_comfyui():
+    global comfy_proc, comfy_log
+    if comfy_proc is not None:
+        try:
+            comfy_proc.terminate()
+            comfy_proc.wait(timeout=10)
+        except Exception:
+            try:
+                comfy_proc.kill()
+            except Exception:
+                pass
+        comfy_proc = None
+    if comfy_log is not None:
+        try:
+            comfy_log.close()
+        except Exception:
+            pass
+        comfy_log = None
+
+def start_comfyui(fresh_log: bool = False):
+    global comfy_proc, comfy_log
+    stop_comfyui()
+    mode = "w" if fresh_log else "a"
+    comfy_log = open(COMFY_LOG_PATH, mode, encoding="utf-8", errors="replace")
+    comfy_log.write(f"\\n=== COMFYUI START {time.strftime('%Y-%m-%d %H:%M:%S')} ===\\n")
+    comfy_log.flush()
+    comfy_proc = subprocess.Popen(
+        [sys.executable, "main.py", "--listen", "127.0.0.1", "--port", "8188", "--lowvram", "--preview-method", "none"],
+        cwd=str(COMFY_DIR),
+        stdout=comfy_log,
+        stderr=subprocess.STDOUT,
+    )
+    for _ in range(90):
+        try:
+            if requests.get(f"{BASE_URL}/system_stats", timeout=2).status_code == 200:
+                print("COMFYUI_ALIVE=1")
+                return
+        except Exception:
+            pass
+        time.sleep(2)
+    raise RuntimeError(f"ComfyUI server failed to boot within 180s. Tail:\\n{read_comfy_log_tail(25)}")
+
+def ensure_comfyui_alive():
+    try:
+        if requests.get(f"{BASE_URL}/system_stats", timeout=3).status_code == 200:
+            return
+    except Exception:
+        pass
+    print("COMFYUI_WATCHDOG_RESTART=1")
+    start_comfyui(fresh_log=False)
+
+def free_comfyui_memory():
+    try:
+        requests.post(f"{BASE_URL}/free", json={"unload_models": True, "free_memory": True}, timeout=10)
+    except Exception:
+        pass
+
+start_comfyui(fresh_log=True)
 obj_info = requests.get(f"{BASE_URL}/object_info", timeout=15).json()
 
 def node_input_keys(node_name: str):
@@ -336,8 +389,7 @@ if schema_errors:
     for se in schema_errors:
         print(" ", se)
     write_metrics({"status": "node_schema_mismatch", "schemaErrors": schema_errors, "clips": [], "errors": []})
-    comfy_proc.terminate()
-    comfy_log.close()
+    stop_comfyui()
     raise RuntimeError(f"NODE_SCHEMA_MISMATCH: {schema_errors}")
 
 def frame_rate_value(fps_int: int):
@@ -385,7 +437,7 @@ def classify_routing_hint(err_text: str) -> str:
     if is_cuda_oom(err_text):
         return "cuda_oom"
     el = (err_text or "").lower()
-    if any(tok in el for tok in ("indexerror", "keyerror", "typeerror", "attributeerror", "schema", "ffmpeg", "exit status", "file not found", "missing output", "too few png", "no native audio", "rejected")):
+    if any(tok in el for tok in ("indexerror", "keyerror", "typeerror", "attributeerror", "schema", "ffmpeg", "exit status", "file not found", "missing output", "too few png", "no native audio", "rejected", "connection refused", "max retries exceeded", "server_crash")):
         return "code_bug"
     return "visual_rescue_flow_kling"
 
@@ -600,10 +652,12 @@ def find_resume_clip(shot_id: str, expected_dur: float):
 
 metrics = {"status": "running", "clips": [], "errors": []}
 write_metrics(metrics)
+clips_run_since_restart = 0
 
 for shot in ENABLED_SHOTS:
     shot_id = shot["shotId"]
-    expected_dur = int(shot.get("numFrames", 121)) / float(shot.get("fps", 24))
+    num_frames_s = int(shot.get("numFrames", 121))
+    expected_dur = num_frames_s / float(shot.get("fps", 24))
     if shot.get("skipIfExists", False) or MANIFEST.get("skipIfExists", False):
         existing_p, existing_meta = find_resume_clip(shot_id, expected_dur)
         if existing_p is not None:
@@ -624,22 +678,56 @@ for shot in ENABLED_SHOTS:
             print("CLIP_RESUME_SKIP", info)
             continue
 
+    # Proactively restart ComfyUI with spotless host RAM/VRAM before long (>=97f) clips
+    if clips_run_since_restart > 0 and num_frames_s >= 97:
+        print(f"PROACTIVE_COMFY_RESTART before {shot_id} ({num_frames_s}f)")
+        start_comfyui(fresh_log=False)
+        clips_run_since_restart = 0
+    else:
+        ensure_comfyui_alive()
+
     w1, h1 = parse_res(shot.get("stage1Res", "448x800"))
     try:
         info = render_shot(shot, w1, h1)
         metrics["clips"].append(info)
         write_metrics(metrics)
+        clips_run_since_restart += 1
+        free_comfyui_memory()
         print("CLIP_DONE", info)
     except Exception as e1:
         err1 = str(e1)
+        crash_tail = read_comfy_log_tail(30)
+        is_conn_drop = any(t in err1.lower() for t in ("connection refused", "max retries exceeded", "connection aborted", "remotedisconnected"))
+        # Auto-heal ComfyUI process crash once cleanly
+        if is_conn_drop:
+            print(f"COMFY_CRASH_RETRY {shot_id}: restarting ComfyUI cleanly...")
+            print("COMFY_LOG_TAIL:", crash_tail[-800:])
+            try:
+                start_comfyui(fresh_log=False)
+                clips_run_since_restart = 0
+                info = render_shot(shot, w1, h1)
+                info["comfyRestarted"] = True
+                metrics["clips"].append(info)
+                write_metrics(metrics)
+                clips_run_since_restart += 1
+                free_comfyui_memory()
+                print("CLIP_DONE_AFTER_RESTART", info)
+                continue
+            except Exception as er:
+                err1 = f"{er} | comfyLogTail={read_comfy_log_tail(20)[-800:]}"
+                crash_tail = read_comfy_log_tail(30)
+
         # Bug C Fix: strictly CUDA-OOM-only fallback (384x672 -> 768x1344)
         if is_cuda_oom(err1) and (w1, h1) != (384, 672):
             print(f"CUDA_OOM_FALLBACK {shot_id} {w1}x{h1} -> 384x672 -> 768x1344")
             try:
+                ensure_comfyui_alive()
                 info = render_shot(shot, 384, 672)
                 info["oomFallback"] = True
                 metrics["clips"].append(info)
                 write_metrics(metrics)
+                clips_run_since_restart += 1
+                free_comfyui_memory()
                 print("CLIP_DONE_OOM_FALLBACK", info)
             except Exception as e2:
                 err2 = str(e2)
@@ -648,6 +736,7 @@ for shot in ENABLED_SHOTS:
                     "routingHint": classify_routing_hint(err2),
                     "oomFallbackAttempted": True,
                     "error": err2[:1500],
+                    "comfyLogTail": read_comfy_log_tail(25)[-1200:],
                 })
                 write_metrics(metrics)
                 print(f"CLIP_FAILED {shot_id} routingHint={classify_routing_hint(err2)}: {err2[:300]}")
@@ -658,12 +747,12 @@ for shot in ENABLED_SHOTS:
                 "routingHint": rh,
                 "oomFallbackAttempted": False,
                 "error": err1[:1500],
+                "comfyLogTail": crash_tail[-1200:],
             })
             write_metrics(metrics)
             print(f"CLIP_FAILED_NO_FALLBACK {shot_id} routingHint={rh}: {err1[:300]}")
 
-comfy_proc.terminate()
-comfy_log.close()
+stop_comfyui()
 
 metrics["status"] = "ok" if not metrics["errors"] else ("partial_ok" if metrics["clips"] else "failed")
 write_metrics(metrics)
