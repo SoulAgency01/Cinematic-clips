@@ -1,0 +1,193 @@
+{
+  "projectId": "hybrid_ltx25_proof_20s",
+  "episodeTitle": "Friction Zero — Hybrid v2.0 20s 4-Clip Proof",
+  "targetMode": "test",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 600,
+  "letterboxAmount": 0.14,
+  "slots": [
+    {
+      "id": "p20_01_title",
+      "kind": "title_sting",
+      "startFrame": 0,
+      "durationFrames": 45,
+      "eyebrow": "SOUL FRAMES // RANK CREST",
+      "label": "FRICTION ZERO · HYBRID v2.0",
+      "subtitle": "LTX-2.5 896×1600 + Editing Pillar Proof",
+      "accentHex": "#00F0FF",
+      "sourceType": "still_zero_gpu"
+    },
+    {
+      "id": "p20_02_courtyard",
+      "kind": "ltx_clip",
+      "startFrame": 45,
+      "durationFrames": 90,
+      "src": "hybrid_ltx/clips/shot_01_16675_courtyard_3s.mp4",
+      "sourceType": "ltx_kaggle",
+      "label": "VERIDIAN COURTYARD",
+      "subtitle": "LTX-2.5 Native Courtyard Ambience",
+      "accentHex": "#00F0FF",
+      "zoomPunch": 0.05,
+      "assetReady": false
+    },
+    {
+      "id": "p20_03_reaction",
+      "kind": "reaction_inset",
+      "startFrame": 135,
+      "durationFrames": 30,
+      "src": "hybrid_ltx/keyframes/16684.png",
+      "secondarySrc": "hybrid_ltx/keyframes/16685.png",
+      "sourceType": "still_zero_gpu",
+      "label": "WITNESS REACTION BEAT",
+      "subtitle": "Zero-GPU Punch-In Cut",
+      "accentHex": "#E11D48",
+      "zoomPunch": 0.09,
+      "whipIn": true,
+      "cameraShakeTrauma": 0.32,
+      "assetReady": false
+    },
+    {
+      "id": "p20_04_rain_square",
+      "kind": "ltx_clip",
+      "startFrame": 165,
+      "durationFrames": 90,
+      "src": "hybrid_ltx/clips/shot_02_16681_rain_square_3s.mp4",
+      "sourceType": "ltx_kaggle",
+      "label": "MIDNIGHT RAIN SQUARE",
+      "subtitle": "LTX-2.5 Native Rain + Distant Thunder",
+      "accentHex": "#00F0FF",
+      "zoomPunch": 0.06,
+      "whipIn": true,
+      "assetReady": false
+    },
+    {
+      "id": "p20_05_voice_a",
+      "kind": "ltx_clip",
+      "startFrame": 255,
+      "durationFrames": 150,
+      "src": "hybrid_ltx/clips/shot_03_16689_voice_a_5s.mp4",
+      "sourceType": "ltx_kaggle",
+      "label": "VOICE A · LTX-2.5 NATIVE",
+      "subtitle": "LTX-2.5 Native Dialogue + Rain SFX",
+      "accentHex": "#FFB85C",
+      "zoomPunch": 0.05,
+      "assetReady": false
+    },
+    {
+      "id": "p20_06_voice_b",
+      "kind": "ltx_clip",
+      "startFrame": 405,
+      "durationFrames": 150,
+      "src": "hybrid_ltx/clips/shot_04_16689_voice_b_5s.mp4",
+      "sourceType": "ltx_kaggle",
+      "label": "VOICE B · VOICEDNA + LTX SFX",
+      "subtitle": "Locked 48kHz VoiceDNA + -16dB LTX Ambience",
+      "accentHex": "#00F0FF",
+      "zoomPunch": 0.07,
+      "cameraShakeTrauma": 0.25,
+      "assetReady": false
+    },
+    {
+      "id": "p20_07_end_card",
+      "kind": "end_card",
+      "startFrame": 555,
+      "durationFrames": 45,
+      "eyebrow": "SOUL FRAMES STUDIO",
+      "label": "HYBRID v2.0 VERIFIED",
+      "subtitle": "READY FOR EPISODE 1",
+      "ctaText": "EP. 01: FRICTION ZERO",
+      "accentHex": "#00F0FF",
+      "sourceType": "still_zero_gpu"
+    }
+  ],
+  "equations": [
+    {
+      "id": "eq_mu_zero",
+      "startFrame": 52,
+      "endFrame": 128,
+      "title": "STATIC FRICTION",
+      "formula": "μ = 0.00",
+      "subnote": "VERIDIAN ACADEMY TRIAL",
+      "accentHex": "#00F0FF",
+      "anchor": "top_center"
+    },
+    {
+      "id": "eq_voice_a",
+      "startFrame": 261,
+      "endFrame": 398,
+      "title": "[VOICE A · LTX-2.5 NATIVE]",
+      "formula": "AIR DRAG = ∞",
+      "subnote": "NATIVE DIALOGUE + RAIN SFX",
+      "accentHex": "#FFB85C",
+      "anchor": "top_center"
+    },
+    {
+      "id": "eq_voice_b",
+      "startFrame": 412,
+      "endFrame": 546,
+      "title": "[VOICE B · VOICEDNA + LTX SFX]",
+      "formula": "ΔE_th = μ_k · N · d → 3,000°C",
+      "subnote": "LOCKED VOICEDNA + DUCKED AMBIENCE",
+      "accentHex": "#00F0FF",
+      "anchor": "top_center"
+    }
+  ],
+  "starGlints": [
+    {
+      "id": "glint_reaction",
+      "startFrame": 159,
+      "durationFrames": 4,
+      "center": [0.5, 0.45],
+      "accentHex": "#E11D48",
+      "seed": 16684
+    },
+    {
+      "id": "glint_peak_b",
+      "startFrame": 540,
+      "durationFrames": 4,
+      "center": [0.5, 0.46],
+      "accentHex": "#00F0FF",
+      "seed": 16689
+    }
+  ],
+  "impactFlashes": [
+    {
+      "id": "flash_rain_cut",
+      "frame": 163,
+      "durationFrames": 2,
+      "style": "crimson_ink",
+      "accentHex": "#E11D48"
+    }
+  ],
+  "captions": [
+    {"word": "MIDNIGHT", "startFrame": 170, "endFrame": 205, "speaker": "TRANSITION", "accentHex": "#00F0FF"},
+    {"word": "RAIN.", "startFrame": 205, "endFrame": 246, "speaker": "TRANSITION", "accentHex": "#E11D48", "emphasis": true},
+    {"word": "Smart.", "startFrame": 265, "endFrame": 292, "speaker": "SOREN · A", "accentHex": "#FFB85C"},
+    {"word": "No", "startFrame": 292, "endFrame": 310, "speaker": "SOREN · A", "accentHex": "#FFB85C"},
+    {"word": "ground.", "startFrame": 310, "endFrame": 336, "speaker": "SOREN · A", "accentHex": "#FFB85C", "emphasis": true},
+    {"word": "You", "startFrame": 336, "endFrame": 354, "speaker": "SOREN · A", "accentHex": "#FFB85C"},
+    {"word": "forgot", "startFrame": 354, "endFrame": 372, "speaker": "SOREN · A", "accentHex": "#FFB85C"},
+    {"word": "the", "startFrame": 372, "endFrame": 384, "speaker": "SOREN · A", "accentHex": "#FFB85C"},
+    {"word": "air.", "startFrame": 384, "endFrame": 401, "speaker": "SOREN · A", "accentHex": "#FFB85C", "emphasis": true},
+    {"word": "Smart.", "startFrame": 418, "endFrame": 444, "speaker": "SOREN · B", "accentHex": "#00F0FF"},
+    {"word": "No", "startFrame": 444, "endFrame": 462, "speaker": "SOREN · B", "accentHex": "#00F0FF"},
+    {"word": "ground.", "startFrame": 462, "endFrame": 486, "speaker": "SOREN · B", "accentHex": "#00F0FF", "emphasis": true},
+    {"word": "You", "startFrame": 486, "endFrame": 504, "speaker": "SOREN · B", "accentHex": "#00F0FF"},
+    {"word": "forgot", "startFrame": 504, "endFrame": 522, "speaker": "SOREN · B", "accentHex": "#00F0FF"},
+    {"word": "the", "startFrame": 522, "endFrame": 534, "speaker": "SOREN · B", "accentHex": "#00F0FF"},
+    {"word": "air.", "startFrame": 534, "endFrame": 551, "speaker": "SOREN · B", "accentHex": "#00F0FF", "emphasis": true}
+  ],
+  "audio": {
+    "silenceDrops": [
+      {
+        "id": "sd_pre_voice_b",
+        "startSec": 13.5,
+        "durationSec": 0.22,
+        "reason": "0.22s hard silence drop before Voice B showcase"
+      }
+    ],
+    "beatMarkersSec": [0.0, 1.5, 4.5, 5.5, 8.5, 13.5, 18.0, 18.5]
+  }
+}

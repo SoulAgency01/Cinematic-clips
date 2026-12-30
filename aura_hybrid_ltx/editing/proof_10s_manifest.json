@@ -1,0 +1,97 @@
+{
+  "projectId": "hybrid_ltx25_proof_10s",
+  "episodeTitle": "Friction Zero — 10s LTX-2.5 16689 Voice A/B Proof",
+  "targetMode": "smoke_test",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 300,
+  "letterboxAmount": 0.14,
+  "slots": [
+    {
+      "id": "proof_01_voice_a",
+      "kind": "ltx_clip",
+      "startFrame": 0,
+      "durationFrames": 150,
+      "src": "hybrid_ltx/clips/shot_01_16689_ltx_native.mp4",
+      "label": "VOICE A · LTX-2.5 NATIVE",
+      "subtitle": "LTX-2.5 Native Audio + Rain SFX",
+      "accentHex": "#FFB85C",
+      "zoomPunch": 0.04,
+      "assetReady": false
+    },
+    {
+      "id": "proof_02_voice_b",
+      "kind": "ltx_clip",
+      "startFrame": 150,
+      "durationFrames": 150,
+      "src": "hybrid_ltx/clips/shot_02_16689_voicedna_lipsync.mp4",
+      "label": "VOICE B · VOICEDNA + LTX SFX",
+      "subtitle": "VoiceDNA Lip-Sync + Remuxed 48kHz WAV",
+      "accentHex": "#00F0FF",
+      "zoomPunch": 0.06,
+      "assetReady": false
+    }
+  ],
+  "equations": [
+    {
+      "id": "eq_voice_a",
+      "startFrame": 4,
+      "endFrame": 144,
+      "title": "VOICE A · LTX-2.5 NATIVE",
+      "formula": "AIR DRAG = ∞",
+      "subnote": "NATIVE AUDIO + RAIN SFX",
+      "accentHex": "#FFB85C",
+      "anchor": "top_center"
+    },
+    {
+      "id": "eq_voice_b",
+      "startFrame": 156,
+      "endFrame": 294,
+      "title": "VOICE B · VOICEDNA + LTX SFX",
+      "formula": "ΔE_th = μ_k · N · d → 3,000°C",
+      "subnote": "FROZEN AUDIO LIP-SYNC",
+      "accentHex": "#00F0FF",
+      "anchor": "top_center"
+    }
+  ],
+  "starGlints": [
+    {
+      "id": "glint_peak_b",
+      "startFrame": 284,
+      "durationFrames": 4,
+      "center": [0.5, 0.46],
+      "accentHex": "#00F0FF",
+      "seed": 16689
+    }
+  ],
+  "impactFlashes": [
+    {
+      "id": "flash_peak_b",
+      "frame": 288,
+      "durationFrames": 2,
+      "style": "crimson_ink",
+      "accentHex": "#E11D48"
+    }
+  ],
+  "captions": [
+    {"word": "Smart.", "startFrame": 8, "endFrame": 34, "speaker": "SOREN · A", "accentHex": "#FFB85C"},
+    {"word": "No", "startFrame": 34, "endFrame": 52, "speaker": "SOREN · A", "accentHex": "#FFB85C"},
+    {"word": "ground...", "startFrame": 52, "endFrame": 80, "speaker": "SOREN · A", "accentHex": "#FFB85C", "emphasis": true},
+    {"word": "You", "startFrame": 80, "endFrame": 98, "speaker": "SOREN · A", "accentHex": "#FFB85C"},
+    {"word": "forgot", "startFrame": 98, "endFrame": 116, "speaker": "SOREN · A", "accentHex": "#FFB85C"},
+    {"word": "the", "startFrame": 116, "endFrame": 128, "speaker": "SOREN · A", "accentHex": "#FFB85C"},
+    {"word": "air.", "startFrame": 128, "endFrame": 146, "speaker": "SOREN · A", "accentHex": "#FFB85C", "emphasis": true},
+    {"word": "Smart.", "startFrame": 158, "endFrame": 184, "speaker": "SOREN · B", "accentHex": "#00F0FF"},
+    {"word": "No", "startFrame": 184, "endFrame": 202, "speaker": "SOREN · B", "accentHex": "#00F0FF"},
+    {"word": "ground...", "startFrame": 202, "endFrame": 230, "speaker": "SOREN · B", "accentHex": "#00F0FF", "emphasis": true},
+    {"word": "You", "startFrame": 230, "endFrame": 248, "speaker": "SOREN · B", "accentHex": "#00F0FF"},
+    {"word": "forgot", "startFrame": 248, "endFrame": 266, "speaker": "SOREN · B", "accentHex": "#00F0FF"},
+    {"word": "the", "startFrame": 266, "endFrame": 278, "speaker": "SOREN · B", "accentHex": "#00F0FF"},
+    {"word": "air.", "startFrame": 278, "endFrame": 296, "speaker": "SOREN · B", "accentHex": "#00F0FF", "emphasis": true}
+  ],
+  "audio": {
+    "silenceDrops": [],
+    "beatMarkersSec": [0.0, 5.0, 9.47]
+  }
+}

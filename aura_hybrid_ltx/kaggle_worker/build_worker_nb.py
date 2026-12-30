@@ -31,10 +31,11 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 manifest_hits = list(INPUT_ROOT.rglob("shot_manifest.json"))
 if not manifest_hits:
     print("EARLY_EXIT: No shot_manifest.json found under /kaggle/input. Zero GPU weights downloaded.")
-    (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "skipped_no_manifest", "clips": []}, indent=2))
+    (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "skipped_no_manifest", "clips": [], "errors": []}, indent=2))
     raise SystemExit(0)
 
 MANIFEST = json.loads(manifest_hits[0].read_text(encoding="utf-8"))
+BLOCKED_KEYFRAMES = {"16687.png", "16688.png"}
 
 def find_input(name: str):
     if not name:
@@ -42,20 +43,36 @@ def find_input(name: str):
     hits = list(INPUT_ROOT.rglob(name))
     return hits[0] if hits else None
 
+def resolve_voice_pair(wav_name: str):
+    """Accept either 48kHz base ('foo.wav') or 24kHz mono ('foo_24k_mono.wav')."""
+    if wav_name.endswith("_24k_mono.wav"):
+        name_24 = wav_name
+        name_48 = wav_name.replace("_24k_mono.wav", ".wav")
+    else:
+        name_48 = wav_name
+        stem = wav_name[:-4] if wav_name.lower().endswith(".wav") else wav_name
+        name_24 = f"{stem}_24k_mono.wav"
+    wav_24 = find_input(name_24) or find_input(name_48)
+    wav_48 = find_input(name_48) or wav_24
+    return wav_24, wav_48
+
 ENABLED_SHOTS = []
 for s in MANIFEST.get("shots", []):
     if not s.get("enabled", False):
         continue
-    kf = find_input(s.get("keyframeFile", ""))
+    kf_name = s.get("keyframeFile", "")
+    if Path(kf_name).name in BLOCKED_KEYFRAMES:
+        print(f"BLOCKED_DRIFTED_KEYFRAME {s.get('shotId')}: {kf_name} is hard-blocked!")
+        continue
+    kf = find_input(kf_name)
     if not kf:
-        print(f"SKIP {s.get('shotId')}: keyframe missing ({s.get('keyframeFile')})")
+        print(f"SKIP {s.get('shotId')}: keyframe missing ({kf_name})")
         continue
     s["_kf_path"] = kf
     if s.get("audioMode") == "voicedna_frozen_audio" and s.get("voiceWavFile"):
-        wav_24 = find_input(s["voiceWavFile"])
-        wav_48 = find_input(s["voiceWavFile"].replace("_24k_mono.wav", ".wav")) or wav_24
-        if not wav_24:
-            print(f"SKIP {s.get('shotId')}: VoiceDNA WAV missing ({s['voiceWavFile']})")
+        wav_24, wav_48 = resolve_voice_pair(s["voiceWavFile"])
+        if not wav_24 or not wav_48:
+            print(f"SKIP {s.get('shotId')}: VoiceDNA WAV pair missing ({s['voiceWavFile']})")
             continue
         s["_wav_24"] = wav_24
         s["_wav_48"] = wav_48
@@ -63,7 +80,7 @@ for s in MANIFEST.get("shots", []):
 
 if not ENABLED_SHOTS:
     print("EARLY_EXIT: 0 enabled shots with valid keyframes. Exiting in <5s to protect weekly GPU quota.")
-    (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "skipped_zero_enabled_shots", "clips": []}, indent=2))
+    (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "skipped_zero_enabled_shots", "clips": [], "errors": []}, indent=2))
     raise SystemExit(0)
 
 HF_TOKEN = None
@@ -82,7 +99,7 @@ if not HF_TOKEN:
 print("HF_TOKEN_PRESENT=", 1 if (HF_TOKEN and len(HF_TOKEN) > 8) else 0)
 if not HF_TOKEN:
     print("AUTH_FAST_FAIL=1 (Toggle HF_TOKEN ON in Kaggle UI -> Add-ons -> Secrets -> Save & Run All)")
-    (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "auth_fast_fail_missing_token", "clips": []}, indent=2))
+    (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "auth_fast_fail_missing_token", "clips": [], "errors": []}, indent=2))
     raise SystemExit(0)
 
 # Export explicitly to both env vars & verify Lightricks/LTX-2.5 access in <5s BEFORE ComfyUI install
@@ -106,19 +123,19 @@ except ImportError:
             _hf_auth_ok = (resp.status == 200)
     except urllib.error.HTTPError as he:
         print(f"AUTH_FAST_FAIL=1 HTTP={he.code} (Toggle HF_TOKEN ON in Kaggle UI -> Add-ons -> Secrets -> Save & Run All)")
-        (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": f"auth_fast_fail_http_{he.code}", "clips": []}, indent=2))
+        (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": f"auth_fast_fail_http_{he.code}", "clips": [], "errors": []}, indent=2))
         raise SystemExit(0)
 except Exception as auth_exc:
     emsg = str(auth_exc)
     if "401" in emsg or "403" in emsg or "gated" in emsg.lower():
         print("AUTH_FAST_FAIL=1 (Toggle HF_TOKEN ON in Kaggle UI -> Add-ons -> Secrets -> Save & Run All)")
-        (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "auth_fast_fail_gated", "clips": []}, indent=2))
+        (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "auth_fast_fail_gated", "clips": [], "errors": []}, indent=2))
         raise SystemExit(0)
     raise
 
 if not _hf_auth_ok:
     print("AUTH_FAST_FAIL=1 (Toggle HF_TOKEN ON in Kaggle UI -> Add-ons -> Secrets -> Save & Run All)")
-    (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "auth_fast_fail_unknown", "clips": []}, indent=2))
+    (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "auth_fast_fail_unknown", "clips": [], "errors": []}, indent=2))
     raise SystemExit(0)
 
 print("HF_GATE_OK=1")
@@ -190,7 +207,7 @@ DIFF_MODEL = smart_download(
     prefer_order=("fp8", "int8", "nvfp4", "bf16"),
 )
 
-# Official ComfyUI Gemma 4 12B LTX-2.5 text encoder WITH embedded tokenizer_json!
+# Official ComfyUI Gemma 4 12B LTX-2.5 text encoder WITH embedded tokenizer_json
 TEXT_ENC = smart_download(
     ["Lightricks/LTX-2.5", "DeepBeepMeep/LTX-2"],
     lambda f: f.endswith(".safetensors") and "gemma" in f.lower() and ("ltx" in f.lower() or "proj" in f.lower()) and any(k in f.lower() for k in ("comfy", "with-proj", "int8", "fp8", "bf16")),
@@ -245,7 +262,7 @@ subprocess.run(["df", "-h", "/tmp"], check=False)
 print("WEIGHTS_READY")
 '''
 
-CELL_4 = '''# Cell 4: Manifest-Driven 2-Stage Spatial Upscale Render Loop + All 3 Audio Modes + Metrics
+CELL_4 = '''# Cell 4: Self-Healing v2.0 AV Render Loop (ConcatAV + SaveImage PNG->FFmpeg + Strict CUDA OOM + Checkpointing)
 import requests
 
 comfy_log = open(SCRATCH / "comfyui.log", "w")
@@ -268,10 +285,77 @@ else:
     raise RuntimeError("ComfyUI server failed to boot within 180s.")
 
 obj_info = requests.get(f"{BASE_URL}/object_info", timeout=15).json()
-has_audio_ref = all(k in obj_info for k in ("LTXVSetAudioRefTokens", "VAELoader", "LTXVAudioVAEEncode", "LoadAudio"))
-has_av_sep = "LTXVSeparateAVLatent" in obj_info and "LTXVAudioVAEDecode" in obj_info and "VAELoader" in obj_info
-has_spatial_up = all(k in obj_info for k in ("LTXVLatentUpsampler", "LatentUpscaleModelLoader"))
-print("NODE_CHECK", {"has_audio_ref": has_audio_ref, "has_av_sep": has_av_sep, "has_spatial_up": has_spatial_up})
+
+def node_input_keys(node_name: str):
+    spec = obj_info.get(node_name, {}).get("input", {})
+    req = spec.get("required", {}) or {}
+    opt = spec.get("optional", {}) or {}
+    return {**req, **opt}
+
+def write_metrics(metrics_obj):
+    clips = metrics_obj.get("clips", [])
+    done_clips = [c for c in clips if not c.get("skippedResume")]
+    if done_clips:
+        avg_m = sum(c["minutes"] for c in done_clips) / len(done_clips)
+        metrics_obj["avgMinutesPerClip"] = round(avg_m, 2)
+        metrics_obj["projectedClipsPer30hWeek"] = int((30 * 60) / max(0.5, avg_m))
+    else:
+        metrics_obj["avgMinutesPerClip"] = 0.0
+        metrics_obj["projectedClipsPer30hWeek"] = 0
+    (OUT_DIR / "run_metrics.json").write_text(json.dumps(metrics_obj, indent=2), encoding="utf-8")
+
+# Fast-fail runtime /object_info node-schema verification (<10s BEFORE queuing any clip!)
+REQUIRED_NODE_SCHEMAS = {
+    "LTXVImgToVideo": ("positive", "negative", "vae", "image", "width", "height", "length", "batch_size", "strength"),
+    "LTXVEmptyLatentAudio": ("frames_number", "frame_rate", "batch_size", "audio_vae"),
+    "LTXVConcatAVLatent": ("video_latent", "audio_latent"),
+    "LTXVSeparateAVLatent": ("av_latent",),
+    "LTXVAudioVAEDecode": ("samples", "audio_vae"),
+    "LTXVSetAudioRefTokens": ("positive", "negative", "audio_latent"),
+    "LTXVAudioVAEEncode": ("audio", "audio_vae"),
+    "LoadAudio": ("audio",),
+    "VAELoader": ("vae_name",),
+    "LTXVLatentUpsampler": ("samples", "upscale_model", "vae"),
+    "LatentUpscaleModelLoader": ("model_name",),
+    "SaveImage": ("images", "filename_prefix"),
+    "SaveAudio": ("audio", "filename_prefix"),
+}
+
+schema_errors = []
+for nname, req_keys in REQUIRED_NODE_SCHEMAS.items():
+    if nname not in obj_info:
+        schema_errors.append(f"MISSING_NODE {nname}")
+        continue
+    actual = node_input_keys(nname)
+    missing_k = [k for k in req_keys if k not in actual]
+    if missing_k:
+        schema_errors.append(f"SCHEMA_MISMATCH {nname} missing={missing_k} actual_keys={sorted(actual.keys())}")
+
+if schema_errors:
+    print("NODE_SCHEMA_FAST_FAIL=1")
+    for se in schema_errors:
+        print(" ", se)
+    write_metrics({"status": "node_schema_mismatch", "schemaErrors": schema_errors, "clips": [], "errors": []})
+    comfy_proc.terminate()
+    comfy_log.close()
+    raise RuntimeError(f"NODE_SCHEMA_MISMATCH: {schema_errors}")
+
+def frame_rate_value(fps_int: int):
+    fr_spec = node_input_keys("LTXVEmptyLatentAudio").get("frame_rate", [])
+    if fr_spec and isinstance(fr_spec[0], str) and fr_spec[0].upper() == "FLOAT":
+        return float(fps_int)
+    return int(fps_int)
+
+has_audio_ref = True
+has_av_sep = True
+has_spatial_up = True
+print("NODE_SCHEMA_OK=1", {
+    "has_audio_ref": has_audio_ref,
+    "has_av_sep": has_av_sep,
+    "has_spatial_up": has_spatial_up,
+    "save_node": "SaveImage",
+    "frame_rate_type": type(frame_rate_value(24)).__name__,
+})
 
 def parse_res(res_str: str):
     w, h = res_str.lower().split("x")
@@ -286,8 +370,61 @@ def get_peak_vram_mb() -> int:
     except Exception:
         return 0
 
-def build_workflow(shot, w1, h1):
+def is_cuda_oom(err_text: str) -> bool:
+    el = (err_text or "").lower()
+    return any(tok in el for tok in (
+        "outofmemoryerror",
+        "cuda out of memory",
+        "cuda error: out of memory",
+        "cublas_status_alloc_failed",
+        "cudnn_status_alloc_failed",
+        "allocation on device",
+    ))
+
+def classify_routing_hint(err_text: str) -> str:
+    if is_cuda_oom(err_text):
+        return "cuda_oom"
+    el = (err_text or "").lower()
+    if any(tok in el for tok in ("indexerror", "keyerror", "typeerror", "attributeerror", "schema", "ffmpeg", "exit status", "file not found", "missing output", "too few png", "no native audio", "rejected")):
+        return "code_bug"
+    return "visual_rescue_flow_kling"
+
+def probe_clip(mp4_path: Path, expected_dur: float, require_audio: bool = True):
+    if not mp4_path.exists():
+        return False, "missing_file", {}
+    sz = mp4_path.stat().st_size
+    if sz <= 50 * 1024:
+        return False, f"file_too_small({sz}B)", {}
+    pr = subprocess.run([
+        "ffprobe", "-v", "error", "-print_format", "json",
+        "-show_streams", "-show_format", str(mp4_path),
+    ], capture_output=True, text=True)
+    if pr.returncode != 0:
+        return False, f"ffprobe_failed({pr.stderr.strip()[:120]})", {}
+    data = json.loads(pr.stdout or "{}")
+    streams = data.get("streams", [])
+    v_streams = [s for s in streams if s.get("codec_type") == "video"]
+    a_streams = [s for s in streams if s.get("codec_type") == "audio"]
+    if not v_streams or v_streams[0].get("codec_name") != "h264":
+        return False, "missing_or_non_h264_video", {}
+    if require_audio and not a_streams:
+        return False, "missing_audio_stream", {}
+    dur = float(data.get("format", {}).get("duration", 0.0) or 0.0)
+    if abs(dur - expected_dur) > 0.4:
+        return False, f"duration_mismatch(got={dur:.2f}s,exp={expected_dur:.2f}s)", {}
+    meta = {
+        "codec": v_streams[0].get("codec_name"),
+        "width": v_streams[0].get("width"),
+        "height": v_streams[0].get("height"),
+        "durationSec": round(dur, 2),
+        "audioCodec": a_streams[0].get("codec_name") if a_streams else None,
+        "audioSampleRate": int(a_streams[0].get("sample_rate", 0)) if a_streams else 0,
+    }
+    return True, "ok", meta
+
+def build_workflow(shot, w1, h1, png_prefix, aud_prefix):
     frames = int(shot.get("numFrames", 121))
+    fps_int = int(shot.get("fps", 24))
     assert frames % 8 == 1, f"numFrames must satisfy % 8 == 1, got {frames}"
     mode = shot.get("audioMode", "ltx_native_sfx")
     seed = int(shot.get("seed", 42))
@@ -300,97 +437,236 @@ def build_workflow(shot, w1, h1):
         "5": {"class_type": "CLIPTextEncode", "inputs": {"text": shot["prompt"], "clip": ["2", 0]}},
         "6": {"class_type": "CLIPTextEncode", "inputs": {"text": shot.get("negativePrompt", "blurry, warped, watermark"), "clip": ["2", 0]}},
         "7": {"class_type": "LTXVImgToVideo", "inputs": {"positive": ["5", 0], "negative": ["6", 0], "vae": ["3", 0], "image": ["4", 0], "width": w1, "height": h1, "length": frames, "batch_size": 1, "strength": 0.92}},
-        "8": {"class_type": "KSampler", "inputs": {"model": ["1", 0], "positive": ["7", 0], "negative": ["7", 1], "latent_image": ["7", 2], "seed": seed, "steps": 8, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}},
+        # Bug A Fix: always load Audio VAE, build empty matching audio latent, and concat into joint AV latent
+        "20": {"class_type": "VAELoader", "inputs": {"vae_name": AUDIO_VAE.name}},
+        "24": {"class_type": "LTXVEmptyLatentAudio", "inputs": {"frames_number": frames, "frame_rate": frame_rate_value(fps_int), "batch_size": 1, "audio_vae": ["20", 0]}},
+        "25": {"class_type": "LTXVConcatAVLatent", "inputs": {"video_latent": ["7", 2], "audio_latent": ["24", 0]}},
     }
     pos_ref, neg_ref = ["7", 0], ["7", 1]
-    stage1_latent = ["8", 0]
 
     if mode == "voicedna_frozen_audio" and has_audio_ref and "_wav_24" in shot:
-        wf["20"] = {"class_type": "VAELoader", "inputs": {"vae_name": AUDIO_VAE.name}}
         wf["21"] = {"class_type": "LoadAudio", "inputs": {"audio": shot["_wav_24"].name}}
         wf["22"] = {"class_type": "LTXVAudioVAEEncode", "inputs": {"audio": ["21", 0], "audio_vae": ["20", 0]}}
         wf["23"] = {"class_type": "LTXVSetAudioRefTokens", "inputs": {"positive": pos_ref, "negative": neg_ref, "audio_latent": ["22", 0]}}
         pos_ref, neg_ref = ["23", 0], ["23", 1]
-        wf["8"]["inputs"]["positive"] = pos_ref
-        wf["8"]["inputs"]["negative"] = neg_ref
+
+    # Stage 1 joint AV sampling
+    wf["8"] = {"class_type": "KSampler", "inputs": {"model": ["1", 0], "positive": pos_ref, "negative": neg_ref, "latent_image": ["25", 0], "seed": seed, "steps": 8, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}}
+    # Separate Stage 1 AV latent so LTXVLatentUpsampler ONLY receives the 5D video latent
+    wf["26"] = {"class_type": "LTXVSeparateAVLatent", "inputs": {"av_latent": ["8", 0]}}
 
     if has_spatial_up:
         wf["10"] = {"class_type": "LatentUpscaleModelLoader", "inputs": {"model_name": SPATIAL_UP.name}}
-        wf["11"] = {"class_type": "LTXVLatentUpsampler", "inputs": {"samples": stage1_latent, "upscale_model": ["10", 0], "vae": ["3", 0]}}
-        wf["12"] = {"class_type": "KSampler", "inputs": {"model": ["1", 0], "positive": pos_ref, "negative": neg_ref, "latent_image": ["11", 0], "seed": seed + 1, "steps": 4, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 0.42}}
-        final_latent = ["12", 0]
+        wf["11"] = {"class_type": "LTXVLatentUpsampler", "inputs": {"samples": ["26", 0], "upscale_model": ["10", 0], "vae": ["3", 0]}}
+        wf["27"] = {"class_type": "LTXVConcatAVLatent", "inputs": {"video_latent": ["11", 0], "audio_latent": ["26", 1]}}
+        wf["12"] = {"class_type": "KSampler", "inputs": {"model": ["1", 0], "positive": pos_ref, "negative": neg_ref, "latent_image": ["27", 0], "seed": seed + 1, "steps": 4, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 0.42}}
+        wf["30"] = {"class_type": "LTXVSeparateAVLatent", "inputs": {"av_latent": ["12", 0]}}
+        final_vid, final_aud = ["30", 0], ["30", 1]
     else:
-        final_latent = stage1_latent
+        final_vid, final_aud = ["26", 0], ["26", 1]
 
-    wf["13"] = {"class_type": "VAEDecode", "inputs": {"samples": final_latent, "vae": ["3", 0]}}
-    # Decode genuine LTX-2.5 native audio stream when available
-    if mode in ("ltx_native_dialogue", "ltx_native_sfx") and has_av_sep and "SaveAudio" in obj_info:
-        wf["30"] = {"class_type": "LTXVSeparateAVLatent", "inputs": {"av_latent": final_latent}}
-        wf["13"]["inputs"]["samples"] = ["30", 0]
-        if "20" not in wf:
-            wf["20"] = {"class_type": "VAELoader", "inputs": {"vae_name": AUDIO_VAE.name}}
-        wf["31"] = {"class_type": "LTXVAudioVAEDecode", "inputs": {"samples": ["30", 1], "audio_vae": ["20", 0]}}
-        wf["32"] = {"class_type": "SaveAudio", "inputs": {"audio": ["31", 0], "filename_prefix": f"{shot['shotId']}_audio"}}
-    wf["14"] = {"class_type": "SaveAnimatedWEBP", "inputs": {"images": ["13", 0], "filename_prefix": shot["shotId"], "fps": float(shot.get("fps", 24)), "lossless": False, "quality": 92, "method": "default"}}
+    # Bug B Fix: decode video to lossless PNG sequence via SaveImage (NEVER SaveAnimatedWEBP)
+    wf["13"] = {"class_type": "VAEDecode", "inputs": {"samples": final_vid, "vae": ["3", 0]}}
+    wf["14"] = {"class_type": "SaveImage", "inputs": {"images": ["13", 0], "filename_prefix": png_prefix}}
+    wf["31"] = {"class_type": "LTXVAudioVAEDecode", "inputs": {"samples": final_aud, "audio_vae": ["20", 0]}}
+    wf["32"] = {"class_type": "SaveAudio", "inputs": {"audio": ["31", 0], "filename_prefix": aud_prefix}}
     return wf
+
+def cleanup_shot_tmp(png_hits, aud_hits, seq_dir: Path):
+    for p in list(png_hits) + list(aud_hits):
+        try:
+            Path(p).unlink(missing_ok=True)
+        except Exception:
+            pass
+    if seq_dir.exists():
+        shutil.rmtree(seq_dir, ignore_errors=True)
 
 def render_shot(shot, w1, h1):
     t0 = time.time()
-    wf = build_workflow(shot, w1, h1)
-    resp = requests.post(f"{BASE_URL}/prompt", json={"prompt": wf}, timeout=30).json()
-    if "error" in resp or "prompt_id" not in resp:
-        raise RuntimeError(f"Rejected {shot['shotId']}: {resp}")
-    pid = resp["prompt_id"]
-    while True:
-        hist = requests.get(f"{BASE_URL}/history/{pid}", timeout=15).json()
-        if pid in hist:
-            st = hist[pid].get("status", {})
-            if st.get("status_str") == "error":
-                raise RuntimeError(f"Error {shot['shotId']}: {st}")
-            break
-        time.sleep(5)
-    mins = (time.time() - t0) / 60.0
-    hits = sorted((COMFY_DIR / "output").glob(f"{shot['shotId']}*"))
-    if not hits:
-        raise FileNotFoundError(f"Missing output for {shot['shotId']}")
-    dst_mp4 = OUT_DIR / f"{shot['shotId']}.mp4"
-    tmp_v = OUT_DIR / f"_{shot['shotId']}_v.mp4"
+    shot_id = shot["shotId"]
+    num_frames = int(shot.get("numFrames", 121))
     fps = int(shot.get("fps", 24))
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(hits[-1]), "-r", str(fps), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", str(tmp_v)], check=True)
-    if shot.get("audioMode") == "voicedna_frozen_audio" and "_wav_48" in shot:
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp_v), "-i", str(shot["_wav_48"]), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(dst_mp4)], check=True)
-        tmp_v.unlink(missing_ok=True)
-    else:
-        aud_hits = sorted((COMFY_DIR / "output").glob(f"{shot['shotId']}_audio*"))
-        if aud_hits:
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp_v), "-i", str(aud_hits[-1]), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(dst_mp4)], check=True)
+    expected_dur = num_frames / float(fps)
+    png_prefix = f"{shot_id}_{w1}x{h1}_f"
+    aud_prefix = f"{shot_id}_{w1}x{h1}_audio"
+    seq_dir = SCRATCH / f"seq_{shot_id}_{w1}x{h1}"
+    comfy_out = COMFY_DIR / "output"
+
+    # Remove stale files sharing prefix (e.g. if re-run)
+    for old in list(comfy_out.glob(f"{png_prefix}*.png")) + list(comfy_out.glob(f"{aud_prefix}*")):
+        old.unlink(missing_ok=True)
+    if seq_dir.exists():
+        shutil.rmtree(seq_dir, ignore_errors=True)
+
+    png_hits, aud_hits = [], []
+    tmp_v = OUT_DIR / f"_{shot_id}_v.mp4"
+    dst_mp4 = OUT_DIR / f"{shot_id}.mp4"
+    try:
+        wf = build_workflow(shot, w1, h1, png_prefix, aud_prefix)
+        resp = requests.post(f"{BASE_URL}/prompt", json={"prompt": wf}, timeout=30).json()
+        if "error" in resp or "prompt_id" not in resp:
+            raise RuntimeError(f"Rejected {shot_id}: {resp}")
+        pid = resp["prompt_id"]
+        while True:
+            hist = requests.get(f"{BASE_URL}/history/{pid}", timeout=15).json()
+            if pid in hist:
+                st = hist[pid].get("status", {})
+                if st.get("status_str") == "error":
+                    raise RuntimeError(f"Error {shot_id}: {st}")
+                break
+            time.sleep(5)
+        mins = (time.time() - t0) / 60.0
+
+        png_hits = sorted(comfy_out.glob(f"{png_prefix}*.png"))
+        aud_hits = sorted(comfy_out.glob(f"{aud_prefix}*"))
+        if len(png_hits) < num_frames:
+            raise RuntimeError(f"Too few PNG frames for {shot_id}: got {len(png_hits)}, expected >= {num_frames}")
+
+        # Symlink sequentially so FFmpeg never depends on ComfyUI padding or glob support
+        seq_dir.mkdir(parents=True, exist_ok=True)
+        for idx, p in enumerate(png_hits):
+            os.symlink(p.resolve(), seq_dir / f"{idx:05d}.png")
+
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error",
+            "-framerate", str(fps),
+            "-i", str(seq_dir / "%05d.png"),
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
+            "-movflags", "+faststart",
+            str(tmp_v),
+        ], check=True)
+
+        mode = shot.get("audioMode", "ltx_native_sfx")
+        if mode == "voicedna_frozen_audio" and "_wav_48" in shot:
+            if aud_hits:
+                subprocess.run([
+                    "ffmpeg", "-y", "-v", "error",
+                    "-i", str(tmp_v), "-i", str(shot["_wav_48"]), "-i", str(aud_hits[-1]),
+                    "-filter_complex", "[1:a]aresample=48000,aformat=channel_layouts=stereo[v];[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=-16dB[a];[v][a]amix=inputs=2:duration=first:normalize=0[out]",
+                    "-map", "0:v:0", "-map", "[out]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                    "-movflags", "+faststart", "-shortest", str(dst_mp4),
+                ], check=True)
+            else:
+                subprocess.run([
+                    "ffmpeg", "-y", "-v", "error",
+                    "-i", str(tmp_v), "-i", str(shot["_wav_48"]),
+                    "-map", "0:v:0", "-map", "1:a:0",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                    "-movflags", "+faststart", "-shortest", str(dst_mp4),
+                ], check=True)
             tmp_v.unlink(missing_ok=True)
         else:
-            shutil.move(tmp_v, dst_mp4)
-    return {"shotId": shot["shotId"], "audioMode": shot.get("audioMode"), "stage1Res": f"{w1}x{h1}", "stage2Res": f"{w1*2}x{h1*2}", "minutes": round(mins, 2), "peakVramMb": get_peak_vram_mb(), "sizeMb": round(dst_mp4.stat().st_size / (1024**2), 2)}
+            if not aud_hits:
+                raise RuntimeError(f"No native audio output generated for {shot_id} ({aud_prefix})")
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error",
+                "-i", str(tmp_v), "-i", str(aud_hits[-1]),
+                "-map", "0:v:0", "-map", "1:a:0",
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                "-movflags", "+faststart", "-shortest", str(dst_mp4),
+            ], check=True)
+            tmp_v.unlink(missing_ok=True)
 
-metrics = {"status": "ok", "clips": [], "errors": []}
+        ok_probe, probe_msg, probe_meta = probe_clip(dst_mp4, expected_dur, require_audio=True)
+        if not ok_probe:
+            raise RuntimeError(f"CLIP_PROBE_FAIL {shot_id}: {probe_msg}")
+        print(f"CLIP_PROBE_OK=1 shotId={shot_id} dur={probe_meta['durationSec']}s res={probe_meta['width']}x{probe_meta['height']} audio={probe_meta['audioCodec']}@{probe_meta['audioSampleRate']}")
+        return {
+            "shotId": shot_id,
+            "audioMode": mode,
+            "stage1Res": f"{w1}x{h1}",
+            "stage2Res": f"{w1*2}x{h1*2}",
+            "numFrames": num_frames,
+            "minutes": round(mins, 2),
+            "peakVramMb": get_peak_vram_mb(),
+            "sizeMb": round(dst_mp4.stat().st_size / (1024**2), 2),
+            "probeOk": True,
+            "probe": probe_meta,
+            "ambienceDucked": bool(mode == "voicedna_frozen_audio" and aud_hits),
+        }
+    finally:
+        tmp_v.unlink(missing_ok=True)
+        cleanup_shot_tmp(png_hits, aud_hits, seq_dir)
+
+def find_resume_clip(shot_id: str, expected_dur: float):
+    candidates = [OUT_DIR / f"{shot_id}.mp4"] + list(INPUT_ROOT.rglob(f"{shot_id}.mp4"))
+    for cand in candidates:
+        if cand.exists():
+            ok_p, _, meta_p = probe_clip(cand, expected_dur, require_audio=True)
+            if ok_p:
+                return cand, meta_p
+    return None, {}
+
+metrics = {"status": "running", "clips": [], "errors": []}
+write_metrics(metrics)
+
 for shot in ENABLED_SHOTS:
-    w1, h1 = parse_res(shot.get("stage1Res", "544x960"))
+    shot_id = shot["shotId"]
+    expected_dur = int(shot.get("numFrames", 121)) / float(shot.get("fps", 24))
+    if shot.get("skipIfExists", False) or MANIFEST.get("skipIfExists", False):
+        existing_p, existing_meta = find_resume_clip(shot_id, expected_dur)
+        if existing_p is not None:
+            dst_p = OUT_DIR / f"{shot_id}.mp4"
+            if existing_p.resolve() != dst_p.resolve():
+                shutil.copy2(existing_p, dst_p)
+            info = {
+                "shotId": shot_id,
+                "audioMode": shot.get("audioMode"),
+                "skippedResume": True,
+                "minutes": 0.0,
+                "sizeMb": round(dst_p.stat().st_size / (1024**2), 2),
+                "probeOk": True,
+                "probe": existing_meta,
+            }
+            metrics["clips"].append(info)
+            write_metrics(metrics)
+            print("CLIP_RESUME_SKIP", info)
+            continue
+
+    w1, h1 = parse_res(shot.get("stage1Res", "448x800"))
     try:
         info = render_shot(shot, w1, h1)
+        metrics["clips"].append(info)
+        write_metrics(metrics)
+        print("CLIP_DONE", info)
     except Exception as e1:
-        print(f"WARN {shot['shotId']} {w1}x{h1} failed ({e1}); retrying OOM fallback 448x800 -> 896x1600")
-        try:
-            info = render_shot(shot, 448, 800)
-        except Exception as e2:
-            metrics["errors"].append({"shotId": shot["shotId"], "error": str(e2)})
-            continue
-    metrics["clips"].append(info)
-    print("CLIP_DONE", info)
+        err1 = str(e1)
+        # Bug C Fix: strictly CUDA-OOM-only fallback (384x672 -> 768x1344)
+        if is_cuda_oom(err1) and (w1, h1) != (384, 672):
+            print(f"CUDA_OOM_FALLBACK {shot_id} {w1}x{h1} -> 384x672 -> 768x1344")
+            try:
+                info = render_shot(shot, 384, 672)
+                info["oomFallback"] = True
+                metrics["clips"].append(info)
+                write_metrics(metrics)
+                print("CLIP_DONE_OOM_FALLBACK", info)
+            except Exception as e2:
+                err2 = str(e2)
+                metrics["errors"].append({
+                    "shotId": shot_id,
+                    "routingHint": classify_routing_hint(err2),
+                    "oomFallbackAttempted": True,
+                    "error": err2[:1500],
+                })
+                write_metrics(metrics)
+                print(f"CLIP_FAILED {shot_id} routingHint={classify_routing_hint(err2)}: {err2[:300]}")
+        else:
+            rh = classify_routing_hint(err1)
+            metrics["errors"].append({
+                "shotId": shot_id,
+                "routingHint": rh,
+                "oomFallbackAttempted": False,
+                "error": err1[:1500],
+            })
+            write_metrics(metrics)
+            print(f"CLIP_FAILED_NO_FALLBACK {shot_id} routingHint={rh}: {err1[:300]}")
 
 comfy_proc.terminate()
 comfy_log.close()
 
-avg_m = sum(c["minutes"] for c in metrics["clips"]) / max(1, len(metrics["clips"]))
-metrics["avgMinutesPer5sClip"] = round(avg_m, 2)
-metrics["projectedClipsPer30hWeek"] = int((30 * 60) / max(0.5, avg_m)) if metrics["clips"] else 0
-(OUT_DIR / "run_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+metrics["status"] = "ok" if not metrics["errors"] else ("partial_ok" if metrics["clips"] else "failed")
+write_metrics(metrics)
 print("RUN_METRICS_WRITTEN", json.dumps(metrics, indent=2))
 '''
 
@@ -402,7 +678,7 @@ nb = {
         "language_info": {"name": "python", "version": "3.10"},
     },
     "cells": [
-        md("# Aura Hybrid LTX-2.5 Cloud Worker (Setup-Ready Template)\nManifest-driven Dual-T4 pipeline: `/tmp/ltx2.5` weights only, 2× Latent Spatial Upscaler ON (Temporal OFF), 3 audio modes (`ltx_native_sfx`, `ltx_native_dialogue`, `voicedna_frozen_audio`). Exits cleanly in `<5s` if zero shots are enabled."),
+        md("# Aura Hybrid LTX-2.5 Cloud Worker v2.0 (Self-Healing Dual-T4 Factory)\nFixes all 3 Version #5 bugs: `LTXVEmptyLatentAudio`+`LTXVConcatAVLatent` (+ `<10s` `/object_info` schema fast-fail), `SaveImage` lossless PNG sequence -> FFmpeg H.264 encode (zero animated WebP), and strict CUDA-OOM-only fallback (`448x800 -> 896x1600` default, `384x672 -> 768x1344` on OOM only). Includes per-clip `ffprobe` health check, incremental `run_metrics.json`, resume-skip, and `routingHint` classification."),
         code(CELL_1),
         code(CELL_2),
         code(CELL_3),

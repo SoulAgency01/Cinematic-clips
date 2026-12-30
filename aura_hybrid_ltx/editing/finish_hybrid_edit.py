@@ -85,6 +85,55 @@ def resolve_audio_path(src: str) -> Path:
     return ROOT / "public" / src
 
 
+def normalize_rescue_slots(manifest: dict[str, Any], work_dir: Path, log_file: Path) -> int:
+    """Normalize Flow/Kling rescue MP4s to 1080x1920 @ 30fps yuv420p, optional crop & voice strip."""
+    norm_dir = work_dir / "rescue_norm"
+    count = 0
+    for slot in manifest.get("slots") or []:
+        stype = slot.get("sourceType")
+        if stype not in ("rescue_flow", "rescue_kling"):
+            continue
+        if not slot.get("assetReady") or not slot.get("src"):
+            continue
+        src_p = resolve_audio_path(slot["src"])
+        if not src_p.exists():
+            continue
+        norm_dir.mkdir(parents=True, exist_ok=True)
+        out_p = norm_dir / f"{slot['id']}_norm.mp4"
+        crop_pct = float(slot.get("cropWatermarkPct") or 0.0)
+        vf_parts: list[str] = []
+        if 0.0 < crop_pct <= 15.0:
+            keep = max(0.75, 1.0 - crop_pct / 100.0)
+            vf_parts.append(f"crop=iw*{keep:.4f}:ih*{keep:.4f}")
+        vf_parts += [
+            "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos",
+            "crop=1080:1920",
+            "fps=30",
+            "eq=contrast=1.02:saturation=1.03",
+            "format=yuv420p",
+        ]
+        # Default muteSourceVoice=True on rescue clips so external AI voices never break VoiceDNA
+        mute_voice = True if slot.get("muteSourceVoice") is None else bool(slot.get("muteSourceVoice"))
+        cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(src_p), "-vf", ",".join(vf_parts)]
+        cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+        if mute_voice:
+            cmd += ["-an"]
+            slot["muted"] = True
+        else:
+            cmd += ["-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2"]
+        cmd.append(str(out_p))
+        run_logged(cmd, log_file)
+        # Stage normalized copy inside public/hybrid_ltx/rescue_norm/ so Remotion staticFile() serves it
+        pub_rel = f"hybrid_ltx/rescue_norm/{out_p.name}"
+        pub_dst = ROOT / "public" / pub_rel
+        pub_dst.parent.mkdir(parents=True, exist_ok=True)
+        pub_dst.write_bytes(out_p.read_bytes())
+        slot["src"] = pub_rel
+        count += 1
+        print(f"[RESCUE_NORM] {slot['id']} ({stype}) crop={crop_pct:.1f}% muteVoice={mute_voice} -> {pub_rel}")
+    return count
+
+
 def enforce_literal_silence_pcm(wav_path: Path, drops: list[dict[str, Any]]) -> None:
     """Zero exact PCM samples across every silenceDrop window (zero filter latency -> peak 0.000000)."""
     if not drops:
@@ -386,6 +435,7 @@ def main() -> None:
     ap.add_argument("--resume", action="store_true", help="Skip already rendered chunk MP4s")
     ap.add_argument("--remux-audio-only", action="store_true", help="Re-master and swap audio without re-rendering video")
     ap.add_argument("--audio-master-only", action="store_true", help="Build only the mastered WAV track")
+    ap.add_argument("--normalize-rescue", action="store_true", help="Normalize external Flow/Kling rescue MP4s to 1080x1920@30fps and exit (also runs automatically during render)")
     args = ap.parse_args()
 
     manifest_path = Path(args.manifest).resolve()
@@ -396,6 +446,11 @@ def main() -> None:
     work_dir = TMP_DIR / f"finish_{project_id}"
     work_dir.mkdir(parents=True, exist_ok=True)
     master_wav = out_path if args.audio_master_only else (work_dir / "master_14lufs.wav")
+
+    norm_count = normalize_rescue_slots(manifest, work_dir, log_file)
+    if args.normalize_rescue:
+        print(f"RESCUE_NORMALIZED_COUNT={norm_count}")
+        return
 
     lufs, tp, sil_pk = master_audio(manifest, master_wav, args.smoke_test, log_file)
     print(f"SILENCE_PEAK={sil_pk:.6f}")

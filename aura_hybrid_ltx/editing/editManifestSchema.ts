@@ -7,7 +7,7 @@ import type {SplitEyePanelSpec} from '../../aura_cinema_3d/v4/story/SplitEyeCutO
  * (3,000+ frame) episodes (targetMode: 'episode').
  */
 
-export type EditTargetMode = 'smoke_test' | 'episode';
+export type EditTargetMode = 'smoke_test' | 'test' | 'episode';
 
 export type HybridSlotKind =
   | 'ltx_clip'
@@ -60,6 +60,12 @@ export interface HybridEditSlot {
   subtitle?: string;
   ctaText?: string;
   accentHex?: string;
+  /** Optional clip source provenance for hybrid + Flow/Kling rescue consistency guard. */
+  sourceType?: 'ltx_kaggle' | 'rescue_flow' | 'rescue_kling' | 'still_zero_gpu';
+  /** Defaults true for rescue_flow / rescue_kling so external AI voices never break VoiceDNA. */
+  muteSourceVoice?: boolean;
+  /** Optional tiny clean zoom/crop percentage (0..12) to trim corner watermarks on rescue clips. */
+  cropWatermarkPct?: number;
   /** Impact rhythm cues anchored near the end of this slot. */
   starGlint?: boolean;
   inkImpact?: boolean;
