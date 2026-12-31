@@ -83,6 +83,8 @@ desktop.ini
 .vscode/settings.json
 
 # --- Aura Hybrid Studio LTX-2.5 Cloud Pipeline (NEVER COMMIT) ---
+hf_read_token.txt
+aura_hybrid_ltx/kaggle_dataset/hf_read_token.txt
 aura_hybrid_ltx/cloud_outputs/
 aura_hybrid_ltx/kaggle_dataset/keyframes/*.png
 aura_hybrid_ltx/kaggle_dataset/keyframes/*.jpg

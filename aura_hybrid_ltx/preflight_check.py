@@ -102,6 +102,8 @@ def run_preflight(manifest_path: Path, dataset_dir: Path) -> int:
         frames = int(s.get("numFrames", 0))
         if frames <= 0 or frames % 8 != 1:
             errors.append(f"{sid}: numFrames={frames} must satisfy numFrames % 8 == 1")
+        elif frames < 121:
+            warnings.append(f"{sid}: numFrames={frames} ({frames/24.0:.2f}s) is below 121f (5.0s @ 24fps) story-episode default minimum")
 
         fps = int(s.get("fps", 0))
         if fps != 24:

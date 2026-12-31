@@ -84,21 +84,36 @@ if not ENABLED_SHOTS:
     raise SystemExit(0)
 
 HF_TOKEN = None
+HF_TOKEN_SOURCE = "none"
 try:
     from kaggle_secrets import UserSecretsClient
     raw_secret = UserSecretsClient().get_secret("HF_TOKEN")
-    if raw_secret:
+    if raw_secret and raw_secret.strip():
         HF_TOKEN = raw_secret.strip()
+        HF_TOKEN_SOURCE = "secret"
 except Exception:
     pass
 if not HF_TOKEN:
     raw_env = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
-    if raw_env:
+    if raw_env and raw_env.strip():
         HF_TOKEN = raw_env.strip()
+        HF_TOKEN_SOURCE = "env"
+if not HF_TOKEN:
+    tok_hits = list(INPUT_ROOT.rglob("hf_read_token.txt"))
+    for tp in tok_hits:
+        try:
+            raw_ds = tp.read_text(encoding="utf-8", errors="ignore").strip()
+            if raw_ds:
+                HF_TOKEN = raw_ds
+                HF_TOKEN_SOURCE = "dataset"
+                break
+        except Exception:
+            pass
 
 print("HF_TOKEN_PRESENT=", 1 if (HF_TOKEN and len(HF_TOKEN) > 8) else 0)
+print("HF_TOKEN_SOURCE=", HF_TOKEN_SOURCE)
 if not HF_TOKEN:
-    print("AUTH_FAST_FAIL=1 (Toggle HF_TOKEN ON in Kaggle UI -> Add-ons -> Secrets -> Save & Run All)")
+    print("AUTH_FAST_FAIL=1 (No HF_TOKEN found in Kaggle Secrets, env, or /kaggle/input/**/hf_read_token.txt)")
     (OUT_DIR / "run_metrics.json").write_text(json.dumps({"status": "auth_fast_fail_missing_token", "clips": [], "errors": []}, indent=2))
     raise SystemExit(0)
 
